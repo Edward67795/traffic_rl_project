@@ -19,6 +19,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -70,6 +71,10 @@ SUITE = [
     ("G1-v0-L1", "G1", "h_G1", "v0", {"STATIC_PROGRAM": "True"}, [AUTO], "FAIL"),
     ("C1-v0-L1", "C1", "h_C1", "v0", {"STATIC_PROGRAM": "True"}, [AUTO], "FAIL"),
     ("G2-v0-L1", "G2", "h_G2", "v0", {"STATIC_PROGRAM": "True", "K": "20"}, [AUTO], "FAIL"),
+    # T1-v0-y0 and L1-v0 counterexamples did not reproduce in SUMO with the default solver
+    # (Bitwuzla on Homebrew ESBMC 8.6.0): the same checks with SUMO's static program modelled.
+    ("T1-v0-y0-L1", "T1", "h_T1", "v0", {"YELLOW_TIME": "0", "STATIC_PROGRAM": "True"}, [AUTO], "FAIL"),
+    ("L1-v0-L1", "L1", "h_L1", "v0", {"STATIC_PROGRAM": "True", "K": "20"}, [AUTO], "FAIL"),
     # ---- v1 (all four fixes), L1 stub: everything should hold ----
     ("S1-v1", "S1", "h_S1", "v1", {"STATIC_PROGRAM": "True"}, [AUTO], "PASS"),
     ("T1-v1", "T1", "h_T1", "v1", {"STATIC_PROGRAM": "True"}, [AUTO], "PASS"),
@@ -191,13 +196,18 @@ def run_esbmc(esbmc: str, path: Path, extra: list, timeout: int):
         extra = [x for x in extra if x != AUTO] + auto_unwind(esbmc, path)
     cmd = [sys.executable, "-c", wrapper, esbmc, str(path), "--python", sys.executable] + DEFAULT_ARGS + extra
     t0 = time.time()
+    # The wrapper and the esbmc it starts share a new process group, so a timeout kills both
+    # (killing only the wrapper would leave the solver running in the background).
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                         start_new_session=True)
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
-        out = p.stdout + p.stderr
+        so, se = p.communicate(timeout=timeout)
         timed_out = False
-    except subprocess.TimeoutExpired as e:
-        out = (e.stdout or "") if isinstance(e.stdout, str) else ""
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)
+        so, se = p.communicate()
         timed_out = True
+    out = (so or "") + (se or "")
     elapsed = time.time() - t0
     m = re.search(r"@@RUN (\{.*\})", out)
     meta = json.loads(m.group(1)) if m else {"rc": None, "rss_mb": None}
@@ -222,6 +232,19 @@ def classify_result(out: str, timed_out: bool) -> str:
 def violated_property(out: str) -> str:
     m = re.search(r"Violated property:\s*\n(.*\n){0,3}", out)
     return " ".join(m.group(0).split()) if m else ""
+
+
+def esbmc_version(out: str) -> str:
+    """Version from ESBMC's banner, e.g. 'ESBMC version 8.6.0 64-bit aarch64 macos' -> '8.6.0'."""
+    m = re.search(r"^ESBMC version (\S+)", out, re.M)
+    return m.group(1) if m else "n/a"
+
+
+def solvers_used(out: str) -> str:
+    """Solver(s) this run actually called, from 'Solving with solver Bitwuzla 0.9.1' lines.
+    'n/a' when ESBMC never reached the solver (timeout, frontend error, no VCCs left)."""
+    names = dict.fromkeys(re.findall(r"^Solving with solver (.+?)\s*$", out, re.M))
+    return " + ".join(names) or "n/a"
 
 
 def append_csv(row: list):
@@ -259,9 +282,15 @@ def run_entry(esbmc, entry, timeout):
         f"K={harness_param(path.read_text(), 'K', 16)}" if AUTO in extra else " ".join(extra))
     note = violated_property(out) if result == "FAIL" else ""
     ok = "adhoc" if expected == "?" else ("ok" if result == expected else f"EXPECTED {expected}")
+    # notes = "<tag>; <ok>[; <violated property>]; esbmc <version>; solver <solver>".
+    # results_table.py reads the first two fields. Only the property text is cut to stay
+    # within 300 characters, so the version and solver are always kept.
+    tool = f"esbmc {esbmc_version(out)}; solver {solvers_used(out)}"
+    head = "; ".join(x for x in (tag, ok, note) if x)
+    notes = head[:300 - len(tool) - 2] + "; " + tool
     append_csv(["esbmc", prop, version, config_string(sets), bound, result, ce_len,
                 f"{elapsed:.2f}", "" if meta.get("rss_mb") is None else f"{meta['rss_mb']:.0f}",
-                f"{tag}; {ok}; {note}"[:300]])
+                notes])
     print(f"{tag:18s} {result:8s} ({ok}) {elapsed:7.2f}s  ce_len={ce_len}  raw=results/raw/{tag}.txt")
     return result == expected
 
