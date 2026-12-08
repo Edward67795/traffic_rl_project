@@ -1,0 +1,22 @@
+{
+  "status": "ESBMC owner confirmed; relevant local Git history inspected",
+  "received": "2026-12-07",
+  "model_change_commit": "178d4e0",
+  "model_change_pr": 2,
+  "archive_commit": "8424814",
+  "archive_pr": 9,
+  "model_blob": "6dd75b4e3a843c723866070aaadc6d1fa62f36e0",
+  "patch_last_change": "178d4e0",
+  "owner_confirmation": "Archived v1/v1naive outputs correspond to current patch; PR2 introduced wide-delta rejection, PR9 archived results.",
+  "extra_regression": {
+    "status": "owner-reported, not locally inspected yet",
+    "pr": 14,
+    "date": "2026-12-07",
+    "path": "verification/esbmc/baselines/llm/repair/checks.csv",
+    "description": "Seven shared v1 L1 K16 checks and v0 baselines reportedly reproduce archived verdicts."
+  },
+  "limits": [
+    "No local ESBMC rerun by SPIN assistant",
+    "Historical version provenance is not a retrospectively recorded per-run source digest"
+  ]
+}

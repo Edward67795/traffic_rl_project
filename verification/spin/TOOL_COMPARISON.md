@@ -8,13 +8,17 @@ From the supplied ESBMC CSV/raw logs and current SPIN CSV/run metadata,
 legal/any input domain and static/no-static fidelity. This compares verdicts,
 not identical proof obligations or independently established source equivalence.
 SPIN data were rerun after merge ceffe72. ESBMC data are teammate-supplied
-archived runs, not new local executions. No historical ESBMC source hash is
-inferred from current code; the teammate should confirm archived-run provenance
-before making an exact patch-hash equivalence claim in the final report.
+archived runs, not new local executions by the SPIN assistant. **The ESBMC
+owner has confirmed the archived patch version.** Local history agrees:
+PR #2 (`178d4e0`) introduced wide-delta rejection (env_core_v1 blob `6dd75b4`);
+results were archived in PR #9 (`8424814`). This confirms the versioned patch,
+not a retrospectively recorded per-run digest. The owner reports an additional
+December7 regression in PR #14; those files are not yet inspected locally.
+See [confirmation](ESBMC_PROVENANCE.json).
 
-- [Paired table](results/comparison-20261207/paired-results.md)
-- [Full numerical data](results/comparison-20261207/paired-results.csv)
-- [Input hashes and exclusions](results/comparison-20261207/summary.json)
+- [Paired table](results/comparison-20261207-confirmed/paired-results.md)
+- [Full numerical data](results/comparison-20261207-confirmed/paired-results.csv)
+- [Input hashes and exclusions](results/comparison-20261207-confirmed/summary.json)
 - [Current SPIN alignment](ALIGNMENT_20261207.md)
 - [Guided review](人工审核.md)
 
@@ -33,7 +37,7 @@ rows and unmatched ordinary row are retained in summary.json.
 
 | Question | SPIN evidence | ESBMC evidence | Reporting limit |
 |---|---|---|---|
-| Seven shared ordinary checks S1/T1/T2/G1/G2/L1/C1 | Exhaustive search of selected finite model | BMC generally K16, static G2/L1 K20 |22 paired verdicts agree; PASS strengths differ |
+| Seven shared ordinary checks S1/T1/T2/G1/G2/L1/C1 | Exhaustive search of selected finite model | K=16, except G2-v0-L1 and L1-v0-L1 (K=20) |22 paired verdicts agree; PASS strengths differ |
 | T2 | Duration/opposite-direction assertions plus eventual-green LTL | Finite monitor assertions |No claim ESBMC's finite assertion check proves eventual completion |
 | L2 infinite service | Unconditional/request/eligible-request LTL modes |No ordinary L2 result |No fabricated cross-tool L2 agreement |
 | R1/P1 runtime/time-progress checks |Not formally covered |Supplied bounded parameter checks |Do not invent SPIN rows |
@@ -80,7 +84,8 @@ The teammate supplied static-analysis classification and Hypothesis statistics
 under esbmc/results. Static mypy/pylint warnings did not identify F1–F5 in the
 supplied classification. Hypothesis default tests found G2 and waiting defects
 in1/10 seeds each, static T2 in4/10 and invalid-action C1 in10/10, with200
-examples per seed. These are the recorded tests/settings, not universal
+examples per seed. The random-parameter test_G2_parametric found G2 violations
+in10/10 seeds (200 examples per seed). These are the recorded tests/settings, not universal
 capability claims or our independently rerun baseline experiment.
 
 Current Promela physical lines: controller.pml231, properties.pml162. Lines are
@@ -92,8 +97,8 @@ choices, monitor construction, fairness and source validation.
 ## Pending team decisions and report use
 
 Use these tables as SPIN's evidence contribution. Joint comparison assembly is
-now available; final joint human review by both owners and ESBMC provenance
-confirmation remain pending. A shared D4 edit is prepared separately, not
+now available; archived patch provenance is owner-confirmed. Final joint
+report review and integration remain pending. A shared D4 edit is prepared separately, not
 applied to properties.md without authorization. See [proposal](D4_PROPOSAL.md).
 LLM experiment1/2 status must come from their owner; existing Codex assistance
 is provenance, not an independent clean-session LLM experiment.

@@ -95,6 +95,15 @@ def main():
         limitations=["Supplied ESBMC runs were not independently rerun", "No archived ESBMC source digest is inferred from current files",
                      "Verdict agreement does not equate proof strength or establish source correctness",
                      "Time/memory columns have different definitions; no speedup or memory ratio is claimed"])
+    provenance_path = BASE / "ESBMC_PROVENANCE.json"
+    if provenance_path.exists():
+        summary["esbmc_provenance_confirmation"] = json.loads(provenance_path.read_text())
+        summary["source_sha256"][str(provenance_path.relative_to(REPO))] = hashlib.sha256(provenance_path.read_bytes()).hexdigest()
+        summary["limitations"] = [
+            "Supplied ESBMC runs were not independently rerun by the SPIN assistant",
+            "Historical patch version confirmed by owner and Git history; no retrospective per-run digest is claimed",
+            "Verdict agreement does not equate proof strength or establish source correctness",
+            "Time/memory columns have different definitions; no speedup or memory ratio is claimed"]
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     lines = ["# Paired ordinary checks", "", "| ESBMC case | SPIN case | ESBMC | SPIN | ESBMC bound | SPIN reached depth |", "|---|---|---|---|---|---|"]
     for p in pairs:

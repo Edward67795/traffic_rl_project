@@ -4,6 +4,16 @@ Status: SPIN technical draft for the joint CSEE E6863 report. Automated checks
 and real-source validation include the current-patch update below; human model
 review and assembly of the numerical joint-tool comparison remain pending.
 
+## Owner-confirmed provenance update (2026-12-07)
+
+The ESBMC owner confirmed the archived v1 patch source: PR2 introduced the
+parameter rejection and PR9 archived results. Local history agrees; confirmed
+comparison evidence is in results/comparison-20261207-confirmed. This is version
+provenance, not an invented historical per-run digest. Only G2-v0-L1 and
+L1-v0-L1 ordinary checks use K20; other paired ESBMC checks use K16.
+Hypothesis's random-parameter G2 test found violations in10/10 seeds.
+Earlier pending-provenance text is superseded by this update.
+
 ## Joint comparison update (2026-12-07)
 
 The archived evidence yields22 ordinary matched configurations (15 v0,7 v1),

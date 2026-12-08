@@ -1287,3 +1287,23 @@ time/memory definitions, states, witnesses and unrecorded labor. LLM_USE.md
 corrects report provenance and separates assistance from clean-session trials.
 D4_PROPOSAL.md prepares confirmed wording without editing shared properties.md.
 Final joint owner review/provenance confirmation remains pending; no Git actions.
+
+### 2026-12-07: teammate confirmation and approved pre-PR preparation
+
+ESBMC owner confirmed22 paired fields and archive provenance: PR2 178d4e0,
+model blob6dd75b4; resultsPR9 8424814. Local history agrees. PR14's extra
+regression is owner-reported, not yet locally inspected. Corrected ordinary
+bounds (only G2-v0-L1/L1-v0-L1 useK20), added random-parameter Hypothesis10/10.
+Old comparison retained; confirmed output generated separately with provenance.
+
+An initial combined write was rejected by automatic approval because root
+instruction migration lacked explicit authorization; that attempt did not run.
+User then explicitly approved moving root codex.md into verification/spin and
+removing feature-added root AGENTS.md. Performed that reversible migration and
+updated current required-reading references; scoped AGENTS.md remains. No Git
+commit, push, branch switch, merge or PR creation by the assistant.
+
+User says no extra shared-document action was performed; assistant has not
+posted a D4 comment. Shared-comment gate is unconfirmed, so properties.md
+remains untouched. Teammate proposed schedule is not an accepted commitment;
+LLM1/2 outputs and presentation timing are not inferred.

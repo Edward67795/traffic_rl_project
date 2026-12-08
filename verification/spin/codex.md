@@ -1,3 +1,6 @@
+<!-- Migrated from the feature-added root codex.md with explicit user approval.
+Historical initial-audit text below is superseded by node-spin.md and README.
+Do not treat absent original starter files as current blockers. -->
 # SPIN Verification Implementation Brief — CSEE E6863
 
 ## Role and objective

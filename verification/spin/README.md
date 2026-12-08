@@ -23,7 +23,7 @@ The user has accepted ten guided SPIN review rounds; see [review notes](人工�
 and [checklist](REVIEW_CHECKLIST.md). This is assisted review of the documented
 scope, not an independent line-by-line audit or a general abstraction proof.
 Y1 is resolved by the current transition rules, not a new monitor. The [joint comparison](TOOL_COMPARISON.md) is assembled:22 paired verdicts
-agree; final joint review/provenance confirmation and report integration remain pending.
+agree; archived ESBMC patch provenance is confirmed; final report review/integration remain pending.
 See [alignment record](ALIGNMENT_20261207.md) for commands, live SUMO results,
 version hashes, limitations and next steps.
 
@@ -37,7 +37,9 @@ The shared properties.md wording still awaits an authorized shared-doc update.
 | Need | File |
 |---|---|
 | Paired tool results, metrics and guarantee differences | [TOOL_COMPARISON.md](TOOL_COMPARISON.md) |
+| Pre-PR checklist and draft review focus | [PR_PREPARATION.md](PR_PREPARATION.md) |
 | Prepared shared D4 wording (not applied) | [D4_PROPOSAL.md](D4_PROPOSAL.md) |
+| Confirmed ESBMC archive provenance | [ESBMC_PROVENANCE.json](ESBMC_PROVENANCE.json) |
 | SPIN LLM provenance and suggested disclosure | [LLM_USE.md](LLM_USE.md) |
 | Latest patch alignment, rerun and D4 | [ALIGNMENT_20261207.md](ALIGNMENT_20261207.md) |
 | Full experimental history, data, failed attempts and course requirements | [report.md](report.md) |
