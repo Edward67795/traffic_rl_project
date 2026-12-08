@@ -1,7 +1,4 @@
 tool,property,version,config,bound,result,ce_length,time_s,memory_mb,notes
-esbmc,G2,v0,d1..20-y3-min0..12-max5..16,K=20,FAIL,20,1.18,170,calib-G2-param-v0; Violated property: file calib-G2-param-v0.py line 391 column 8 function main assertion env->phase_duration <= env->max_green: G2: phase_duration exceeds max_green env->phase_duration <= env->max_green; cpython reproduced (G2: phase_duration exce; esbmc 8.6.0; solver Bitwuzla 0.9.1
-esbmc,G2,v1,d1..20-y3-min0..12-max5..16,K=20,PASS,,9.84,1002,calib-G2-param-v1; esbmc 8.6.0; solver Bitwuzla 0.9.1
-esbmc,G2,v1naive,d1..20-y3-min0..12-max5..16,K=20,FAIL,20,3.40,519,calib-G2-param-v1naive; Violated property: file calib-G2-param-v1naive.py line 402 column 8 function main assertion env->phase_duration <= env->max_green: G2: phase_duration exceeds max_green env->phase_duration <= env->max_green; cpython reproduced (G2: phase_dur; esbmc 8.6.0; solver Bitwuzla 0.9.1
 esbmc,S1,v0,d5-y3-min10-max60,K=16,PASS,,1.17,175,reg-S1-L0-v0; esbmc 8.6.0; solver Bitwuzla 0.9.1
 esbmc,S1,v1,d5-y3-min10-max60,K=16,PASS,,1.29,211,reg-S1-L0-v1; esbmc 8.6.0; solver Bitwuzla 0.9.1
 esbmc,T1,v0,d5-y3-min10-max60,K=16,PASS,,1.20,178,reg-T1-L0-v0; esbmc 8.6.0; solver Bitwuzla 0.9.1
@@ -34,3 +31,6 @@ esbmc,G2,v1,d5-y3-min10-max60;STATIC_PROGRAM=True,K=16,PASS,,1.90,266,G2-L1-v1; 
 esbmc,G2,v1,d1..20-y3-min0..12-max5..16,K=20,PASS,,9.83,951,G2-param-v1; esbmc 8.6.0; solver Bitwuzla 0.9.1
 esbmc,G2,v1naive,d5-y3-min10-max60;STATIC_PROGRAM=True,K=16,PASS,,1.91,281,G2-L1-v1naive; esbmc 8.6.0; solver Bitwuzla 0.9.1
 esbmc,G2,v1naive,d1..20-y3-min0..12-max5..16,K=20,FAIL,20,3.49,530,G2-param-v1naive; Violated property: file G2-param-v1naive.py line 402 column 8 function main assertion env->phase_duration <= env->max_green: G2: phase_duration exceeds max_green env->phase_duration <= env->max_green; cpython reproduced (G2: phase_duration exceed; esbmc 8.6.0; solver Bitwuzla 0.9.1
+esbmc,G2,v0,d1..20-y3-min0..12-max5..16,K=20,FAIL,20,1.16,170,calib-G2-param-v0; Violated property: file calib-G2-param-v0.py line 391 column 8 function main assertion env->phase_duration <= env->max_green: G2: phase_duration exceeds max_green env->phase_duration <= env->max_green; cpython reproduced (G2: phase_duration exce; esbmc 8.6.0; solver Bitwuzla 0.9.1
+esbmc,G2,v1,d1..20-y3-min0..12-max5..16,K=20,PASS,,9.91,974,calib-G2-param-v1; esbmc 8.6.0; solver Bitwuzla 0.9.1
+esbmc,G2,v1naive,d1..20-y3-min0..12-max5..16,K=20,FAIL,20,3.42,521,calib-G2-param-v1naive; Violated property: file calib-G2-param-v1naive.py line 402 column 8 function main assertion env->phase_duration <= env->max_green: G2: phase_duration exceeds max_green env->phase_duration <= env->max_green; cpython reproduced (G2: phase_dur; esbmc 8.6.0; solver Bitwuzla 0.9.1

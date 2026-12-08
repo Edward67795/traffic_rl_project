@@ -144,6 +144,12 @@ def outcome(r: dict):
     return None
 
 
+def shown(r: dict) -> str:
+    """The verdict to print and compare: PASS, FAIL (confirmed in CPython), SPURIOUS (a FAIL
+    that CPython does not reproduce), or ESBMC's own result (ERROR, TIMEOUT, UNKNOWN)."""
+    return outcome(r) or ("SPURIOUS" if r["result"] == "FAIL" else r["result"])
+
+
 def stem(model: str) -> str:
     return Path(model).stem if model.endswith(".py") else model
 
@@ -178,7 +184,7 @@ def cmd_regression(args):
             status = "no verdict" if b is None or c is None else {
                 ("PASS", "PASS"): "holds", ("FAIL", "PASS"): "fixed",
                 ("FAIL", "FAIL"): "still fails (v0 too)", ("PASS", "FAIL"): "REGRESSION"}[(b, c)]
-            table.append((prop, stub, b or base["result"], c or cand["result"], status))
+            table.append((prop, stub, shown(base), shown(cand), status))
     print(f"\n{'property':9s}{'stub':5s}{'v0':9s}{stem(args.model):16s}status")
     for prop, stub, b, c, status in table:
         print(f"{prop:9s}{stub:5s}{b:9s}{c:16s}{status}")
@@ -192,7 +198,7 @@ def cmd_calibrate(args):
     ok = True
     for version, expected in CALIBRATION:
         r = run_check(args, f"calib-G2-param-{version}", "G2", "h_G2_param_probe", version, {})
-        got = outcome(r) or r["result"]
+        got = shown(r)               # a spurious FAIL is not the expected FAIL
         ok &= got == expected
         print(f"    expected {expected}, got {got}")
     print("\ncalibration ok" if ok else "\nCALIBRATION FAILED")
