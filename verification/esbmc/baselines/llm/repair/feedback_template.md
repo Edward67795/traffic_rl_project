@@ -5,7 +5,11 @@ Fixed before any model answer was seen (E10.2b). Round 1 is `round1/input.txt`.
 ## Rules (not sent)
 
 - Send round N (N = 2..5) in the same conversation as round 1, only when the previous version
-  fails `h_G2` (STATIC_PROGRAM = True, K = 16) or the parametric G2 check. Stop after round 5.
+  fails `h_G2` (STATIC_PROGRAM = True, K = 16) or the parametric G2 check
+  (`h_G2_param_probe`), as `scripts/check_llm_repair.py round` reports. If both fail, send the
+  `h_G2` counterexample. Stop after round 5.
+- Send only a counterexample that `check_llm_repair.py` confirmed in CPython. One marked
+  SPURIOUS is never sent.
 - Fill in only what ESBMC reports: the harness and its settings, the parameters and actions
   from `ce_to_actions.py`, and the "Violated property" section verbatim, with the file path
   shortened to the file name.
