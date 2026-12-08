@@ -262,3 +262,12 @@ SPIN_REPORT.md is the technical report draft; REVIEW_CHECKLIST.md preserves
 pending human review. Teammate ESBMC raw results are absent in this checkout;
 a quantitative joint report must wait for supplied evidence. Technical work is
 ready for review; the residual v1 bug remains open and unmodified.
+
+## 2026-12-07 superseding patch-alignment checkpoint
+
+Current admitted matrix: 71 configurations, 46 PASS/25 FAIL; all 25 v1 PASS.
+Old v1 delta12/min0/max11 is now rejected at construction and is not a formal
+G2 FAIL or normal-operation PASS. The historical 72-row results are preserved.
+Both owners confirmed D4; human review remains pending. See ALIGNMENT_20261207.md
+for commands, raw evidence, source hashes and remaining work. Earlier sections
+retain their historical meanings and have not been rewritten as new results.

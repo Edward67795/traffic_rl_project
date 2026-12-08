@@ -74,7 +74,7 @@ variables. check_boundary runs only after complete decisions, not after warmup.
 | T1 | Assert no consecutive NS/EW green without a sampled yellow | Every second, both directions |
 | T2 | Assert yellow age >=3 and next green differs from last_green; yellow_completion LTL requires eventual green | Every second, plus acceptance-cycle search |
 | G1 | Assert displayed green_age >=MIN_GREEN whenever a green exits | Every second |
-| C1 | Assert current_phase is 0/1 and matches signal | Each completed decision; provisional D4 interpretation |
+| C1 | Assert current_phase is 0/1 and matches signal | Each normally completed decision; D4 confirmed by both owners on 2026-12-07 |
 
 T2 is a conjunction of its timing/direction assertions and the sole generated
 LTL claim. Its finite first-failing assertion also suffices for FAIL. A PASS
@@ -235,3 +235,16 @@ in any phase. This discharges the fixed-network index assumption empirically
 for this file/library, not arbitrary regenerated networks. Original source/patch/
 network hashes are retained. Human review and C1's D4 interpretation remain
 explicitly pending; code/models were not modified to conceal fidelity gaps.
+
+## Current patch alignment and confirmed D4 (2026-12-07)
+
+The v1 constructor now rejects DELTA_TIME > MAX_GREEN after the basic min/max
+validation and before first-switch-point checks, matching the current shared
+patch. Equality is admitted when the other constructor conditions hold.
+See ALIGNMENT_20261207.md for actual runs and frozen historical evidence.
+
+Both owners confirmed C1 after normal step return, once yellow and delta seconds
+have completed. current_phase 0/1 must match signal code 0/2 respectively.
+Intermediate ticks, yellow, rejected steps and reset alone are not C1 boundary
+checks in this suite. ESBMC's additional v1 induction base case after reset is
+a stronger auxiliary check, not a conflicting boundary definition.

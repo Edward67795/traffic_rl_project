@@ -127,12 +127,17 @@ inline report_boundary() {
 
 init {
 #if VERSION == 1
-    /* FIX-3: preserve the original validation, including its parameter limits. */
+    /* FIX-3: mirror the current shared patch, including wide-interval rejection. */
 #if DELTA_TIME < 1
     rejected = true; printf("REJECT 1\n"); goto end_model;
 #else
     if
     :: YELLOW_TIME < 3 || MIN_GREEN < 0 || MAX_GREEN < 1 || MIN_GREEN > MAX_GREEN ->
+        rejected = true; printf("REJECT 1\n"); goto end_model
+    :: else -> skip
+    fi;
+    if
+    :: DELTA_TIME > MAX_GREEN ->
         rejected = true; printf("REJECT 1\n"); goto end_model
     :: else -> skip
     fi;

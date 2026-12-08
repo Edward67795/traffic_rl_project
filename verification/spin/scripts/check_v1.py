@@ -22,7 +22,8 @@ def main():
         ('delta3-max16', 3, 3, 10, 16, [0]*40),
         ('min0-delta7', 7, 3, 0, 11, [0]*40),
         ('min12-delta1', 1, 3, 12, 16, [0]*40),
-        ('accepted-wide-delta', 12, 3, 0, 11, [0]*8),
+        ('reject-wide-delta', 12, 3, 0, 11, [0]*8),
+        ('accepted-delta-equals-max', 11, 3, 0, 11, [0]*8),
         ('reject-zero-delta', 0, 3, 10, 60, [0]),
         ('reject-negative-delta', -1, 3, 10, 60, [0]),
         ('reject-zero-yellow', 5, 0, 10, 60, [0]),
@@ -47,6 +48,8 @@ def main():
                 i=next((i for i,p in enumerate(zip(actual,expected)) if p[0]!=p[1]),min(len(actual),len(expected)))
                 raise AssertionError(f'{name}/static{static} record{i}: {actual[i:i+1]} vs {expected[i:i+1]}')
             rejection=next((r[1] for r in actual if r[0]=='REJECT'),None)
+            if name.startswith('reject-') != (rejection is not None):
+                raise AssertionError(f'{name}: unexpected input acceptance/rejection')
             results.append({'name':name,'static':static,'delta':delta,'yellow':yellow,
                             'min':minimum,'max':maximum,'actions':actions,
                             'reference_match':True,'input_outcome':'REJECTED' if rejection else 'ACCEPTED',
@@ -60,7 +63,7 @@ def main():
     args.output.write_text(json.dumps(evidence,indent=2)+'\n')
     print(f'MATCH: {len(results)} v1 input-contract/boundary cases; '
           f'{sum(r["input_outcome"]=="REJECTED" for r in results)} rejections matched.')
-    print('Accepted wide-delta trace retained; acceptance does not imply G2 holds.')
+    print('Wide-delta inputs rejected; delta == max boundary accepted. Neither is a property PASS.')
 
 
 if __name__=='__main__':

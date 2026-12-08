@@ -6,80 +6,60 @@ phase selection, yellow transitions, timing and directional service.
 The DQN is abstracted as nondeterministic action inputs. Training and traffic
 performance are outside this verification scope.
 
-## Current status
+## Current status (2026-12-07)
 
-Coordination status (2026-11-24): preparing the progress report and short
-professor presentation. Human model review is deliberately deferred and remains
-pending; automated validation must not be presented as human approval. This
-checkpoint updates documentation only, with no new verification runs.
+The user merged verification into feature/spin-verification at `ceffe72`.
+Promela now mirrors the current shared v1 patch's `delta_time > max_green`
+constructor rejection. All **71 admitted formal configurations** were rerun:
+**46 PASS / 25 FAIL**, with no UNKNOWN/TIMEOUT/ERROR. All **25 v1 formal
+configurations PASS**; the other 46 rows are v0. All 71 retained verdicts agree
+with their historical counterparts. Rejected inputs are checked separately,
+not reported as normal-operation property PASS.
 
-**S6 technical validation is complete; human review and joint-report sign-off
-remain pending.** The formal dataset is unchanged:72 cases,46 PASS/26 FAIL.
-A fresh temporary code copy reproduced all verdicts, depths and decision counts.
+44 v1 contract/boundary cases match the reference (16 accepted, 28 rejected),
+including rejection above the maximum and acceptance at equality. The 14
+monitor/classification tests and both 96-case finite trace suites pass.
+The user has accepted ten guided SPIN review rounds; see [review notes](人工审核.md)
+and [checklist](REVIEW_CHECKLIST.md). This is assisted review of the documented
+scope, not an independent line-by-line audit or a general abstraction proof.
+Y1 is resolved by the current transition rules, not a new monitor. The [joint comparison](TOOL_COMPARISON.md) is assembled:22 paired verdicts
+agree; final joint review/provenance confirmation and report integration remain pending.
+See [alignment record](ALIGNMENT_20261207.md) for commands, live SUMO results,
+version hashes, limitations and next steps.
 
-Real SUMO1.28.0 validation directly executed full source:38 model/source cases
-matched7,205 projected records, plus one expected L0 negative-control mismatch.
-Of21 original finite assertion prefixes,12 reproduced the target and9 did not;
-all9 non-reproduced prefixes are L0 cases. These replay results are separate
-from formal verdicts. Short source-backed traces establish T1/G2/L1 defects,
-and the v1 delta12/min0/max11 bug was confirmed in actual patched-source SUMO.
+Both owners confirmed D4: C1 is checked after each normally returning step,
+after yellow and the regular interval; rejected steps are not completed
+decisions. No C1 check is added inside a decision or immediately after reset.
+The shared properties.md wording still awaits an authorized shared-doc update.
 
-Use L1 and actual replay for conclusions about original initialization. L0
-omits autonomous behavior and is not automatically a conservative source model.
-No controller/ESBMC/shared patch was changed. Source-backed technical report:
-[SPIN_REPORT.md](SPIN_REPORT.md); human review: [checklist](REVIEW_CHECKLIST.md).
-The teammate's actual ESBMC results CSV is absent in this checkout, so numerical
-joint-tool comparisons remain pending supplied evidence.
+## Report navigation for the teammate
 
-## Progress-report navigation for the teammate
+| Need | File |
+|---|---|
+| Paired tool results, metrics and guarantee differences | [TOOL_COMPARISON.md](TOOL_COMPARISON.md) |
+| Prepared shared D4 wording (not applied) | [D4_PROPOSAL.md](D4_PROPOSAL.md) |
+| SPIN LLM provenance and suggested disclosure | [LLM_USE.md](LLM_USE.md) |
+| Latest patch alignment, rerun and D4 | [ALIGNMENT_20261207.md](ALIGNMENT_20261207.md) |
+| Full experimental history, data, failed attempts and course requirements | [report.md](report.md) |
+| English SPIN report narrative; distinguish current update from historical sections | [SPIN_REPORT.md](SPIN_REPORT.md) |
+| Python-to-Promela translation, time semantics and observation points | [MODEL_MAPPING.md](MODEL_MAPPING.md) |
+| Findings and counterexample explanations | [FINDINGS.md](FINDINGS.md) |
+| Historical real-source validation and abstraction limits | [SUMO_VALIDATION.md](SUMO_VALIDATION.md) |
+| Current formal table | [results/results.csv](results/results.csv) |
+| Immutable old/new experiment tables and source | [results/snapshots/](results/snapshots/) |
+| Primary logs, metadata, witnesses and live validation | [results/raw/](results/raw/) |
+| Guided human-review notes | [人工审核.md](人工审核.md) |
+| Human review procedure and pending decisions | [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) |
+| Persistent AI handoff | [node-spin.md](node-spin.md) |
 
-Instructor requirements and the proposed report outline are recorded in
-[report.md: instructor requirements](report.md#2026-11-24-instructor-requirements-for-the-status-report).
-Plan for about four pages, due November 30 at 2 PM under the later assignment
-notice. Current report preparation requires no RL training or model changes;
-human review and latest-patch alignment remain future work.
-
-Start with this README for scope, stage status and commands. Use the documents
-below according to the report question; there is no need to read the entire raw
-archive before drafting.
-
-| Report task | Reference | What it provides |
-|---|---|---|
-| Draft the SPIN methods/results section | [SPIN_REPORT.md](SPIN_REPORT.md) | English technical narrative, assumptions, results and limitations; a draft, not final sign-off |
-| Recover the experimental process and measurements | [report.md](report.md) | Chronological S0-S6 record, commands, successful/unsuccessful attempts, timing, memory, state metrics where recorded and evidence links; early checkpoint tables are historical |
-| Explain Python-to-Promela translation | [MODEL_MAPPING.md](MODEL_MAPPING.md) | Retained/abstracted state, source correspondence, discrete time and observation boundaries |
-| Choose findings and counterexamples | [FINDINGS.md](FINDINGS.md) | Property interpretations, v0/v1 findings and witness explanations |
-| Distinguish model results from real-source evidence | [SUMO_VALIDATION.md](SUMO_VALIDATION.md) | SUMO replay outcomes, L0 mismatches and the limits of finite L2 replay |
-| Build numerical result tables | [results/results.csv](results/results.csv) | 72 formal configuration rows in the shared schema; 46 PASS and 26 FAIL are not counts of distinct bugs |
-| Recover earlier stage results | [results/snapshots/](results/snapshots/) | Frozen stage tables and historical model/script copies |
-| Check actual replay outcomes | [results/sumo-replay.csv](results/sumo-replay.csv) | Supplementary live replay results, separate from formal verdicts |
-| Inspect primary evidence | [results/raw/](results/raw/) | Exact run metadata, tool output, source hashes and counterexamples; follow links from report.md |
-| Plan later human review | [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) | Pending review of source mapping, monitors, timing, fairness and claims; record reviewer, decision and corrections when performed |
-| Resume AI-assisted work | [node-spin.md](node-spin.md) | Persistent context, constraints, pipeline and execution history |
-
-### Version boundary and remaining work
-
-The retained dataset concerns the locally archived FIX-1..4 version, not an
-uninspected latest teammate version. The teammate's November 7 screenshot
-reports a later `delta_time <= max_green` admission check and a common replay
-`--src v1` option. Neither is present in this checkout at this documentation
-checkpoint. Treat that screenshot as coordination information, not executed
-verification evidence or an instruction to merge/change files.
-
-The historical v1 wide-delta counterexample remains valid for the measured
-patch. Do not present it as an unresolved defect of the teammate's later patch
-until that patch is inspected and tested. Conversely, do not mark the new patch
-verified from the screenshot alone.
-
-For the progress report, describe completed modeling, searches and source
-validation, explicitly disclose pending human review, and explain the intended
-review procedure. After the presentation, inspect the teammate's latest patch
-and shared decisions, align the SPIN model if needed, rerun affected cases and
-regressions, perform human review, then integrate actual ESBMC evidence for the
-final comparison. Preserve historical data and label superseding runs. No Git
-integration, raw-evidence deletion or code change is implied by this plan.
-LLM assistance may be described factually; development time saved or other
-unrecorded effort metrics must not be invented.
+The old 72-row / 46-PASS / 26-FAIL dataset remains in snapshots and historical
+report sections. Its wide-delta v1 FAIL is a finding about the old patch, not
+an open defect of the current patch. The new dataset removes that inadmissible
+property configuration and retains explicit input-rejection evidence.
+Teammate ESBMC result files are now present after the merge; numerical comparison
+still needs alignment by property, patch, parameters, fidelity and proof scope.
+No RL training is required. Next: aligned joint comparison,
+accurate LLM-use disclosure and final-report/slides integration.
 
 ## Documents and layout
 
@@ -147,7 +127,7 @@ python3 verification/spin/scripts/run_spin.py --list
 python3 verification/spin/scripts/run_spin.py --all
 ```
 
-`--all` currently means 72 implemented v0/v1 cases. Stage selection is explicit:
+`--all` currently means 71 admitted v0/v1 cases. Stage selection is explicit:
 
 ```sh
 python3 verification/spin/scripts/run_spin.py --stage S2
@@ -156,8 +136,8 @@ python3 verification/spin/scripts/run_spin.py --stage S4
 python3 verification/spin/scripts/run_spin.py --stage S5
 ```
 
-S2/S3/S4 retain their original 20/8/12 v0 cases. S5 runs 32 additional cases:
-20 v1 normal-operation checks plus six G2 parameter pairs. v1 normal operation
+S2/S3/S4 retain their original 20/8/12 v0 cases. S5 runs 31 additional cases:
+20 v1 normal-operation checks plus six v0 and five admitted v1 G2 probes. v1 normal operation
 uses default/static scenarios and legal actions; y0 and invalid inputs are
 separate rejection checks, not silently omitted PASS rows.
 Run individual cases by ID:
@@ -252,7 +232,7 @@ T1 samples actual simulated seconds, so transient zero-time yellow cannot hide
 `y0`. T2 checks duration/opposite successor and eventual completion for observed
 yellow. T2/y0 is vacuous because no yellow is observed; T1/y0 detects the missing
 interval. C1 checks after each complete decision, provisionally following the
-ESBMC harness while the referenced D4 decision remains unavailable.
+ESBMC harness; both owners confirmed D4 on 2026-12-07.
 
 ## L2 fairness and infinite-execution interpretation
 
@@ -377,10 +357,10 @@ teammate's actual ESBMC metrics/results, not copied expected values.
 
 ## Stage guide and live progress
 
-Last updated: 2026-11-06 (Asia/Shanghai). **Current checkpoint: S6 technical validation complete; human review pending.**
-Current formal dataset:72 cases,46 PASS/26 FAIL. Live source results and
-non-reproduced L0 prefixes are separately archived. Joint evidence/sign-off is pending.
-The accepted wide-delta v1 failure remains an open finding, not silently repaired.
+Last updated: 2026-12-07. **Current checkpoint: post-merge patch alignment and formal rerun complete; human review pending.**
+Current formal dataset: 71 cases, 46 PASS/25 FAIL; 25 v1 PASS. The rejected
+wide-delta configuration is covered separately. Historical source evidence is
+retained; joint comparison and human sign-off remain pending.
 Stage names are work labels, not shared property IDs (stage S1 != property S1).
 
 | Stage | Meaning | Deliverables / completion gate | Current status |

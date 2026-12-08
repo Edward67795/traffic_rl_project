@@ -1,6 +1,6 @@
 # SPIN project context and execution pipeline
 
-Last updated: 2026-11-24 (America/New_York).
+Last updated: 2026-12-07 (Pacific/Honolulu).
 
 ## Start here
 
@@ -760,3 +760,124 @@ implemented. See the next execution record for actual validation results.
 - Current report writing needs no RL training or model change. Human review
   remains deferred; later latest-patch alignment and regressions are pending.
 - No experiments executed or metrics changed for this documentation update.
+
+### 2026-12-07: user resumed final verification after merge
+
+- User merged verification at ceffe72; clean initial tree, ahead12 of tracking
+  feature ref. Assistant performed no Git writes. Resume SPIN final work.
+- Teammate confirmed sole semantic change delta_time>max_green rejection and
+  D4 after normal step return. Shared-contract edit remains pending permission;
+  record agreed semantics locally without modifying properties.md.
+- Updated only SPIN constructor validation/contract tests/registry metadata.
+  Old72 rows and sources frozen; current71 rows46PASS25FAIL, all25v1PASS.
+  Wide-delta input is rejected, not propertyPASS. All71 retained verdicts agree.
+- Actual44 contract matches16accepted28rejected;14 test methods pass; both
+  96-case trace suites match. Full SUMO38 matches plus expected negative control;
+  current20 finite prefixes11reproduced9L0 nonreproduced. See alignment document
+  and summary JSON for exact observation counts, commands and hashes.
+- Results/raw audit passes; historical source evidence retained. No fresh
+  isolated-copy run/fairness-fixture run claimed. Human review still pending.
+- Next: user-guided human review, aligned joint comparison and final reporting.
+  Do not sign off on behalf of user; do not push/commit/PR/merge automatically.
+- Teammate clarified Claude Code generated report initial draft. Correct prior
+  attribution in final report; no fabricated human review or LLM-1 status.
+
+### 2026-12-07: first guided review note
+
+- User acknowledged understanding of v0 warmup accounting and internal versus
+  displayed phase after explanation, and requested concise notes in 人工审核.md.
+- Created that English-language record and linked it from README. This is
+  conceptual understanding, not independent source inspection or model approval.
+- No checklist sign-off, model changes or experiments. Next guided topic:
+  action eligibility, yellow transitions and decision-time accounting.
+
+### 2026-12-07: user accepted scoped initialization review
+
+The user explicitly accepted initialization/warmup source-to-Promela
+correspondence after joint walkthrough and archived reset-trace comparison.
+Recorded scoped PASS in 人工审核.md; overall and broader checklist rows remain
+pending. Round2 action execution/timing started, not yet approved. No code
+changes, new experiments or Git actions for this review checkpoint.
+
+### 2026-12-07: action/timing guided review accepted
+
+User explicitly accepted round2 action eligibility, yellow generation and
+decision-time accounting. Recorded scoped PASS in 人工审核.md. Round3 v1
+validation/forcing walkthrough started; approval pending. No experiments,
+model edits or Git operations for this review entry.
+
+### 2026-12-07: validation/forcing review accepted
+
+User confirmed scoped round3 validation and max-green forcing correspondence.
+Round4 S1/T1/T2 monitor review started, not yet approved; explicitly explain
+S1 structural codebook dependence and T2 no-yellow vacuity. No new experiments
+or implementation edits for this review checkpoint.
+
+### 2026-12-07: scoped transition-monitor review and deferred Y1
+
+User accepted recording the current T2 duration/opposite-next-green/eventual
+completion checks within scope. Yellow-direction continuity/matching remains
+open as Y1 in 人工审核.md and REVIEW_CHECKLIST.md; reconcile shared T2 wording
+and reachable transitions later. Do not assume T1/C1 detects it, or call the
+full T2 coverage approved. No implementation changes, reruns or new verdicts.
+
+### 2026-12-07: G1/G2 scoped review accepted
+
+User accepted round5 displayed-green minimum/maximum monitors and separate
+G2 decision-boundary controller-age check. Recorded PASS in 人工审核.md.
+Round6 L1 waiting/C1 boundary consistency started; decision pending. Y1 remains
+open. No model edits, experiments or Git operations for this review entry.
+
+### 2026-12-07: L1/C1 scoped review accepted and progress grouped
+
+User accepted round6 bounded-wait and normal-step-boundary C1 semantics. Six
+guided rounds now have decisions; round4 retains open Y1. Remaining sessions:
+static/finite abstraction; L2/fairness; witness/proof/joint evidence; Y1 closure
+and checklist reconciliation. Counts are discussion groups, not full coverage
+or overall sign-off. No new experiments or implementation edits.
+
+### 2026-12-07: finite/environment abstraction review accepted
+
+User accepted scoped round7 static-program takeover, pre-step sampling and
+finite saturation rationale, with fixed-model limitations retained. Recorded
+PASS in 人工审核.md. L2/fairness, witness/joint evidence and Y1/checklist closure
+remain. No model edits, experiments or Git actions at this checkpoint.
+
+### 2026-12-07: L2/fairness scoped review accepted
+
+User explicitly accepted round8 recurring sampled service, three input-premise
+modes, feasibility evidence and the ongoing-loop assumption. Recorded scoped
+PASS in 人工审核.md, retaining conditional/model-only guarantees and finite
+replay limits. No new fairness-fixture run, implementation edit or Git action.
+Remaining: witness/joint-evidence review, open Y1 and checklist reconciliation.
+
+### 2026-12-07: witness interpretation accepted; Y1 rationale prepared
+
+User accepted round9 finite/cyclic witness and replay/proof interpretation.
+Joint table assembly remains pending. Inspected all model signal writers for
+Y1: static cycle and takeover-controlled yellow loop prohibit yellow-direction
+alternation; proposed structural resolution awaits user acceptance. No model
+changes, experiments or overall checklist sign-off.
+
+### 2026-12-07: Y1 accepted and guided SPIN review reconciled
+
+User accepted Y1 structural resolution after all model signal writers were
+inspected. Ten guided rounds now have explicit scoped user acceptance.
+REVIEW_CHECKLIST.md reconciles topics against rounds; joint comparison remains
+pending. This is assisted review of presented evidence, not independent
+line-by-line audit or abstraction proof. No implementation changes or reruns;
+71 rows46PASS25FAIL remain. Shared D4 wording still awaits authorization.
+Next: aligned joint comparison and final report/slides with accurate LLM
+provenance; do not automatically perform Git actions.
+
+### 2026-12-07: paired tool evidence and delivery material
+
+Generated comparison from supplied ESBMC CSV/raw and current SPIN metadata:
+22 ordinary pairs,22 agreeing; T1-v0-y0-L1 has no SPIN counterpart. Ten
+nonordinary ESBMC rows are listed separately, not mispaired. compare_tools.py
+exited0 and records input/script hashes; no tool verification was rerun.
+TOOL_COMPARISON.md explains bounded/exhaustive/induction scope, non-comparable
+time/memory definitions, states, witnesses and unrecorded labor. LLM_USE.md
+corrects report provenance and separates assistance from clean-session trials.
+D4_PROPOSAL.md prepares confirmed wording without editing shared properties.md.
+Final joint owner review/provenance confirmation remains pending; no Git actions.

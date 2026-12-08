@@ -1,0 +1,43 @@
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (yellow_completion)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 44 byte, depth reached 1821, errors: 0
+     1625 states, stored (1809 visited)
+      409 states, matched
+     2218 transitions (= visited+matched)
+        0 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.112	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.266	actual memory usage for states
+    2.000	memory used for hash table (-w18)
+    5.341	memory used for DFS stack (-m100000)
+    7.536	total actual memory usage
+
+
+unreached in init
+	controller.pml:136, state 2, "rejected = 1"
+	controller.pml:136, state 3, "printf('REJECT 1\n')"
+	controller.pml:141, state 10, "rejected = 1"
+	controller.pml:141, state 11, "printf('REJECT 1\n')"
+	controller.pml:147, state 18, "rejected = 1"
+	controller.pml:147, state 19, "printf('REJECT 2\n')"
+	controller.pml:152, state 26, "rejected = 1"
+	controller.pml:152, state 27, "printf('REJECT 3\n')"
+	controller.pml:193, state 114, "rejected = 1"
+	controller.pml:193, state 115, "printf('REJECT 4\n')"
+	controller.pml:231, state 274, "-end-"
+	(11 of 274 states)
+unreached in claim yellow_completion
+	_spin_nvr.tmp:10, state 13, "-end-"
+	(1 of 13 states)
+
+pan: elapsed time 0 seconds

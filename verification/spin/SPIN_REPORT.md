@@ -1,8 +1,55 @@
 # Formal verification of traffic-signal control with SPIN
 
 Status: SPIN technical draft for the joint CSEE E6863 report. Automated checks
-and real-source validation are complete for the experiments below; human model
-review and the teammate's numerical ESBMC evidence remain pending.
+and real-source validation include the current-patch update below; human model
+review and assembly of the numerical joint-tool comparison remain pending.
+
+## Joint comparison update (2026-12-07)
+
+The archived evidence yields22 ordinary matched configurations (15 v0,7 v1),
+all with agreeing verdicts. This is verdict agreement under matched parameter/
+input/fidelity settings, not equal proof scope: ESBMC is bounded while SPIN
+checks its finite model exhaustively, with additional T2 eventual completion.
+ESBMC's static-plus-zero-yellow T1 case has no current SPIN counterpart and is
+excluded. Auxiliary/parametric/induction rows are discussed separately. Saved
+ESBMC runs have not been independently rerun or assigned inferred historical
+source hashes. Timing/memory metrics use different definitions and do not
+justify speedup claims. See TOOL_COMPARISON.md and paired-results.csv for data;
+LLM_USE.md provides corrected provenance and D4_PROPOSAL.md the pending shared
+wording. Final joint owner review remains pending.
+
+## Guided human-review update (2026-12-07)
+
+Ke completed ten guided review discussions with Codex assistance and explicitly
+accepted the presented source/model correspondence, monitor meanings, timing
+abstractions, fairness and selected witness interpretations within their
+documented scope. This was not an independent line-by-line audit or a formal
+abstraction-correctness proof. The yellow-direction question Y1 was resolved
+by inspection of all signal-writing rules: the fixed static cycle and takeover
+loop preserve yellow direction; the existing T2 monitor separately checks the
+opposite next green. No standalone yellow-direction monitor was added, and
+this rationale must be revisited if signal-writing rules change. See 人工审核.md
+and REVIEW_CHECKLIST.md. Joint comparison review and shared D4 wording remain
+pending; earlier pending-human-review statements below are historical.
+
+## Current final-report update (2026-12-07)
+
+After the user merged the latest verification branch at ceffe72, Promela was
+aligned with the current patch's delta_time > max_green rejection. All 71
+admitted configurations were rerun: 46 PASS and 25 FAIL; all 25 v1 rows PASS.
+The old wide-delta v1 configuration is now constructor-rejected and excluded
+from the formal property table, with separate contract evidence. All retained
+verdicts agree with the old dataset. 44 input-contract cases match (16 accepted,
+28 rejected); both finite trace suites and 14 monitor/classification tests pass.
+D4 has been confirmed by both owners: C1 only after normally completed decisions.
+Human review remains pending. Teammate ESBMC evidence is now available locally,
+but quantitative comparison remains to be assembled. See ALIGNMENT_20261207.md.
+
+## Historical status-report material
+
+The sections below preserve the November dataset and should not be copied as
+the latest results without the update above. The 72-row dataset, old-patch
+wide-delta finding and prior missing-evidence/D4 status are historical.
 
 ## Progress-report version qualification (2026-11-24)
 

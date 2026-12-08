@@ -48,6 +48,9 @@ PROBES = {
 }
 for tag,(delta,minimum,maximum) in PROBES.items():
     for version in ('v0','v1'):
+        # Rejected constructor inputs belong to check_v1.py, not property PASS rows.
+        if version == 'v1' and delta > maximum:
+            continue
         case=f'G2-{version}-default-{tag}'
         CASES[case]=('G2','default'); CASE_STAGE[case]='S5'
         PARAMETERS[case]={'delta':delta,'minimum':minimum,'maximum':maximum,'probe':tag}
@@ -183,7 +186,7 @@ def run_case(case_id, prop, scenario, args, network, versions):
                 'timing': 'time_s is verifier wall time only; generation/compile recorded separately',
                 'ce_length_convention': 'count ACTION events through failing state, including an unfinished decision; not guaranteed shortest',
                 'limitations': ['reference static timing, not real SUMO validation',
-                                'C1 decision-boundary interpretation pending D4']}
+                                'C1 checked after normal step return; D4 confirmed by both owners']}
     for path in [SPIN / 'models/controller.pml', SPIN / 'models/properties.pml',
                  Path(__file__).resolve(), SPIN / 'scripts/liveness.py']:
         metadata['model_sha256'][str(path.relative_to(REPO))] = hashlib.sha256(path.read_bytes()).hexdigest()
