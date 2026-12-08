@@ -1,0 +1,4 @@
+replaying 1 actions: [0]   (looking for P1)   [src v0]
+  t=10s  R1: RuntimeWarning in step 1 at environment.py:337: invalid value encountered in divide
+  t=10s  P1: step 1 advanced current_step by 0 (10 -> 10)
+P1 REPRODUCED in SUMO

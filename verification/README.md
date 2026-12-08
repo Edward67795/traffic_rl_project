@@ -42,6 +42,7 @@ python verification/esbmc/scripts/run_esbmc.py --all            # 33 entries -> 
 python verification/esbmc/scripts/results_table.py              # Markdown summary of results.csv
 python verification/esbmc/scripts/conformance_test.py --model v0 --level L1 --runs 30
 python verification/common/replay_in_sumo.py --ce verification/esbmc/results/raw/G2-v0-L1.txt
+python verification/common/replay_in_sumo.py --ce verification/esbmc/results/raw/R1-v0.txt --delta-time 0 --min-green 0 --max-green 0   # --ce reads only the actions
 python verification/esbmc/scripts/scaling_sweep.py --exp K && python verification/esbmc/scripts/scaling_sweep.py --plot
 pytest -q verification/esbmc/baselines/test_hypothesis.py
 ```
@@ -54,10 +55,10 @@ copy with `esbmc/model/v1_fix.patch` applied (`replay_in_sumo.py --src v1`,
 
 ## Main results
 
-| Version | Holds (K = 16) | Violated, with a counterexample replayed in SUMO |
+| Version | Holds (K = 16 unless noted) | Violated, with a counterexample replayed in SUMO |
 |---|---|---|
-| v0 | S1, T1, T2, G1, C1 with the default parameters and the L0 stub | G2, L1, R1, P1; T1 with `yellow_time=0`; T2 and C1 with out-of-range actions; T2, G1, C1, G2, T1 (`yellow_time=0`) and L1 with the L1 stub (SUMO's static program) |
-| v1 | all nine properties with the L1 stub; G2 for all `delta_time` in 1..20, `min_green` in 0..12, `max_green` in 5..16; G2 and C1 for unbounded executions (one-step induction) | none |
+| v0 | S1, T1, T2, G1, C1 with the default parameters and the L0 stub | G2; R1 (`delta_time=0` or `max_green=0`); P1 (`delta_time<=0`); T2 and C1 with out-of-range actions; T2, G1, C1, G2, T1 (`yellow_time=0`) and L1 with the L1 stub (SUMO's static program). The L0-stub counterexamples for L1 and for T1 with `yellow_time=0` keep phase 0 past t = 43 s and do not reproduce in SUMO; their L1-stub counterexamples do. |
+| v1 | S1, T1, T2, G1, G2, L1, C1 with the L1 stub; R1 for every accepted `delta_time` in 0..10 and `max_green` in 0..90 (the observation's divisions, right after construction); P1 for every accepted `delta_time` in -1..6 (K = 4, L0 stub); G2 for every accepted `delta_time` in 1..20, `min_green` in 0..12, `max_green` in 5..16; G2 and C1 for unbounded executions (one-step induction) | none |
 
 Defects: F1 max_green never enforced; F2 SUMO's static program runs until the first switch;
 F3 out-of-range actions accepted; F4 `yellow_time=0` accepted; F5 the naive max-green fix fails
