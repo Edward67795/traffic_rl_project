@@ -1,0 +1,5 @@
+replaying 0 actions: []   (looking for R1)   [src v0]
+  t=0s  G2: observed green longer than max_green
+  t=6s  L1: EW waited too long for green
+  t=10s  R1: ZeroDivisionError in reset() at environment.py:429 (_get_state): division by zero
+R1 REPRODUCED in SUMO
