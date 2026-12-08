@@ -1,10 +1,12 @@
-<!-- Snapshot of the "ESBMC · Edward" tab of the shared plan doc (rev 23, 2026-11-09).
+<!-- Snapshot of the "ESBMC · Zehao" tab of the shared plan doc (rev 23, 2026-11-09).
      The live doc is the source of truth; progress boxes are ticked there, not here.
      Changed since the 11-06 snapshot: E10 rewritten after the TA's proposal feedback
      (LLM-1 bug finding, LLM-2 repair loop, LLM-3 record of LLM use); E10.1c now runs
-     reset() and step() for parameter-only claims (Codex review of PR #12). -->
+     reset() and step() for parameter-only claims (Codex review of PR #12).
+     2026-12-08: the Claude account name was replaced by the real name Zehao; nothing
+     else changed. -->
 
-# ESBMC 计划（Edward）
+# ESBMC 计划（Zehao）
 
 11/15 前要在 ESBMC 里拿到 G2、T1、C1 三个反例并在 SUMO 里复现；11/29 前完成 v1 修复和所有性质的复验。代码全文在子 tab「ESBMC 代码」。
 
@@ -581,7 +583,7 @@ G2 需要连续约 11 步不请求切换，随机生成很难碰到；参数化�
 
 ### E10 LLM 工具（TA 11/9 要求）
 
-TA 对 proposal 的回复：“Lets add one more non-verification tool and some LLM tool use as well.”非验证工具由 E9 覆盖：mypy/pylint 静态分析和 Hypothesis property-based testing。LLM 分三部分：LLM-1 让 LLM 找 bug，填对比表的 LLM 列；LLM-2 让 LLM 修 bug，用 ESBMC 复验；LLM-3 记录项目里已经用到的 LLM。分工按 D2：LLM-1、LLM-2 和 LLM-3 的 ESBMC 部分归 Edward，LLM-3 的 SPIN 部分归队友。
+TA 对 proposal 的回复：“Lets add one more non-verification tool and some LLM tool use as well.”非验证工具由 E9 覆盖：mypy/pylint 静态分析和 Hypothesis property-based testing。LLM 分三部分：LLM-1 让 LLM 找 bug，填对比表的 LLM 列；LLM-2 让 LLM 修 bug，用 ESBMC 复验；LLM-3 记录项目里已经用到的 LLM。分工按 D2：LLM-1、LLM-2 和 LLM-3 的 ESBMC 部分归 Zehao，LLM-3 的 SPIN 部分归队友。
 
 防泄漏规则，LLM-1 和 LLM-2 都适用：
 
@@ -661,7 +663,7 @@ file and a two-sentence explanation. Do not change the harness.
 | 工具 | 做了什么 | 人做的核对 | 证据 |
 | --- | --- | --- | --- |
 | Claude（claude.ai 对话） | 写计划，抽取模型，写 harness、stub 和脚本的初版 | 每个结论都在 SUMO 回放或 CPython 里复核；一致性测试检查模型和 SUMO 是否一致 | 本 doc；PR #1 |
-| Claude Code（VS Code） | 在 M4 上执行 E1–E12.1 并开 PR；从反例里不可能出现的数值发现 Homebrew ESBMC 的 try bug | Edward 看每个 PR，Codex 自动审查 | PR #3–#11 |
+| Claude Code（VS Code） | 在 M4 上执行 E1–E12.1 并开 PR；从反例里不可能出现的数值发现 Homebrew ESBMC 的 try bug | Zehao 看每个 PR，Codex 自动审查 | PR #3–#11 |
 | OpenAI Codex（PR 自动审查） | 审 PR #1 时指出 v1 没有拒绝 `delta_time > max_green`，而我们的参数化 harness 因为范围太窄没抓到。PR #1 一共提了 3 条意见，PR #12 又提了 1 条（E10.1c 的核对方法会低估 LLM 的检出率），4 条都成立 | 放宽范围后 ESBMC 在 7 s 内复现，加上检查后 PASS | PR #1、#12 的审查评论；PR #2 |
 | OpenAI Codex（队友） | 写 Promela 模型和 SPIN 脚本 | `check_traces.py` 对照 Python 参考模型 | 队友补：哪些部分是生成的、手改了几处、对照时抓到几次模型错误 |
 
