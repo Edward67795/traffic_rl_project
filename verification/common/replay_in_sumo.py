@@ -5,14 +5,24 @@ a temporary copy with verification/esbmc/model/v1_fix.patch applied (common/sumo
 src/ is never edited).
 
 The per-second checks reuse the exact monitor code of verification/esbmc/model/traci_stub.py,
-so "FAIL in ESBMC" and "FAIL in SUMO" mean the same thing.
+so "FAIL in ESBMC" and "FAIL in SUMO" mean the same thing. G2 and C1 are also checked on the
+controller's state after every step. R1 and P1 are checked on the environment itself:
+  R1  an exception from the controller code in environment.py (__init__, reset() or step()),
+      or a numpy floating-point RuntimeWarning from it (numpy turns a division by zero into a
+      warning and inf/nan, not an exception). A failure of SUMO, TraCI, sumolib, the OS or
+      this tool is not R1: it stops the replay with no verdict (exit code 2);
+  P1  a step() that returns without advancing current_step by at least 1.
 
 Usage (repo root, venv active, SUMO_HOME set):
     python verification/common/replay_in_sumo.py --actions 1,0,0,0,0,0,0,0,0,0,0,0,0
     python verification/common/replay_in_sumo.py --ce verification/esbmc/results/raw/G2-v0.txt
     python verification/common/replay_in_sumo.py --actions 1,0,1 --yellow-time 0
     python verification/common/replay_in_sumo.py --ce verification/esbmc/results/raw/G2-v0.txt --src v1
-Exit code 0 = the counterexample reproduces (at least one property fails), 1 = it does not.
+    python verification/common/replay_in_sumo.py --actions "" --delta-time 0 --min-green 0 --max-green 0
+    python verification/common/replay_in_sumo.py --actions 0 --delta-time 0 --property P1
+--ce reads only the actions; pass a counterexample's parameters with the options above.
+Exit code 0 = the counterexample reproduces (at least one property fails), 1 = it does not,
+2 = no verdict (the replay could not run).
 A ValueError from v1 (a rejected parameter or action) is reported but is not a property failure.
 """
 import argparse
@@ -20,6 +30,8 @@ import contextlib
 import io
 import os
 import sys
+import traceback
+import warnings
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -43,6 +55,70 @@ def load_monitors(min_green, max_green, yellow_time):
         ns["MON_MIN_GREEN"], ns["MON_MAX_GREEN"], ns["MON_YELLOW"] = min_green, max_green, yellow_time
         monitors[prop] = (ns["TraciStub"](), ns["classify"])
     return monitors
+
+
+def in_env(filename):
+    """True for the environment module: src/environment.py or the patched v1 copy."""
+    return Path(filename).name == "environment.py"
+
+
+def r1_message(e, stage):
+    """R1 failure for an exception, located at its innermost frame inside environment.py."""
+    where, tb = "", e.__traceback__
+    while tb is not None:
+        code = tb.tb_frame.f_code
+        if in_env(code.co_filename):
+            where = f" at environment.py:{tb.tb_lineno} ({code.co_name})"
+        tb = tb.tb_next
+    return f"R1: {type(e).__name__} in {stage}{where}: {e}"
+
+
+INFRA_PACKAGES = ("traci", "sumolib")
+TOOL_FILES = (Path(__file__).name, STUB.name)
+
+
+def classify_exception(e):
+    """Sort an exception from a call into the environment:
+    "rejected"  a ValueError raised by environment.py itself (v1's parameter and action checks);
+    "setup"     a failure of SUMO, TraCI, sumolib, the OS or this tool, e.g. a missing SUMO
+                binary or a route file SUMO cannot load: not a property verdict;
+    "R1"        any other exception: a runtime error of the controller code."""
+    innermost, tb = "", e.__traceback__
+    while tb is not None:
+        innermost, tb = tb.tb_frame.f_code.co_filename, tb.tb_next
+    if isinstance(e, ValueError) and in_env(innermost):
+        return "rejected"
+    if (isinstance(e, (OSError, SystemExit)) or type(e).__module__.split(".")[0] in INFRA_PACKAGES
+            or any(part in INFRA_PACKAGES for part in Path(innermost).parts)
+            or Path(innermost).name in TOOL_FILES):
+        return "setup"
+    return "R1"
+
+
+def no_verdict(e, stage):
+    """Report a setup failure (see classify_exception) and return exit code 2."""
+    traceback.print_exception(e, file=sys.stderr)
+    print(f"NO VERDICT: the replay stopped in {stage} on a failure outside the controller code "
+          f"({type(e).__name__}: {e})")
+    return 2
+
+
+@contextlib.contextmanager
+def env_call(stage, failures, now):
+    """Run one call into the environment with its prints hidden. A RuntimeWarning issued from
+    environment.py (numpy division by zero or invalid value) becomes an R1 failure; other
+    warnings are shown as usual. Exceptions propagate to the caller."""
+    caught = []
+    try:
+        with warnings.catch_warnings(record=True) as caught, contextlib.redirect_stdout(io.StringIO()):
+            warnings.simplefilter("always", RuntimeWarning)
+            yield
+    finally:
+        for w in caught:
+            if issubclass(w.category, RuntimeWarning) and in_env(w.filename):
+                failures.append((now(), f"R1: RuntimeWarning in {stage} at environment.py:{w.lineno}: {w.message}"))
+            else:
+                warnings.showwarning(w.message, w.category, w.filename, w.lineno)
 
 
 def report(failures, target):
@@ -92,8 +168,11 @@ def main():
           + f"   [src {args.src}]")
 
     os.chdir(REPO)
-    import traci
-    SumoTrafficEnv = load_sumo_env(args.src)
+    try:
+        import traci
+        SumoTrafficEnv = load_sumo_env(args.src)
+    except (Exception, SystemExit) as e:   # e.g. SUMO_HOME not set, or v1_fix.patch does not apply
+        return no_verdict(e, "loading the environment")
 
     monitors = load_monitors(args.min_green, args.max_green, args.yellow_time)
     failed = set()
@@ -113,33 +192,63 @@ def main():
                 failures.append((traci.simulation.getTime(), str(e)))
         return real_step(*a, **k)
 
+    def now():
+        try:
+            return traci.simulation.getTime()
+        except Exception:            # SUMO is not running (yet)
+            return 0.0
+
     traci.simulationStep = observed_step
     try:
-        with contextlib.redirect_stdout(io.StringIO()):
+        with env_call("__init__", failures, now):
             env = SumoTrafficEnv("networks/single_intersection.net.xml",
                                  f"scenarios/{args.scenario}.rou.xml",
                                  delta_time=args.delta_time, yellow_time=args.yellow_time,
                                  min_green=args.min_green, max_green=args.max_green)
-    except ValueError as e:          # v1 rejects invalid parameters in __init__, before SUMO starts
-        return report([(0.0, f"ValueError: {e}")], target)
-    with contextlib.redirect_stdout(io.StringIO()):
-        env.reset(seed=0)
-    phase_ns, phase_ew = env.phase_states[0], env.phase_states[1]
-    for i, a in enumerate(actions, 1):
+    except (Exception, SystemExit) as e:    # sumolib exits when it cannot find the SUMO binary
+        kind = classify_exception(e)
+        if kind == "rejected":       # v1 rejects invalid parameters in __init__, before SUMO starts
+            return report([(0.0, f"ValueError: {e}")], target)
+        if kind == "setup":
+            return no_verdict(e, "__init__")
+        return report(failures + [(0.0, r1_message(e, "__init__"))], target)
+    try:
         try:
-            with contextlib.redirect_stdout(io.StringIO()):
-                env.step(a)
-        except ValueError as e:      # v1 rejects invalid actions
-            failures.append((traci.simulation.getTime(), f"ValueError: {e}"))
-            break
-        shown = traci.trafficlight.getRedYellowGreenState("center")
-        if env.phase_duration > env.max_green:
-            failures.append((traci.simulation.getTime(), f"G2: phase_duration={env.phase_duration} after step {i}"))
-        if env.current_phase not in (0, 1):
-            failures.append((traci.simulation.getTime(), f"C1: current_phase={env.current_phase} after step {i}"))
-        elif shown != (phase_ns if env.current_phase == 0 else phase_ew):
-            failures.append((traci.simulation.getTime(), f"C1: controller phase {env.current_phase} but SUMO shows {shown} after step {i}"))
-    env.close()
+            with env_call("reset()", failures, now):
+                env.reset(seed=0)
+        except (Exception, SystemExit) as e:
+            kind = classify_exception(e)
+            if kind == "setup":      # e.g. SUMO did not start
+                return no_verdict(e, "reset()")
+            # R1, e.g. max_green=0: division by zero in the first observation
+            failures.append((now(), f"ValueError: {e}" if kind == "rejected" else r1_message(e, "reset()")))
+            return report(failures, target)
+        phase_ns, phase_ew = env.phase_states[0], env.phase_states[1]
+        for i, a in enumerate(actions, 1):
+            before = env.current_step
+            try:
+                with env_call(f"step {i}", failures, now):
+                    env.step(a)
+            except (Exception, SystemExit) as e:
+                kind = classify_exception(e)
+                if kind == "setup":  # e.g. SUMO or the TraCI connection failed
+                    return no_verdict(e, f"step {i}")
+                # "rejected": v1 rejects an invalid action; "R1": a runtime error inside step()
+                failures.append((now(), f"ValueError: {e}" if kind == "rejected" else r1_message(e, f"step {i}")))
+                break
+            if env.current_step < before + 1:      # P1: every step advances time by >= 1 s
+                failures.append((now(), f"P1: step {i} advanced current_step by "
+                                        f"{env.current_step - before} ({before} -> {env.current_step})"))
+            shown = traci.trafficlight.getRedYellowGreenState("center")
+            if env.phase_duration > env.max_green:
+                failures.append((now(), f"G2: phase_duration={env.phase_duration} after step {i}"))
+            if env.current_phase not in (0, 1):
+                failures.append((now(), f"C1: current_phase={env.current_phase} after step {i}"))
+            elif shown != (phase_ns if env.current_phase == 0 else phase_ew):
+                failures.append((now(), f"C1: controller phase {env.current_phase} but SUMO shows {shown} after step {i}"))
+    finally:
+        with contextlib.suppress(Exception), contextlib.redirect_stdout(io.StringIO()):
+            env.close()
     return report(failures, target)
 
 
