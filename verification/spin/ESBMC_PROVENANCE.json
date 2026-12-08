@@ -9,11 +9,17 @@
   "patch_last_change": "178d4e0",
   "owner_confirmation": "Archived v1/v1naive outputs correspond to current patch; PR2 introduced wide-delta rejection, PR9 archived results.",
   "extra_regression": {
-    "status": "owner-reported, not locally inspected yet",
+    "status": "locally inspected CSV and all 35 raw verdict markers; 28 ordinary verdicts match current SPIN counterparts",
     "pr": 14,
     "date": "2026-12-07",
     "path": "verification/esbmc/baselines/llm/repair/checks.csv",
-    "description": "Seven shared v1 L1 K16 checks and v0 baselines reportedly reproduce archived verdicts."
+    "description": "Seven shared properties in each of L0/L1 and v0/v1; all 14 ordinary v1 checks PASS at K=16. All 28 ordinary verdicts agree with corresponding SPIN rows. This is inspection of supplied runs, not a new ESBMC execution.",
+    "inspected": "2026-12-08",
+    "csv_sha256": "4b2a9b8fe6653c2f493a2f3e7c83b7b8f9f4355f5fb08f7699cf8389369d63c9",
+    "rows": 35,
+    "ordinary_regression_rows": 28,
+    "v1_L0_pass": 7,
+    "v1_L1_pass": 7
   },
   "limits": [
     "No local ESBMC rerun by SPIN assistant",

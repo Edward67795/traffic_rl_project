@@ -2,16 +2,12 @@
 
 ## Status
 
-Target: verification. Do not open/merge automatically. Before opening, commit
-the current cleanup, fetch and merge the latest agreed verification branch
-using GitHub Desktop, then inspect conflicts and any new reference changes.
-The current local tracking ref may not yet include teammate PR14.
-
-Completed: current patch alignment/regression, guided review,22 agreeing
-paired verdicts, owner-confirmed ESBMC archive provenance, scoped AI guidance.
-Shared D4 update remains pending a comment in the shared status document;
-neither the user nor assistant has recorded posting that comment. Ask the
-teammate to post/confirm it before editing properties.md.
+Target: verification. User explicitly authorized the D4 edit and opening this
+PR on 2026-12-08, including the necessary scoped commit/push. Do not merge it.
+Latest verification is merged at08153ce, including PR13/14. The shared-status
+D4 comment is user-confirmed; the agreed definition is now in properties.md.
+PR14 CSV/raw evidence has been locally inspected. Full historical logs and
+snapshots remain; prioritize the active implementation and documentation below.
 
 ## Proposed title
 
@@ -38,14 +34,15 @@ raw witnesses via results.csv and report.md rather than treating duplicate
 snapshots as current implementation. No compiled binaries are intended.
 Feature-added root AGENTS.md/codex.md are excluded; SPIN guidance is scoped
 under verification/spin. Original src and ESBMC implementation are unchanged
-by SPIN work. Shared D4 is not included yet; update this paragraph if/when
-its authorized change is added.
+by SPIN work. The authorized shared D4 definition is included in properties.md.
 
 ## Current non-results review paths
 
-This local draft lists 33 non-results paths. Recompute against the
-latest PR base after merging; file counts may change.
+35 active non-results paths (including the shared D4 definition).
+Prioritize these over the historical raw/snapshot archive:
 
+- `"verification/spin/\344\272\272\345\267\245\345\256\241\346\240\270.md"`
+- `verification/properties.md`
 - `verification/spin/AGENTS.md`
 - `verification/spin/ALIGNMENT_20261207.md`
 - `verification/spin/D4_PROPOSAL.md`

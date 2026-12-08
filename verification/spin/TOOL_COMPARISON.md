@@ -12,13 +12,16 @@ archived runs, not new local executions by the SPIN assistant. **The ESBMC
 owner has confirmed the archived patch version.** Local history agrees:
 PR #2 (`178d4e0`) introduced wide-delta rejection (env_core_v1 blob `6dd75b4`);
 results were archived in PR #9 (`8424814`). This confirms the versioned patch,
-not a retrospectively recorded per-run digest. The owner reports an additional
-December7 regression in PR #14; those files are not yet inspected locally.
+not a retrospectively recorded per-run digest. PR #14 evidence was locally inspected on December8:35 CSV rows and all raw
+verdict markers match; all28 ordinary regression verdicts agree with current
+SPIN counterparts, including14 v1 PASS rows across L0/L1. This is inspection
+of supplied logs, not a new ESBMC execution. These overlap the primary22 pairs
+and must not be added as50 distinct cases.
 See [confirmation](ESBMC_PROVENANCE.json).
 
-- [Paired table](results/comparison-20261207-confirmed/paired-results.md)
-- [Full numerical data](results/comparison-20261207-confirmed/paired-results.csv)
-- [Input hashes and exclusions](results/comparison-20261207-confirmed/summary.json)
+- [Paired table](results/comparison-20261208-pr14/paired-results.md)
+- [Full numerical data](results/comparison-20261208-pr14/paired-results.csv)
+- [Input hashes and exclusions](results/comparison-20261208-pr14/summary.json)
 - [Current SPIN alignment](ALIGNMENT_20261207.md)
 - [Guided review](人工审核.md)
 
@@ -98,7 +101,7 @@ choices, monitor construction, fairness and source validation.
 
 Use these tables as SPIN's evidence contribution. Joint comparison assembly is
 now available; archived patch provenance is owner-confirmed. Final joint
-report review and integration remain pending. A shared D4 edit is prepared separately, not
-applied to properties.md without authorization. See [proposal](D4_PROPOSAL.md).
+report review and integration remain pending. The shared D4 definition is now applied to properties.md after explicit
+authorization and confirmation of the shared-status comment. See [record](D4_PROPOSAL.md).
 LLM experiment1/2 status must come from their owner; existing Codex assistance
 is provenance, not an independent clean-session LLM experiment.

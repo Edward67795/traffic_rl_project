@@ -23,14 +23,16 @@ The user has accepted ten guided SPIN review rounds; see [review notes](人工�
 and [checklist](REVIEW_CHECKLIST.md). This is assisted review of the documented
 scope, not an independent line-by-line audit or a general abstraction proof.
 Y1 is resolved by the current transition rules, not a new monitor. The [joint comparison](TOOL_COMPARISON.md) is assembled:22 paired verdicts
-agree; archived ESBMC patch provenance is confirmed; final report review/integration remain pending.
+agree; archived ESBMC patch provenance and PR14 CSV/raw evidence are confirmed;
+final report review/integration remain pending.
 See [alignment record](ALIGNMENT_20261207.md) for commands, live SUMO results,
 version hashes, limitations and next steps.
 
 Both owners confirmed D4: C1 is checked after each normally returning step,
 after yellow and the regular interval; rejected steps are not completed
 decisions. No C1 check is added inside a decision or immediately after reset.
-The shared properties.md wording still awaits an authorized shared-doc update.
+The confirmed D4 definition is now recorded in [shared properties.md](../properties.md),
+after the user confirmed the shared-status comment and authorized the edit.
 
 ## Report navigation for the teammate
 
@@ -38,7 +40,7 @@ The shared properties.md wording still awaits an authorized shared-doc update.
 |---|---|
 | Paired tool results, metrics and guarantee differences | [TOOL_COMPARISON.md](TOOL_COMPARISON.md) |
 | Pre-PR checklist and draft review focus | [PR_PREPARATION.md](PR_PREPARATION.md) |
-| Prepared shared D4 wording (not applied) | [D4_PROPOSAL.md](D4_PROPOSAL.md) |
+| Confirmed shared D4 wording | [D4_PROPOSAL.md](D4_PROPOSAL.md) |
 | Confirmed ESBMC archive provenance | [ESBMC_PROVENANCE.json](ESBMC_PROVENANCE.json) |
 | SPIN LLM provenance and suggested disclosure | [LLM_USE.md](LLM_USE.md) |
 | Latest patch alignment, rerun and D4 | [ALIGNMENT_20261207.md](ALIGNMENT_20261207.md) |

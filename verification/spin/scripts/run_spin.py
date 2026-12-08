@@ -300,7 +300,7 @@ def run_case(case_id, prop, scenario, args, network, versions):
     if prop == 'L1':
         row['notes'] += f';wait_limit={maximum + 2 * yellow}s;warmup and yellow included'
     if prop == 'C1':
-        row['notes'] += ';C1 sampled after decision;D4 unavailable'
+        row['notes'] += ';C1 sampled after normally completed decision;D4 confirmed'
     if scenario == 'y0' and prop == 'T2':
         row['notes'] += ';observed-yellow obligation;T1 separately checks missing yellow'
     metadata['result'] = row

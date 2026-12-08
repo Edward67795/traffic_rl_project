@@ -1,10 +1,10 @@
-# Proposed shared D4 wording (not applied)
+# Shared D4 wording (applied 2026-12-08)
 
 Both owners confirmed the following semantics in the supplied coordination
-message. This file is SPIN-local preparation; properties.md remains unchanged
-until authorized shared-contract editing.
+message. The user confirmed the shared-status comment and explicitly authorized
+updating properties.md on 2026-12-08. The definition below is now applied.
 
-## Proposed definition
+## Confirmed definition
 
 C1 is checked only after each step() returns normally. Any yellow interval and
 following delta_time seconds have completed. current_phase must belong to
@@ -19,6 +19,6 @@ Proposed C1 table cell: "After each normally completed decision; see D4 below."
 
 ## Integration note
 
-Replace "depends on decision D4" and append the definition only with shared-doc
-authorization. Historical raw logs/CSV notes saying D4 unavailable remain
+Replaced "depends on decision D4" and appended the confirmed definition with
+shared-doc authorization. Historical raw logs/CSV notes saying D4 unavailable remain
 historical; current semantics are recorded here and in MODEL_MAPPING.md.

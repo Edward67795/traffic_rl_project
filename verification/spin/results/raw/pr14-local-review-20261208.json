@@ -1,0 +1,312 @@
+{
+  "kind": "supplied-esbmc-evidence-inspection-not-new-execution",
+  "csv": "verification/esbmc/baselines/llm/repair/checks.csv",
+  "csv_sha256": "4b2a9b8fe6653c2f493a2f3e7c83b7b8f9f4355f5fb08f7699cf8389369d63c9",
+  "rows": 35,
+  "ordinary_pairs": 28,
+  "ordinary_agreeing": 28,
+  "note": "These supplementary pairs overlap the primary22; do not sum them as50 distinct cases. K and witness lengths may differ from earlier archives.",
+  "checks": [
+    {
+      "tag": "reg-S1-L0-v0",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-S1-L0-v0.txt",
+      "sha256": "dba6d278b4ab8b3d64c9ecdaec1b24467ce5332e941402200d7192a9d30c907c",
+      "spin_case": "S1-v0-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-S1-L0-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-S1-L0-v1.txt",
+      "sha256": "6d32ec59f183576aaa83ec190913f55eea7dbc30770dcfb0a80b5e14b9b6def1",
+      "spin_case": "S1-v1-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-T1-L0-v0",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-T1-L0-v0.txt",
+      "sha256": "0710a2cbedfb52d10c4009a45bdee1012d57230b830754ddc532cd73f6b9ddbe",
+      "spin_case": "T1-v0-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-T1-L0-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-T1-L0-v1.txt",
+      "sha256": "2c7fb435e858bca4fb4dabd4a298c0941cca2716962c58a6dd1b29c6e0c385db",
+      "spin_case": "T1-v1-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-T2-L0-v0",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-T2-L0-v0.txt",
+      "sha256": "af6bde6b9924835999829f05a6a18911d3ecf3228d640083d549cb705cf1675d",
+      "spin_case": "T2-v0-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-T2-L0-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-T2-L0-v1.txt",
+      "sha256": "d8c6bb9abe1215ce065375bac6f4e2ecfa4700d76600ea459e471e7c76192b0a",
+      "spin_case": "T2-v1-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-G1-L0-v0",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-G1-L0-v0.txt",
+      "sha256": "f09f05e9c2375e54dafa25d4ae03152bd3795d0d1abe17590311b213e78d78ea",
+      "spin_case": "G1-v0-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-G1-L0-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-G1-L0-v1.txt",
+      "sha256": "8bad05f432e1d795e53ae81d666c407651b2640f054caf16b800cc527d3d263e",
+      "spin_case": "G1-v1-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-G2-L0-v0",
+      "result": "FAIL",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-G2-L0-v0.txt",
+      "sha256": "2e37cbd00e3e7313e6f840525aa8dd128ee0a8433ad25e5419f4459803786da7",
+      "spin_case": "G2-v0-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-G2-L0-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-G2-L0-v1.txt",
+      "sha256": "62dfd13c79b201474eb4f6ed274d8500629cda4a2ea1fde4211dc67e6bd3e41b",
+      "spin_case": "G2-v1-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-L1-L0-v0",
+      "result": "FAIL",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-L1-L0-v0.txt",
+      "sha256": "17d692db1c7b2ce8928b05f6d13d9e753990a7ba1a61c07179d5f95d3f86fe0e",
+      "spin_case": "L1-v0-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-L1-L0-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-L1-L0-v1.txt",
+      "sha256": "d67e71455066c577df607d83891bcf3e0a05f8621e608dabd974f78de170811b",
+      "spin_case": "L1-v1-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-C1-L0-v0",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-C1-L0-v0.txt",
+      "sha256": "da8bec83263c76439d2314f3154b8799cc0802559556f95ff6cd6dab17c9bb73",
+      "spin_case": "C1-v0-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-C1-L0-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-C1-L0-v1.txt",
+      "sha256": "b297a99884886e94ecb06b5c072780aca9a9e940a81d0613f94290feeac71c7e",
+      "spin_case": "C1-v1-default",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-S1-L1-v0",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-S1-L1-v0.txt",
+      "sha256": "cd26ac1ba349fe2fc13a9ec62696db49c713f0e715ee1729971d8eb6c99204c5",
+      "spin_case": "S1-v0-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-S1-L1-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-S1-L1-v1.txt",
+      "sha256": "d03467d09fc08607364938f69190c2f189e808ab46f8e12b132553472a04f24b",
+      "spin_case": "S1-v1-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-T1-L1-v0",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-T1-L1-v0.txt",
+      "sha256": "c451fa25c08639b7850d4e6c8eb7f2509a6b1f1ebf2f0dee777ad68d4006081c",
+      "spin_case": "T1-v0-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-T1-L1-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-T1-L1-v1.txt",
+      "sha256": "280027a769f399dd486a547caa7bbf598249e01bb2c5cdae8189c47f06b3f0c9",
+      "spin_case": "T1-v1-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-T2-L1-v0",
+      "result": "FAIL",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-T2-L1-v0.txt",
+      "sha256": "bc9e641d6ed9a9636193d860bfdee54319d03549ad714aaa724e4a423dbab2b0",
+      "spin_case": "T2-v0-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-T2-L1-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-T2-L1-v1.txt",
+      "sha256": "4d48c511fae182e1e88936c16088161eff2b9534bd3134d7dc020baa2f94b4c7",
+      "spin_case": "T2-v1-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-G1-L1-v0",
+      "result": "FAIL",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-G1-L1-v0.txt",
+      "sha256": "dca0b7b0d32a1d8def532a2729c6f6acff6fb5412cb5a101f04618cf8e19bd15",
+      "spin_case": "G1-v0-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-G1-L1-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-G1-L1-v1.txt",
+      "sha256": "ef217b2fc058037f3a1a528b690b2004dd5c7d25a25de0a3439d4a529a79e04f",
+      "spin_case": "G1-v1-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-G2-L1-v0",
+      "result": "FAIL",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-G2-L1-v0.txt",
+      "sha256": "5164a08e51577ee895099d79033f08b35cd266a2991d9fd17cf4393e02edebb9",
+      "spin_case": "G2-v0-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-G2-L1-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-G2-L1-v1.txt",
+      "sha256": "6cb34aab3c76aa51adfe8352134194d69abc5c0144213f3a534efe2642d15ba7",
+      "spin_case": "G2-v1-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-L1-L1-v0",
+      "result": "FAIL",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-L1-L1-v0.txt",
+      "sha256": "3e7ebbac6b86719d3ccf52a1736ae12da26b0d8df38954dc836afef3349983d8",
+      "spin_case": "L1-v0-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-L1-L1-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-L1-L1-v1.txt",
+      "sha256": "40ed3301c45c6ce2e14f9f0d7f2d43f0201c69ae86c0619128bef15812c37539",
+      "spin_case": "L1-v1-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-C1-L1-v0",
+      "result": "FAIL",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-C1-L1-v0.txt",
+      "sha256": "1c3f8f81e720379ae6e6d2a0f220bba8477525d359ee94613dd1b02da816c27e",
+      "spin_case": "C1-v0-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "reg-C1-L1-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/reg-C1-L1-v1.txt",
+      "sha256": "66c5f531d52f81dc8d0d6dcf2bc570c017ba635dba9a3a2c17fdc1a63c6780b0",
+      "spin_case": "C1-v1-L1",
+      "spin_verdict_agrees": true
+    },
+    {
+      "tag": "G2-L1-v1",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/G2-L1-v1.txt",
+      "sha256": "c6465d15b8971fdaae477d190c65eefa8ac3cd94681b6c91a967b2ce0f8f3062"
+    },
+    {
+      "tag": "G2-param-v1",
+      "result": "PASS",
+      "bound": "K=20",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/G2-param-v1.txt",
+      "sha256": "7f0901314106d2ab2c3375340bd2b21647c23d1a1039cfe8a225bc91f392f1e0"
+    },
+    {
+      "tag": "G2-L1-v1naive",
+      "result": "PASS",
+      "bound": "K=16",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/G2-L1-v1naive.txt",
+      "sha256": "cb071b8f8c433170ed44dcc589884214522e77df8d65b8e79ee92ea07f56e800"
+    },
+    {
+      "tag": "G2-param-v1naive",
+      "result": "FAIL",
+      "bound": "K=20",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/G2-param-v1naive.txt",
+      "sha256": "27bdc6f0d3fce78c2df9d00184105b634c37a9da7ac96ae3184a9f2c8df83a25"
+    },
+    {
+      "tag": "calib-G2-param-v0",
+      "result": "FAIL",
+      "bound": "K=20",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/calib-G2-param-v0.txt",
+      "sha256": "cb6709979f5115143736db2c8447ec084f2a7446d1e3e2a5c4b3b7fb3262640a"
+    },
+    {
+      "tag": "calib-G2-param-v1",
+      "result": "PASS",
+      "bound": "K=20",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/calib-G2-param-v1.txt",
+      "sha256": "be832f735a6a64c2e23c9c82b4ed6f03cf619ac4a36f3dd001b6c702288513f3"
+    },
+    {
+      "tag": "calib-G2-param-v1naive",
+      "result": "FAIL",
+      "bound": "K=20",
+      "raw": "verification/esbmc/baselines/llm/repair/raw/calib-G2-param-v1naive.txt",
+      "sha256": "4a3728c7773742d8ad26d6ac824ff86b5cf5ce58b9ffc32a114f450ed9cec8ef"
+    }
+  ]
+}

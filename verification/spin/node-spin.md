@@ -901,3 +901,27 @@ User says no extra shared-document action was performed; assistant has not
 posted a D4 comment. Shared-comment gate is unconfirmed, so properties.md
 remains untouched. Teammate proposed schedule is not an accepted commitment;
 LLM1/2 outputs and presentation timing are not inferred.
+
+### 2026-12-08: authorized D4 integration and PR14 evidence review
+
+User confirmed the shared-status D4 comment and explicitly requested adding
+the agreed definition to properties.md and opening a PR into verification.
+This authorizes the necessary scoped commit/push and PR creation for this
+checkpoint, overriding the default no-automatic-Git rule only for this request.
+It does not authorize merging or unrelated messages/changes.
+
+Applied confirmed D4; inspected PR14 checks.csv35 rows and35 raw verdict
+markers. All28 ordinary regression verdicts match SPIN; all14 v1 rows across
+L0/L1 PASS atK16. These overlap the22 primary pairs; do not add counts.
+ESBMC_PROVENANCE.json now records local inspection and CSV hash; no new
+ESBMC execution claimed. Runner future C1 notes no longer say D4 unavailable;
+historical CSV/raw notes remain unchanged. Latest user merge08153ce is clean
+at start. Final report drafting stays with teammate; no schedule inferred.
+
+PR preflight note: remote verification advanced to1489ab7 (PR15), changing
+only CLAUDE.md/esbmc_plan.md account-name wording. Inspected without merging;
+no model, shared property or reference changes conflict with this PR.
+The initial one-off PR14 grouping assertion confused propertyL1 with levelL1;
+corrected to parse the exact tag field, preserving the first comparison output
+under comparison-20261208-before-provenance-update. No verification verdict
+changed; final checks.csv/raw inspection succeeds.

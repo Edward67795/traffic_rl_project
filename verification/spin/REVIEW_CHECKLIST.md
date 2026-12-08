@@ -29,5 +29,5 @@ Y1 resolution: the user accepted yellow-direction continuity/matching as a
 structural guarantee of the current signal-writing rules. T2 still does not
 independently monitor arbitrary yellow-direction faults. Revisit if the
 transition system or environment fault domain changes. No model changes or
-new runs resulted from this resolution. Shared D4 wording update still awaits
-authorized shared-contract editing.
+new runs resulted from this resolution. Shared D4 wording was applied on2026-12-08 after the user confirmed the
+shared-status comment and authorized editing.

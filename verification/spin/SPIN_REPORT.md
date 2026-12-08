@@ -4,6 +4,18 @@ Status: SPIN technical draft for the joint CSEE E6863 report. Automated checks
 and real-source validation include the current-patch update below; human model
 review and assembly of the numerical joint-tool comparison remain pending.
 
+## D4 and PR14 final update (2026-12-08)
+
+The user confirmed the required shared-status comment and authorized formal
+D4 integration in properties.md. C1 is checked after each normal decision
+return, not during yellow or on rejected steps. PR14 checks.csv (35 rows) and
+all35 raw verdict markers have now been locally inspected:28 ordinary v0/v1
+L0/L1 regression verdicts match SPIN, including14 v1 PASS at K16. This is
+supplied-evidence inspection, not a new ESBMC run. These cases overlap the
+primary22 pairs; do not add them into50 distinct comparisons. Current paired
+artifacts and provenance are in results/comparison-20261208-pr14. Earlier
+references to an uninspected PR14 or pending D4 edit are historical.
+
 ## Owner-confirmed provenance update (2026-12-07)
 
 The ESBMC owner confirmed the archived v1 patch source: PR2 introduced the
