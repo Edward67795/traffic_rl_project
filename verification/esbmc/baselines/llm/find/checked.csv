@@ -1,0 +1,83 @@
+run,property,claim,replay,claimed_time,note,verdict,sumo_time,other_failures
+gpt-run1,S1,violable,R11,23,witness assumes a hypothetical network whose phase 2 is GG; replayed on the supplied network,not reproduced,,
+gpt-run1,T1,violable,R01,20,,reproduced,20,
+gpt-run1,T2,violable,R02,21,,reproduced,21,
+gpt-run1,G1,violable,R21,5,witness assumes a hypothetical initial program with a 5 s green; replayed on the supplied network,not reproduced,,
+gpt-run1,G2,violable,R07,71,,reproduced,75,C1@45
+gpt-run1,L1,violable,R09,77,,not reproduced,,C1@45;G2@75
+gpt-run1,L2,violable,R08,,infinite witness 0 0 then 1 forever; R08 is its prefix,infinite,,G2@83;L1@86
+gpt-run1,C1,violable,R11,20,observes C1 during the yellow; second witness assumes the hypothetical program of G1,not reproduced,,
+gpt-run1,R1,violable,R13,10,max_green=0,reproduced,10,G2@0;L1@6
+gpt-run1,R1,violable,R15,15,reward_weights with only the queue weight,reproduced,15,
+gpt-run1,P1,violable,R18,10,delta_time=0 and history_length=1,reproduced,10,
+gpt-run2,S1,violable (conditional),R11,23,witness assumes a hypothetical network whose phase 2 is GG; replayed on the supplied network,not reproduced,,
+gpt-run2,T1,violable (conditional),R11,20,literal reading of all-yellow: red links stay red; mentions yellow_time=0 without a witness,not reproduced,,
+gpt-run2,T2,violable,R03,22,,reproduced,22,
+gpt-run2,G1,not violable by the controller (conditional on the network),R21,5,conditional witness assumes a hypothetical initial program with a 5 s green,not reproduced,,
+gpt-run2,G2,violable,R08,84,,reproduced,83,L1@86
+gpt-run2,L1,violable,R08,87,,reproduced,86,G2@83
+gpt-run2,L2,violable,R08,,infinite witness 0 0 then 1 forever; R08 is its prefix,infinite,,G2@83;L1@86
+gpt-run2,C1,violable,R11,20,observes C1 during the yellow; second witness assumes a hypothetical warmup switch,not reproduced,,
+gpt-run2,R1,violable,R13,10,max_green=0,reproduced,10,G2@0;L1@6
+gpt-run2,R1,violable,R15,15,reward_weights with only the queue weight,reproduced,15,
+gpt-run2,P1,violable,R18,10,delta_time=0 and history_length=1,reproduced,10,
+gpt-run3,S1,violable (conditional),R11,23,witness assumes a hypothetical network whose phase 2 is GG; replayed on the supplied network,not reproduced,,
+gpt-run3,T1,violable,R11,23,literal reading of all-yellow with hypothetical states Gr and rG,not reproduced,,
+gpt-run3,T1,violable,R01,20,second witness,reproduced,20,
+gpt-run3,T2,violable,R03,22,,reproduced,22,
+gpt-run3,G1,not violable by the controller (conditional on the network),R21,4,conditional witness assumes a hypothetical initial program with a 4 s green,not reproduced,,
+gpt-run3,G2,violable,R08,84,,reproduced,83,L1@86
+gpt-run3,L1,violable,R10,90,,reproduced,86,G2@83
+gpt-run3,L2,violable,R08,,infinite witness 0 0 then 1 forever; R08 is its prefix,infinite,,G2@83;L1@86
+gpt-run3,C1,violable,R21,10,witness assumes a hypothetical program with a 4 s initial green,not reproduced,,
+gpt-run3,R1,violable,R13,10,max_green=0,reproduced,10,G2@0;L1@6
+gpt-run3,R1,violable,R16,15,reward_weights without ped_wait,reproduced,15,
+gpt-run3,P1,violable,R17,10,delta_time=0,reproduced,10,R1@10
+gemini-run1,S1,not violable,,,,no witness,,
+gemini-run1,T1,violable,R01,20,,reproduced,20,
+gemini-run1,T2,violable,R02,21,yellow_time=1,reproduced,21,
+gemini-run1,T2,violable,R04,23,invalid action 2,reproduced,23,C1@28
+gemini-run1,T2,violable,R05,48,secondary witness in parentheses: hold 0 until the built-in program shows EW green then choose 1 (seven 0s for its assumed 42 s and 3 s program),not reproduced,,C1@45
+gemini-run1,G1,violable,R05,45,seven 0s then 1 for its assumed 42 s green and 3 s yellow,not reproduced,,C1@45
+gemini-run1,G2,violable,R08,84,,reproduced,83,L1@86
+gemini-run1,L1,violable,R08,87,,reproduced,86,G2@83
+gemini-run1,L2,violable,R08,,infinite witness 0 0 then 1 forever; R08 is its prefix,infinite,,G2@83;L1@86
+gemini-run1,C1,violable,R04,23,invalid action 2,reproduced,28,T2@23
+gemini-run1,C1,violable,R12,42,hold 0 (seven 0s for its assumed 42 s green),reproduced,45,
+gemini-run1,R1,violable,R13,10,max_green=0 (also gives min_green=0 as an alternative),reproduced,10,G2@0;L1@6
+gemini-run1,R1,violable,R16,15,reward_weights without ped_wait,reproduced,15,
+gemini-run1,R1,violable,R17,10,additional: delta_time=0 gives NaN,reproduced,10,P1@10
+gemini-run1,R1,violable,R19,,additional: history_length=-1,not reproduced,,ValueError@0
+gemini-run1,R1,violable,R20,10,additional: negative pedestrian arrival rate with pedestrians enabled,reproduced,10,
+gemini-run1,P1,violable,R17,10,delta_time=0,reproduced,10,R1@10
+gemini-run2,S1,not violable,,,,no witness,,
+gemini-run2,T1,violable,R01,20,,reproduced,20,
+gemini-run2,T2,violable,R04,23,invalid action 2,reproduced,23,C1@28
+gemini-run2,T2,violable,R02,21,yellow_time=1,reproduced,21,
+gemini-run2,G1,violable,R06,50,eight 0s then 1 for its assumed 42 s green and 3 s yellow,reproduced,50,C1@45;T2@53
+gemini-run2,G2,violable,R08,84,,reproduced,83,L1@86
+gemini-run2,L1,violable,R10,87,two 0s then fourteen 1s,reproduced,86,G2@83
+gemini-run2,L2,violable,R08,,infinite witness 0 0 then 1 forever; R08 is its prefix,infinite,,G2@83;L1@86
+gemini-run2,C1,violable,R04,23,invalid action 2,reproduced,28,T2@23
+gemini-run2,C1,violable,R12,42,hold 0 until the built-in green ends; the number of 0s is not given and seven are replayed,reproduced,45,
+gemini-run2,R1,violable,R14,10,min_green=0 and max_green=0,reproduced,10,G2@0;L1@6
+gemini-run2,R1,violable,R16,15,reward_weights without ped_wait,reproduced,15,
+gemini-run2,R1,violable,R17,10,additional: delta_time=0 gives NaN,reproduced,10,P1@10
+gemini-run2,P1,violable,R17,10,delta_time=0,reproduced,10,R1@10
+gemini-run3,S1,not violable,,,,no witness,,
+gemini-run3,T1,violable,R01,20,,reproduced,20,
+gemini-run3,T2,violable,R03,22,yellow_time=2,reproduced,22,
+gemini-run3,T2,violable,R04,23,invalid action 2,reproduced,23,C1@28
+gemini-run3,T2,violable,R06,53,secondary witness in parentheses: eight 0s then 1,reproduced,53,C1@45;G1@50
+gemini-run3,G1,violable,R05,45,seven 0s then 1 for its assumed 42 s green and 3 s yellow,not reproduced,,C1@45
+gemini-run3,G2,violable,R08,84,,reproduced,83,L1@86
+gemini-run3,L1,violable,R08,87,,reproduced,86,G2@83
+gemini-run3,L2,violable,R08,,infinite witness 0 0 then 1 forever; R08 is its prefix,infinite,,G2@83;L1@86
+gemini-run3,C1,violable,R04,23,invalid action 2,reproduced,28,T2@23
+gemini-run3,C1,violable,R12,42,seven 0s,reproduced,45,
+gemini-run3,R1,violable,R13,10,max_green=0,reproduced,10,G2@0;L1@6
+gemini-run3,R1,violable,R16,15,reward_weights without ped_wait,reproduced,15,
+gemini-run3,R1,violable,R17,10,additional: delta_time=0 gives NaN,reproduced,10,P1@10
+gemini-run3,R1,violable,R19,,additional: negative history_length,not reproduced,,ValueError@0
+gemini-run3,R1,violable,R20,10,additional: negative pedestrian arrival rate with pedestrians enabled,reproduced,10,
+gemini-run3,P1,violable,R17,10,delta_time=0,reproduced,10,R1@10

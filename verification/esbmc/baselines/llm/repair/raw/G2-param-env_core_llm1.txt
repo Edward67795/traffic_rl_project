@@ -1,0 +1,1070 @@
+ESBMC version 8.6.0 64-bit aarch64 macos
+Target: 64-bit little-endian aarch64-unknown-macos with esbmclibc
+Parsing /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.569s
+GOTO program processing time: 0.003s
+Starting Bounded Model Checking
+Unwinding loop 7 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function reset
+Unwinding loop 7 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function reset
+Unwinding loop 7 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function reset
+Unwinding loop 7 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function reset
+Unwinding loop 7 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function reset
+Unwinding loop 7 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function reset
+Unwinding loop 7 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function reset
+Unwinding loop 7 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function reset
+Unwinding loop 7 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function reset
+Unwinding loop 7 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function reset
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Unwinding loop 3 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 3 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Not unwinding loop 3 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function _apply_action
+Unwinding loop 8 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 3   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 7   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 8   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 9   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 10   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 11   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 12   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 13   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 14   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 15   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 17   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 18   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 19   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 8 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Not unwinding loop 8 iteration 21   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step
+Unwinding loop 9 iteration 20   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 392 column 4 function main
+Symex completed in: 0.378s (19614 assignments)
+Caching time: 0.002s (removed 2852 assertions)
+Slicing time: 0.032s (removed 12390 assignments)
+Generated 16804 VCC(s), 1419 remaining after simplification (4372 assignments)
+No solver specified; defaulting to bitwuzla
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.066s
+Solving with solver Bitwuzla 0.9.1
+Runtime decision procedure: 0.104s
+Building error trace
+
+[Counterexample]
+
+
+State 2 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 63 column 4 function choose_int thread 0
+----------------------------------------------------
+  x = 20 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010100)
+
+State 4 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 382 column 13 function main thread 0
+----------------------------------------------------
+  d = 20 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010100)
+
+State 5 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 63 column 4 function choose_int thread 0
+----------------------------------------------------
+  x = 12 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001100)
+
+State 7 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 383 column 14 function main thread 0
+----------------------------------------------------
+  mn = 12 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001100)
+
+State 8 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 63 column 4 function choose_int thread 0
+----------------------------------------------------
+  x = 16 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010000)
+
+State 10 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 384 column 14 function main thread 0
+----------------------------------------------------
+  mx = 16 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010000)
+
+State 13 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 279 column 8 function SumoTrafficEnvCore thread 0
+----------------------------------------------------
+  self->tls_id = { .num_seconds=3600, .delta_time=20, .yellow_time=3, .min_green=12,
+    .max_green=16, .tls_id=&{ 99, 101, 110, 116, 101, 114, 0 }[0], .num_phases=0,
+    .current_step=0, .current_phase=0, .phase_duration=0,
+    .last_action=0, .phase_states=0 }
+
+State 15 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 63 column 4 function choose_int thread 0
+----------------------------------------------------
+  x = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)
+
+State 17 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 393 column 17 function main thread 0
+----------------------------------------------------
+  a = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)
+
+State 19 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 21 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 23 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 11 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001011)
+
+State 24 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 11 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001011)
+
+State 26 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 28 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 12 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001100)
+
+State 29 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 12 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001100)
+
+State 31 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 33 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 13 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001101)
+
+State 34 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 13 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001101)
+
+State 36 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 38 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 14 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001110)
+
+State 39 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 14 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001110)
+
+State 41 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 43 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 15 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001111)
+
+State 44 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 15 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001111)
+
+State 46 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 48 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 16 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010000)
+
+State 49 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 16 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010000)
+
+State 51 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 53 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 17 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010001)
+
+State 54 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 17 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010001)
+
+State 56 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 58 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 18 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010010)
+
+State 59 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 18 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010010)
+
+State 61 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 63 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 19 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010011)
+
+State 64 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 19 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010011)
+
+State 66 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 68 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 20 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010100)
+
+State 69 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 20 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010100)
+
+State 71 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 73 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 21 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010101)
+
+State 74 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 21 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010101)
+
+State 76 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 78 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 22 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010110)
+
+State 79 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 22 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010110)
+
+State 81 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 83 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 23 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010111)
+
+State 84 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 23 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00010111)
+
+State 86 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 88 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 24 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011000)
+
+State 89 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 24 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011000)
+
+State 91 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 93 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 25 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011001)
+
+State 94 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 25 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011001)
+
+State 96 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 98 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 26 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011010)
+
+State 99 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 26 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011010)
+
+State 101 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 103 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 27 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011011)
+
+State 104 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 27 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011011)
+
+State 106 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 108 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 28 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011100)
+
+State 109 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 28 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011100)
+
+State 111 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 1
+
+State 113 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 29 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011101)
+
+State 114 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 29 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011101)
+
+State 116 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py function step thread 0
+----------------------------------------------------
+  has_next_2 = 0
+
+State 118 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 335 column 12 function step thread 0
+----------------------------------------------------
+  self->current_step = 30 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011110)
+
+State 119 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 336 column 12 function step thread 0
+----------------------------------------------------
+  self->phase_duration = 30 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00011110)
+
+State 121 file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 395 column 8 function main thread 0
+----------------------------------------------------
+Violated property:
+  file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py line 395 column 8 function main
+  assertion env->phase_duration <= env->max_green: G2: phase_duration exceeds max_green
+  env->phase_duration <= env->max_green
+
+
+** Results:
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py
+  NOT CHECKED  [global.assertion.1]                                line   0  uncaught exception
+  NOT CHECKED  [global.assertion.2]                                line   0  uncaught exception: IndexError
+  PASSED       [global.assertion.3]                                line   0  uncaught exception: ZeroDivisionError
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function SumoTrafficEnvCore
+  PASSED       [SumoTrafficEnvCore.heap-object-out-of-bounds.1]    line 274  dereference failure: Access to object out of bounds: heap object
+  PASSED       [SumoTrafficEnvCore.assertion.1]                    line 274  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [SumoTrafficEnvCore.invalidated-dynamic-object.1]   line 274  dereference failure: invalidated dynamic object
+  PASSED       [SumoTrafficEnvCore.heap-object-out-of-bounds.2]    line 275  dereference failure: Access to object out of bounds: heap object
+  PASSED       [SumoTrafficEnvCore.assertion.2]                    line 275  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [SumoTrafficEnvCore.invalidated-dynamic-object.2]   line 275  dereference failure: invalidated dynamic object
+  PASSED       [SumoTrafficEnvCore.heap-object-out-of-bounds.3]    line 276  dereference failure: Access to object out of bounds: heap object
+  PASSED       [SumoTrafficEnvCore.assertion.3]                    line 276  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [SumoTrafficEnvCore.invalidated-dynamic-object.3]   line 276  dereference failure: invalidated dynamic object
+  PASSED       [SumoTrafficEnvCore.heap-object-out-of-bounds.4]    line 277  dereference failure: Access to object out of bounds: heap object
+  PASSED       [SumoTrafficEnvCore.assertion.4]                    line 277  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [SumoTrafficEnvCore.invalidated-dynamic-object.4]   line 277  dereference failure: invalidated dynamic object
+  PASSED       [SumoTrafficEnvCore.heap-object-out-of-bounds.5]    line 278  dereference failure: Access to object out of bounds: heap object
+  PASSED       [SumoTrafficEnvCore.assertion.5]                    line 278  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [SumoTrafficEnvCore.invalidated-dynamic-object.5]   line 278  dereference failure: invalidated dynamic object
+  PASSED       [SumoTrafficEnvCore.heap-object-out-of-bounds.6]    line 279  dereference failure: Access to object out of bounds: heap object
+  PASSED       [SumoTrafficEnvCore.assertion.6]                    line 279  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [SumoTrafficEnvCore.invalidated-dynamic-object.6]   line 279  dereference failure: invalidated dynamic object
+  PASSED       [SumoTrafficEnvCore.heap-object-out-of-bounds.7]    line 280  dereference failure: Access to object out of bounds: heap object
+  PASSED       [SumoTrafficEnvCore.assertion.7]                    line 280  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [SumoTrafficEnvCore.invalidated-dynamic-object.7]   line 280  dereference failure: invalidated dynamic object
+  PASSED       [SumoTrafficEnvCore.heap-object-out-of-bounds.8]    line 281  dereference failure: Access to object out of bounds: heap object
+  PASSED       [SumoTrafficEnvCore.assertion.8]                    line 281  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [SumoTrafficEnvCore.invalidated-dynamic-object.8]   line 281  dereference failure: invalidated dynamic object
+  PASSED       [SumoTrafficEnvCore.heap-object-out-of-bounds.9]    line 282  dereference failure: Access to object out of bounds: heap object
+  PASSED       [SumoTrafficEnvCore.assertion.9]                    line 282  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [SumoTrafficEnvCore.invalidated-dynamic-object.9]   line 282  dereference failure: invalidated dynamic object
+  PASSED       [SumoTrafficEnvCore.heap-object-out-of-bounds.10]   line 283  dereference failure: Access to object out of bounds: heap object
+  PASSED       [SumoTrafficEnvCore.assertion.10]                   line 283  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [SumoTrafficEnvCore.invalidated-dynamic-object.10]  line 283  dereference failure: invalidated dynamic object
+  PASSED       [SumoTrafficEnvCore.heap-object-out-of-bounds.11]   line 284  dereference failure: Access to object out of bounds: heap object
+  PASSED       [SumoTrafficEnvCore.assertion.11]                   line 284  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [SumoTrafficEnvCore.invalidated-dynamic-object.11]  line 284  dereference failure: invalidated dynamic object
+  PASSED       [SumoTrafficEnvCore.heap-object-out-of-bounds.12]   line 285  dereference failure: Access to object out of bounds: heap object
+  PASSED       [SumoTrafficEnvCore.assertion.12]                   line 285  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [SumoTrafficEnvCore.invalidated-dynamic-object.12]  line 285  dereference failure: invalidated dynamic object
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function TraciStub
+  PASSED       [TraciStub.heap-object-out-of-bounds.1]             line 156  dereference failure: Access to object out of bounds: heap object
+  PASSED       [TraciStub.assertion.1]                             line 156  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [TraciStub.invalidated-dynamic-object.1]            line 156  dereference failure: invalidated dynamic object
+  PASSED       [TraciStub.heap-object-out-of-bounds.2]             line 158  dereference failure: Access to object out of bounds: heap object
+  PASSED       [TraciStub.assertion.2]                             line 158  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [TraciStub.invalidated-dynamic-object.2]            line 158  dereference failure: invalidated dynamic object
+  PASSED       [TraciStub.heap-object-out-of-bounds.3]             line 159  dereference failure: Access to object out of bounds: heap object
+  PASSED       [TraciStub.assertion.3]                             line 159  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [TraciStub.invalidated-dynamic-object.3]            line 159  dereference failure: invalidated dynamic object
+  PASSED       [TraciStub.heap-object-out-of-bounds.4]             line 161  dereference failure: Access to object out of bounds: heap object
+  PASSED       [TraciStub.assertion.4]                             line 161  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [TraciStub.invalidated-dynamic-object.4]            line 161  dereference failure: invalidated dynamic object
+  PASSED       [TraciStub.heap-object-out-of-bounds.5]             line 162  dereference failure: Access to object out of bounds: heap object
+  PASSED       [TraciStub.assertion.5]                             line 162  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [TraciStub.invalidated-dynamic-object.5]            line 162  dereference failure: invalidated dynamic object
+  PASSED       [TraciStub.heap-object-out-of-bounds.6]             line 163  dereference failure: Access to object out of bounds: heap object
+  PASSED       [TraciStub.assertion.6]                             line 163  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [TraciStub.invalidated-dynamic-object.6]            line 163  dereference failure: invalidated dynamic object
+  PASSED       [TraciStub.heap-object-out-of-bounds.7]             line 164  dereference failure: Access to object out of bounds: heap object
+  PASSED       [TraciStub.assertion.7]                             line 164  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [TraciStub.invalidated-dynamic-object.7]            line 164  dereference failure: invalidated dynamic object
+  PASSED       [TraciStub.heap-object-out-of-bounds.8]             line 165  dereference failure: Access to object out of bounds: heap object
+  PASSED       [TraciStub.assertion.8]                             line 165  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [TraciStub.invalidated-dynamic-object.8]            line 165  dereference failure: invalidated dynamic object
+  PASSED       [TraciStub.heap-object-out-of-bounds.9]             line 166  dereference failure: Access to object out of bounds: heap object
+  PASSED       [TraciStub.assertion.9]                             line 166  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [TraciStub.invalidated-dynamic-object.9]            line 166  dereference failure: invalidated dynamic object
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function TrafficLightStub
+  PASSED       [TrafficLightStub.heap-object-out-of-bounds.1]      line 134  dereference failure: Access to object out of bounds: heap object
+  PASSED       [TrafficLightStub.assertion.1]                      line 134  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [TrafficLightStub.invalidated-dynamic-object.1]     line 134  dereference failure: invalidated dynamic object
+  PASSED       [TrafficLightStub.heap-object-out-of-bounds.2]      line 135  dereference failure: Access to object out of bounds: heap object
+  PASSED       [TrafficLightStub.assertion.2]                      line 135  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [TrafficLightStub.invalidated-dynamic-object.2]     line 135  dereference failure: invalidated dynamic object
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function _advance_static_program
+  PASSED       [_advance_static_program.assertion.1]               line 185  uncaught exception: ZeroDivisionError
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function _apply_action
+  PASSED       [_apply_action.assertion.1]                         line   0  assertion 1 != 0: range() arg 3 must not be zero
+  PASSED       [_apply_action.heap-object-out-of-bounds.1]         line   0  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_apply_action.assertion.2]                         line   0  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [_apply_action.invalidated-dynamic-object.1]        line   0  dereference failure: invalidated dynamic object
+  NOT CHECKED  [_apply_action.assertion.3]                         line   0  unwinding assertion loop 3
+  PASSED       [_apply_action.heap-object-out-of-bounds.2]         line 290  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_apply_action.assertion.4]                         line 290  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [_apply_action.invalidated-dynamic-object.2]        line 290  dereference failure: invalidated dynamic object
+  PASSED       [_apply_action.heap-object-out-of-bounds.3]         line 290  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_apply_action.assertion.5]                         line 290  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [_apply_action.invalidated-dynamic-object.3]        line 290  dereference failure: invalidated dynamic object
+  PASSED       [_apply_action.heap-object-out-of-bounds.4]         line 291  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_apply_action.assertion.6]                         line 291  dereference failure: Incorrect alignment when accessing data object
+  PASSED       [_apply_action.invalidated-dynamic-object.4]        line 291  dereference failure: invalidated dynamic object
+  PASSED       [_apply_action.division-by-zero.1]                  line 291  division by zero
+  PASSED       [_apply_action.heap-object-out-of-bounds.5]         line 291  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_apply_action.assertion.7]                         line 291  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [_apply_action.invalidated-dynamic-object.5]        line 291  dereference failure: invalidated dynamic object
+  NOT CHECKED  [_apply_action.assertion.8]                         line 291  uncaught exception: ZeroDivisionError
+  PASSED       [_apply_action.heap-object-out-of-bounds.6]         line 292  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_apply_action.assertion.9]                         line 292  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [_apply_action.invalidated-dynamic-object.6]        line 292  dereference failure: invalidated dynamic object
+  PASSED       [_apply_action.heap-object-out-of-bounds.7]         line 293  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_apply_action.assertion.10]                        line 293  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [_apply_action.invalidated-dynamic-object.7]        line 293  dereference failure: invalidated dynamic object
+  PASSED       [_apply_action.heap-object-out-of-bounds.8]         line 298  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_apply_action.assertion.11]                        line 298  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [_apply_action.invalidated-dynamic-object.8]        line 298  dereference failure: invalidated dynamic object
+  PASSED       [_apply_action.heap-object-out-of-bounds.9]         line 300  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_apply_action.assertion.12]                        line 300  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [_apply_action.invalidated-dynamic-object.9]        line 300  dereference failure: invalidated dynamic object
+  PASSED       [_apply_action.heap-object-out-of-bounds.10]        line 301  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_apply_action.assertion.13]                        line 301  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [_apply_action.invalidated-dynamic-object.10]       line 301  dereference failure: invalidated dynamic object
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function _set_phase
+  PASSED       [_set_phase.heap-object-out-of-bounds.1]            line 305  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_set_phase.assertion.1]                            line 305  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [_set_phase.invalidated-dynamic-object.1]           line 305  dereference failure: invalidated dynamic object
+  PASSED       [_set_phase.heap-object-out-of-bounds.2]            line 308  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_set_phase.assertion.2]                            line 308  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [_set_phase.invalidated-dynamic-object.2]           line 308  dereference failure: invalidated dynamic object
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function _set_yellow_phase
+  PASSED       [_set_yellow_phase.heap-object-out-of-bounds.1]     line 311  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_set_yellow_phase.assertion.1]                     line 311  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [_set_yellow_phase.invalidated-dynamic-object.1]    line 311  dereference failure: invalidated dynamic object
+  PASSED       [_set_yellow_phase.heap-object-out-of-bounds.2]     line 313  dereference failure: Access to object out of bounds: heap object
+  PASSED       [_set_yellow_phase.assertion.2]                     line 313  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [_set_yellow_phase.invalidated-dynamic-object.2]    line 313  dereference failure: invalidated dynamic object
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function getCode
+  PASSED       [getCode.heap-object-out-of-bounds.1]               line 150  dereference failure: Access to object out of bounds: heap object
+  PASSED       [getCode.assertion.1]                               line 150  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [getCode.invalidated-dynamic-object.1]              line 150  dereference failure: invalidated dynamic object
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function main
+  FAILED       [main.assertion.1]                                  line 395  assertion env->phase_duration <= env->max_green: G2: phase_duration exceeds max_green
+  PASSED       [main.heap-object-out-of-bounds.1]                  line 395  dereference failure: Access to object out of bounds: heap object
+  PASSED       [main.assertion.2]                                  line 395  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [main.invalidated-dynamic-object.1]                 line 395  dereference failure: invalidated dynamic object
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function reset
+  PASSED       [reset.assertion.1]                                 line   0  assertion 1 != 0: range() arg 3 must not be zero
+  PASSED       [reset.heap-object-out-of-bounds.1]                 line 320  dereference failure: Access to object out of bounds: heap object
+  PASSED       [reset.assertion.2]                                 line 320  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [reset.invalidated-dynamic-object.1]                line 320  dereference failure: invalidated dynamic object
+  PASSED       [reset.heap-object-out-of-bounds.2]                 line 321  dereference failure: Access to object out of bounds: heap object
+  PASSED       [reset.assertion.3]                                 line 321  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [reset.invalidated-dynamic-object.2]                line 321  dereference failure: invalidated dynamic object
+  PASSED       [reset.heap-object-out-of-bounds.3]                 line 322  dereference failure: Access to object out of bounds: heap object
+  PASSED       [reset.assertion.4]                                 line 322  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [reset.invalidated-dynamic-object.3]                line 322  dereference failure: invalidated dynamic object
+  PASSED       [reset.heap-object-out-of-bounds.4]                 line 323  dereference failure: Access to object out of bounds: heap object
+  PASSED       [reset.assertion.5]                                 line 323  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [reset.invalidated-dynamic-object.4]                line 323  dereference failure: invalidated dynamic object
+  PASSED       [reset.heap-object-out-of-bounds.5]                 line 327  dereference failure: Access to object out of bounds: heap object
+  PASSED       [reset.assertion.6]                                 line 327  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [reset.invalidated-dynamic-object.5]                line 327  dereference failure: invalidated dynamic object
+  PASSED       [reset.heap-object-out-of-bounds.6]                 line 328  dereference failure: Access to object out of bounds: heap object
+  PASSED       [reset.assertion.7]                                 line 328  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [reset.invalidated-dynamic-object.6]                line 328  dereference failure: invalidated dynamic object
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function setCode
+  PASSED       [setCode.heap-object-out-of-bounds.1]               line 146  dereference failure: Access to object out of bounds: heap object
+  PASSED       [setCode.assertion.1]                               line 146  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [setCode.invalidated-dynamic-object.1]              line 146  dereference failure: invalidated dynamic object
+  PASSED       [setCode.heap-object-out-of-bounds.2]               line 147  dereference failure: Access to object out of bounds: heap object
+  PASSED       [setCode.assertion.2]                               line 147  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [setCode.invalidated-dynamic-object.2]              line 147  dereference failure: invalidated dynamic object
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function simulationStep
+  PASSED       [simulationStep.heap-object-out-of-bounds.1]        line 204  dereference failure: Access to object out of bounds: heap object
+  PASSED       [simulationStep.assertion.1]                        line 204  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [simulationStep.invalidated-dynamic-object.1]       line 204  dereference failure: invalidated dynamic object
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function start
+  PASSED       [start.heap-object-out-of-bounds.1]                 line 170  dereference failure: Access to object out of bounds: heap object
+  PASSED       [start.assertion.1]                                 line 170  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [start.invalidated-dynamic-object.1]                line 170  dereference failure: invalidated dynamic object
+  PASSED       [start.heap-object-out-of-bounds.2]                 line 171  dereference failure: Access to object out of bounds: heap object
+  PASSED       [start.assertion.2]                                 line 171  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [start.invalidated-dynamic-object.2]                line 171  dereference failure: invalidated dynamic object
+  PASSED       [start.heap-object-out-of-bounds.3]                 line 172  dereference failure: Access to object out of bounds: heap object
+  PASSED       [start.assertion.3]                                 line 172  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [start.invalidated-dynamic-object.3]                line 172  dereference failure: invalidated dynamic object
+  PASSED       [start.heap-object-out-of-bounds.4]                 line 173  dereference failure: Access to object out of bounds: heap object
+  PASSED       [start.assertion.4]                                 line 173  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [start.invalidated-dynamic-object.4]                line 173  dereference failure: invalidated dynamic object
+  PASSED       [start.heap-object-out-of-bounds.5]                 line 174  dereference failure: Access to object out of bounds: heap object
+  PASSED       [start.assertion.5]                                 line 174  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [start.invalidated-dynamic-object.5]                line 174  dereference failure: invalidated dynamic object
+  PASSED       [start.heap-object-out-of-bounds.6]                 line 175  dereference failure: Access to object out of bounds: heap object
+  PASSED       [start.assertion.6]                                 line 175  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [start.invalidated-dynamic-object.6]                line 175  dereference failure: invalidated dynamic object
+  PASSED       [start.heap-object-out-of-bounds.7]                 line 176  dereference failure: Access to object out of bounds: heap object
+  PASSED       [start.assertion.7]                                 line 176  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [start.invalidated-dynamic-object.7]                line 176  dereference failure: invalidated dynamic object
+  PASSED       [start.heap-object-out-of-bounds.8]                 line 177  dereference failure: Access to object out of bounds: heap object
+  PASSED       [start.assertion.8]                                 line 177  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [start.invalidated-dynamic-object.8]                line 177  dereference failure: invalidated dynamic object
+  PASSED       [start.heap-object-out-of-bounds.9]                 line 178  dereference failure: Access to object out of bounds: heap object
+  PASSED       [start.assertion.9]                                 line 178  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [start.invalidated-dynamic-object.9]                line 178  dereference failure: invalidated dynamic object
+  PASSED       [start.heap-object-out-of-bounds.10]                line 179  dereference failure: Access to object out of bounds: heap object
+  PASSED       [start.assertion.10]                                line 179  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [start.invalidated-dynamic-object.10]               line 179  dereference failure: invalidated dynamic object
+  PASSED       [start.heap-object-out-of-bounds.11]                line 180  dereference failure: Access to object out of bounds: heap object
+  PASSED       [start.assertion.11]                                line 180  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [start.invalidated-dynamic-object.11]               line 180  dereference failure: invalidated dynamic object
+/Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/G2-param-env_core_llm1.py, function step
+  PASSED       [step.assertion.1]                                  line   0  assertion 1 != 0: range() arg 3 must not be zero
+  PASSED       [step.heap-object-out-of-bounds.1]                  line   0  dereference failure: Access to object out of bounds: heap object
+  PASSED       [step.assertion.2]                                  line   0  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [step.invalidated-dynamic-object.1]                 line   0  dereference failure: invalidated dynamic object
+  NOT CHECKED  [step.assertion.3]                                  line   0  unwinding assertion loop 8
+  PASSED       [step.heap-object-out-of-bounds.2]                  line 331  dereference failure: Access to object out of bounds: heap object
+  PASSED       [step.assertion.4]                                  line 331  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [step.invalidated-dynamic-object.2]                 line 331  dereference failure: invalidated dynamic object
+  PASSED       [step.heap-object-out-of-bounds.3]                  line 335  dereference failure: Access to object out of bounds: heap object
+  PASSED       [step.assertion.5]                                  line 335  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [step.invalidated-dynamic-object.3]                 line 335  dereference failure: invalidated dynamic object
+  PASSED       [step.heap-object-out-of-bounds.4]                  line 336  dereference failure: Access to object out of bounds: heap object
+  PASSED       [step.assertion.6]                                  line 336  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [step.invalidated-dynamic-object.4]                 line 336  dereference failure: invalidated dynamic object
+  PASSED       [step.heap-object-out-of-bounds.5]                  line 337  dereference failure: Access to object out of bounds: heap object
+  PASSED       [step.assertion.7]                                  line 337  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [step.invalidated-dynamic-object.5]                 line 337  dereference failure: invalidated dynamic object
+
+** 1 of 204 properties failed, 135 passed, 68 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+
+VERIFICATION FAILED
+
+@@RUN {"rc": 1, "rss_mb": 216.015625}

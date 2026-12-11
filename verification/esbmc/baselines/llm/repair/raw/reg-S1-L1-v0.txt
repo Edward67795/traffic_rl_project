@@ -3,7 +3,7 @@ Target: 64-bit little-endian aarch64-unknown-macos with esbmclibc
 Parsing /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-S1-L1-v0.py
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.566s
+GOTO program creation time: 0.571s
 GOTO program processing time: 0.003s
 Starting Bounded Model Checking
 Unwinding loop 7 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-S1-L1-v0.py function reset
@@ -192,16 +192,16 @@ Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_pr
 Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-S1-L1-v0.py function step
 Not unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-S1-L1-v0.py function step
 Unwinding loop 9 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-S1-L1-v0.py line 373 column 4 function main
-Symex completed in: 0.560s (23202 assignments)
+Symex completed in: 0.566s (23202 assignments)
 Caching time: 0.002s (removed 3399 assertions)
-Slicing time: 0.041s (removed 9357 assignments)
+Slicing time: 0.042s (removed 9357 assignments)
 Generated 25273 VCC(s), 3064 remaining after simplification (10446 assignments)
 No solver specified; defaulting to bitwuzla
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.082s
 Solving with solver Bitwuzla 0.9.1
-Runtime decision procedure: 0.095s
-BMC program time: 0.786s
+Runtime decision procedure: 0.097s
+BMC program time: 0.794s
 
 ** Results:
 /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-S1-L1-v0.py
@@ -494,4 +494,4 @@ BMC program time: 0.786s
 
 VERIFICATION SUCCESSFUL
 
-@@RUN {"rc": 0, "rss_mb": 204.765625}
+@@RUN {"rc": 0, "rss_mb": 202.171875}

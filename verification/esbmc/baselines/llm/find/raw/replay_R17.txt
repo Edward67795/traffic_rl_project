@@ -1,0 +1,6 @@
+$ python verification/common/replay_in_sumo.py --actions 0 --delta-time 0 --yellow-time 3 --min-green 10 --max-green 60 --env-kwargs '{}'
+(exit 0)
+replaying 1 actions: [0]   [src v0]
+  t=10s  R1: RuntimeWarning in step 1 at environment.py:337: invalid value encountered in divide
+  t=10s  P1: step 1 advanced current_step by 0 (10 -> 10)
+REPRODUCED in SUMO

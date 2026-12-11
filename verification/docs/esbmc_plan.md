@@ -1,10 +1,14 @@
-<!-- Snapshot of the "ESBMC · Zehao" tab of the shared plan doc (rev 23, 2026-11-09).
-     The live doc is the source of truth; progress boxes are ticked there, not here.
+<!-- Snapshot of the ESBMC plan in the shared plan doc (rev 23, 2026-11-09).
+     The shared doc has not been maintained since 2026-12-08; progress is recorded in the
+     pull requests, and this snapshot is not updated either.
      Changed since the 11-06 snapshot: E10 rewritten after the TA's proposal feedback
      (LLM-1 bug finding, LLM-2 repair loop, LLM-3 record of LLM use); E10.1c now runs
      reset() and step() for parameter-only claims (Codex review of PR #12).
      2026-12-08: the Claude account name was replaced by the real name Zehao; nothing
-     else changed. -->
+     else changed.
+     2026-12-11: this header no longer names a tab of the shared doc, and it notes that the
+     LLM-1 and LLM-2 prompts gained one sentence against web search before their runs (see
+     esbmc/baselines/llm/find/README.md and repair/README.md); the plan text is unchanged. -->
 
 # ESBMC 计划（Zehao）
 

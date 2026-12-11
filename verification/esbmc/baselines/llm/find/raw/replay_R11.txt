@@ -1,0 +1,4 @@
+$ python verification/common/replay_in_sumo.py --actions 0,0,1 --delta-time 5 --yellow-time 3 --min-green 10 --max-green 60 --env-kwargs '{}'
+(exit 1)
+replaying 3 actions: [0, 0, 1]   [src v0]
+NOT reproduced: no property fails in SUMO
