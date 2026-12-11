@@ -1,0 +1,10 @@
+{
+  "rows": 71,
+  "verdicts": {
+    "PASS": 46,
+    "FAIL": 25
+  },
+  "finite_witnesses": 20,
+  "cyclic_witnesses": 5,
+  "note": "Audits saved evidence, not an independent rerun or real SUMO proof"
+}

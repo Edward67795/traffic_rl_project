@@ -26,11 +26,22 @@ shared status doc first (tab "总览与约定", section 共享约定).
 | G2 | No green phase lasts longer than `max_green` s | harness asserts `phase_duration <= max_green`; stub measures the displayed green | `[] (pd <= MAX_GREEN)` | FAIL (13 steps with the static program) | PASS |
 | L1 | No direction waits more than `max_green + 2*yellow_time` s (66 s) for green | stub wait counters | wait counter + assert | FAIL | PASS |
 | L2 | Each direction is green infinitely often | not checkable by BMC (unbounded liveness) | `[]<> ns_green && []<> ew_green`, with and without an agent-fairness premise | FAIL without the premise | PASS |
-| C1 | The controller's `current_phase` is 0 or 1 and matches the signal SUMO shows | harness assert | depends on decision D4 | FAIL with out-of-range actions or the static program | PASS |
+| C1 | The controller's `current_phase` is 0 or 1 and matches the signal SUMO shows | harness assert | After each normally completed decision; see D4 below. | FAIL with out-of-range actions or the static program | PASS |
 | R1 | No runtime errors (division by zero, index errors) for any configuration in range | ESBMC built-in checks, nondet parameters | n/a | FAIL (`delta_time=0` or `max_green=0`) | PASS |
 | P1 | Every decision step advances simulated time by at least 1 s | harness assert | n/a | FAIL (`delta_time<=0`) | PASS |
 
 S0 (string equivalence lemma for ESBMC's int-code abstraction) and V0 (cover check that the harness assumptions are not vacuous) are ESBMC-internal auxiliary checks: they appear in the `property` column of `verification/esbmc/results/results.csv` but are not part of this shared catalogue.
+
+## Decision D4: C1 observation point
+
+**D4 (C1 observation point).** C1 is checked only at decision boundaries: after each `step()`
+that returns normally, when any yellow interval and the following `delta_time` seconds have
+completed. `current_phase` must be 0 or 1; 0 must match the displayed NS green (phase 0) and 1
+the displayed EW green (phase 2). Seconds inside a decision, including yellow, are not C1
+observation points. A rejected `step()` (an exception) is not a completed decision; rejections
+are checked separately. The bounded checks add no C1 check right after `reset()`; ESBMC's v1
+induction also checks the state after `reset()`, which is stronger and compatible.
+Implementations: ESBMC `h_C1.py` (`K = 16`); SPIN `check_boundary()` in `properties.pml`.
 
 ## Results format
 

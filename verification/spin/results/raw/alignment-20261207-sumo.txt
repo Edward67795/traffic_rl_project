@@ -1,0 +1,98 @@
+START v0-static-hold
+v0-static-hold MATCH
+START v0-switch-ew
+v0-switch-ew MATCH
+START v0-alternate
+v0-alternate MATCH
+START v0-takeover-yellow
+v0-takeover-yellow MATCH
+START v0-takeover-ew
+v0-takeover-ew MATCH
+START v0-late-takeover
+v0-late-takeover MATCH
+START v0-illegal
+v0-illegal MATCH
+START v0-zero-yellow
+v0-zero-yellow MATCH
+START v0-delta7
+v0-delta7 MATCH
+START v0-min0dt7
+v0-min0dt7 MATCH
+START v0-wide-delta
+v0-wide-delta MATCH
+START v0-min12dt1
+v0-min12dt1 MATCH
+START v0-max61
+v0-max61 MATCH
+START v0-random-0
+v0-random-0 MATCH
+START v0-random-1
+v0-random-1 MATCH
+START v0-random-2
+v0-random-2 MATCH
+START v0-random-3
+v0-random-3 MATCH
+START v0-random-4
+v0-random-4 MATCH
+START v0-random-5
+v0-random-5 MATCH
+START v1-static-hold
+v1-static-hold MATCH
+START v1-switch-ew
+v1-switch-ew MATCH
+START v1-alternate
+v1-alternate MATCH
+START v1-takeover-yellow
+v1-takeover-yellow MATCH
+START v1-takeover-ew
+v1-takeover-ew MATCH
+START v1-late-takeover
+v1-late-takeover MATCH
+START v1-illegal
+v1-illegal MATCH
+START v1-zero-yellow
+v1-zero-yellow MATCH
+START v1-delta7
+v1-delta7 MATCH
+START v1-min0dt7
+v1-min0dt7 MATCH
+START v1-wide-delta
+v1-wide-delta MATCH
+START v1-min12dt1
+v1-min12dt1 MATCH
+START v1-max61
+v1-max61 MATCH
+START v1-random-0
+v1-random-0 MATCH
+START v1-random-1
+v1-random-1 MATCH
+START v1-random-2
+v1-random-2 MATCH
+START v1-random-3
+v1-random-3 MATCH
+START v1-random-4
+v1-random-4 MATCH
+START v1-random-5
+v1-random-5 MATCH
+v0-L0-negative-control expected mismatch: True
+replay T1-v0-y0 NOT REPRODUCED
+replay T2-v0-any REPRODUCED
+replay T2-v0-L1 REPRODUCED
+replay G1-v0-L1 REPRODUCED
+replay C1-v0-any REPRODUCED
+replay C1-v0-L1 REPRODUCED
+replay G2-v0-default NOT REPRODUCED
+replay G2-v0-y0 NOT REPRODUCED
+replay G2-v0-any NOT REPRODUCED
+replay G2-v0-L1 REPRODUCED
+replay L1-v0-default NOT REPRODUCED
+replay L1-v0-y0 NOT REPRODUCED
+replay L1-v0-any NOT REPRODUCED
+replay L1-v0-L1 REPRODUCED
+replay G2-v0-default-dt7 NOT REPRODUCED
+replay G2-v0-default-max61 NOT REPRODUCED
+replay G2-v0-default-dt3max16 REPRODUCED
+replay G2-v0-default-min0dt7 REPRODUCED
+replay G2-v0-default-min12dt1 REPRODUCED
+replay G2-v0-default-delta_gt_max REPRODUCED
+SUMO checks: 39 conformance/negative cases; 11/20 original finite witnesses reproduced.
