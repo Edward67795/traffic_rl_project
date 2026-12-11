@@ -1,0 +1,8 @@
+$ python verification/esbmc/baselines/llm/repair/trace_actions.py verification/esbmc/build/reg-T2-L1-env_core_llm2.py 0,0,0,0,0,0,0,0,0,0,0
+harness reg-T2-L1-env_core_llm2.py, actions [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  t=  0  GGGgrrrGGGgrrr
+  t= 43  yyyyrrryyyyrrr
+  t= 46  rrrrGGgrrrrGGg
+  t= 60  rrrryyyrrrryyy
+  t= 63  rrrrGGgrrrrGGg
+assertion fails at t=63: T2: yellow not followed by the other direction

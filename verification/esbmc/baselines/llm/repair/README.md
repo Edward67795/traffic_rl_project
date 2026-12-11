@@ -40,8 +40,18 @@ output, saved from the clipboard without edits. The file in each answer is
 T1, T2, G1, G2, L1 and C1, with the L0 and the L1 stub, at the default parameters and K = 16.
 The output is in `regression_env_core_llm2.txt`.
 
-- 0 regressions.
+- 0 regressions: no property that holds for v0 fails for the final version.
 - G2 and L1 are fixed on both stubs.
 - With the static program, T2, G1 and C1 still fail, as on v0. The change does not take
-  control of the light in `reset()` (F2), which the task did not ask for.
+  control of the light in `reset()` (F2), which the task did not ask for. The C1 and G1
+  counterexamples show the same mechanism as v0's.
+- **Comparing verdicts hides one change.** The T2 counterexample is eleven 0s: the agent never
+  asks for a switch.
+  - The static program shows EW green from 46 s.
+  - At 60 s the new per-second switch fires on the controller's stale belief that NS is green.
+    It turns the EW green yellow and then sets EW green again at 63 s.
+  - On v0 the same actions do not violate T2.
+  - See `raw/trace-T2-L1-*-eleven-0s.txt`, written by `trace_actions.py` from the harnesses
+    that the regression run built in `verification/esbmc/build/`.
+  - The root cause is still F2, but the repair adds a new input that reaches it.
 - The regression check covers the default parameters only.
