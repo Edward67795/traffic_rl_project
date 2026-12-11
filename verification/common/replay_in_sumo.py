@@ -20,7 +20,9 @@ Usage (repo root, venv active, SUMO_HOME set):
     python verification/common/replay_in_sumo.py --ce verification/esbmc/results/raw/G2-v0.txt --src v1
     python verification/common/replay_in_sumo.py --actions "" --delta-time 0 --min-green 0 --max-green 0
     python verification/common/replay_in_sumo.py --actions 0 --delta-time 0 --property P1
+    python verification/common/replay_in_sumo.py --actions 0 --env-kwargs '{"history_length": 1}'
 --ce reads only the actions; pass a counterexample's parameters with the options above.
+--env-kwargs passes further constructor arguments (JSON), e.g. those of an LLM-1 claim.
 Exit code 0 = the counterexample reproduces (at least one property fails), 1 = it does not,
 2 = no verdict (the replay could not run).
 A ValueError from v1 (a rejected parameter or action) is reported but is not a property failure.
@@ -28,6 +30,7 @@ A ValueError from v1 (a rejected parameter or action) is reported but is not a p
 import argparse
 import contextlib
 import io
+import json
 import os
 import sys
 import traceback
@@ -152,7 +155,13 @@ def main():
     ap.add_argument("--src", default="v0", choices=["v0", "v1"],
                     help="real environment: v0 = src/environment.py as checked out (default), "
                          "v1 = a temporary copy with v1_fix.patch applied")
+    ap.add_argument("--env-kwargs", default="{}",
+                    help="further constructor arguments as a JSON object, "
+                         "e.g. '{\"history_length\": 1}' (default: none)")
     args = ap.parse_args()
+    env_kwargs = json.loads(args.env_kwargs)
+    if not isinstance(env_kwargs, dict):
+        ap.error("--env-kwargs must be a JSON object")
 
     target = args.property
     if args.ce:
@@ -204,7 +213,7 @@ def main():
             env = SumoTrafficEnv("networks/single_intersection.net.xml",
                                  f"scenarios/{args.scenario}.rou.xml",
                                  delta_time=args.delta_time, yellow_time=args.yellow_time,
-                                 min_green=args.min_green, max_green=args.max_green)
+                                 min_green=args.min_green, max_green=args.max_green, **env_kwargs)
     except (Exception, SystemExit) as e:    # sumolib exits when it cannot find the SUMO binary
         kind = classify_exception(e)
         if kind == "rejected":       # v1 rejects invalid parameters in __init__, before SUMO starts

@@ -1,0 +1,6 @@
+$ python verification/common/replay_in_sumo.py --actions 0,0,0,0,0,0,0,0,0,0,0,0,0 --delta-time 5 --yellow-time 3 --min-green 10 --max-green 60 --env-kwargs '{}'
+(exit 0)
+replaying 13 actions: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]   [src v0]
+  t=45s  C1: controller phase 0 but SUMO shows yyyyrrryyyyrrr after step 7
+  t=75s  G2: phase_duration=65 after step 13
+REPRODUCED in SUMO

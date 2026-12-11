@@ -1,0 +1,6 @@
+$ python verification/common/replay_in_sumo.py --actions 0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1 --delta-time 5 --yellow-time 3 --min-green 10 --max-green 60 --env-kwargs '{}'
+(exit 0)
+replaying 16 actions: [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]   [src v0]
+  t=83s  G2: observed green longer than max_green
+  t=86s  L1: NS waited too long for green
+REPRODUCED in SUMO

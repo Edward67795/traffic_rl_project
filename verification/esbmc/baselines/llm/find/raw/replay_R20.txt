@@ -1,0 +1,5 @@
+$ python verification/common/replay_in_sumo.py --actions 0 --delta-time 5 --yellow-time 3 --min-green 10 --max-green 60 --env-kwargs '{"enable_pedestrians": true, "ped_arrival_rate_ns": -0.05}'
+(exit 0)
+replaying 1 actions: [0]   [src v0]
+  t=10s  R1: ValueError in step 1 at environment.py:675 (step): lam < 0 or lam is NaN
+REPRODUCED in SUMO
