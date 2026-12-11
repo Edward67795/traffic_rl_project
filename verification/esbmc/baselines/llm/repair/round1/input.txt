@@ -3,6 +3,7 @@ and a counterexample from the ESBMC bounded model checker showing that property 
 ("no green phase lasts longer than max_green seconds") is violated.
 Propose the smallest change to env_core_v0.py that makes G2 hold. Return the full modified
 file and a two-sentence explanation. Do not change the harness.
+Work only from the files and the output below: do not search the web, run code or open any link.
 
 env_core_v0.py:
 ```python
