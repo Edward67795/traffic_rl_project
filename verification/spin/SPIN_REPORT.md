@@ -1,12 +1,26 @@
 # Formal verification of traffic-signal control with SPIN
 
 Status: SPIN technical draft for the joint CSEE E6863 report. Automated checks
-and real-source validation include the current-patch update below; human model
-review and assembly of the numerical joint-tool comparison remain pending.
+and real-source validation are documented below; guided review and the
+numerical joint-tool comparison are recorded. Final joint-report/slide review
+and submission packaging remain pending.
+
+## Final reproduction and editorial update (2026-12-14)
+
+Ke reran the71-case SPIN suite through the documented isolated-copy reproducer:
+46PASS/25FAIL, with identical verdicts, depths and counterexample decision counts.
+The maximum stored-state count145,623 (L2-v0-L1-request) is confirmed in both
+primary and new logs. Reproduction wall time was47.478 seconds on the same
+installed toolchain; current CSV was not replaced. Evidence: FINAL_DELIVERY.md.
+The shared amendment process now uses PR agreement by both owners. Guided
+review is documented as AI-assisted, not an independent line-by-line audit.
+The9-page final draft and slides still require actual files/link before review.
+All dated updates below describe their respective checkpoints; older pending
+D4/review/comparison statements are superseded by this current status.
 
 ## D4 and PR14 final update (2026-12-08)
 
-The user confirmed the required shared-status comment and authorized formal
+Ke confirmed the required shared-status comment and authorized formal
 D4 integration in properties.md. C1 is checked after each normal decision
 return, not during yellow or on rejected steps. PR14 checks.csv (35 rows) and
 all35 raw verdict markers have now been locally inspected:28 ordinary v0/v1
@@ -56,7 +70,7 @@ pending; earlier pending-human-review statements below are historical.
 
 ## Current final-report update (2026-12-07)
 
-After the user merged the latest verification branch at ceffe72, Promela was
+After Ke merged the latest verification branch at ceffe72, Promela was
 aligned with the current patch's delta_time > max_green rejection. All 71
 admitted configurations were rerun: 46 PASS and 25 FAIL; all 25 v1 rows PASS.
 The old wide-delta v1 configuration is now constructor-rejected and excluded

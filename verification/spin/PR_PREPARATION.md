@@ -24,7 +24,7 @@ Validation:71 admitted configurations (46 PASS,25 FAIL; all25v1 PASS),44 input
 contract cases,14 monitor/classification tests, finite reference traces and
 38 full-source conformance cases plus a negative control.22 matched ordinary
 ESBMC/SPIN verdicts agree, with distinct proof/resource scopes documented.
-The user completed guided review with AI assistance; Y1 is resolved only
+Ke completed guided review with AI assistance; Y1 is resolved only
 within the fixed transition-system scope, not an added arbitrary-fault monitor.
 
 Review focus: prioritize the model, scripts, mapping, findings and review

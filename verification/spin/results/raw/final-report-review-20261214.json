@@ -1,0 +1,16 @@
+{
+  "source_commit": "3b0b5297fc1e65e496edec7c839e65702236b238",
+  "source_path": "verification/report/main.tex",
+  "source_blob": "6ee599b5042ca7442d2ed310c9398ea9b1970d30",
+  "review_date": "2026-12-14",
+  "changes": 30,
+  "remaining_todos": 2,
+  "source_sha256": "27a9c1e78088607f040fa166d74b169b1e87e98560ccde2d7bb40805ca0efcca",
+  "revised_sha256": "ec7ad54903314062f052b856c3b4112ed0cc960730553aa3cb35187e26029e04",
+  "original_figure_sha256": "fe86670b389b3bb136558830388fffe7cfcc52063689a8b3a9280e8ee0a0672f",
+  "status": "local review draft; not uploaded to Overleaf or final submission",
+  "revised_pdf_sha256": "4e656ef2968919a01ce0da84ea22ddc5c1fcea27fdbb92dbdb0d528d7a8ba98d",
+  "pages": 9,
+  "render_review": "all9 pages inspected; no clipping/overlap; no undefined references or overfull boxes",
+  "build": "pdflatex -no-shell-escape, repeated for references"
+}

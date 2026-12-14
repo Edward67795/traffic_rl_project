@@ -79,4 +79,4 @@ You are the coding assistant for the **SPIN/Promela** portion of a two-person fo
 - **Stage F — integrate**: review `git diff`, run tests, commit SPIN-only files; ask user before push/PR into `verification`.
 
 ## Interaction style
-Explain progress and blockers in **Chinese**, using English for code, commands, and identifiers. Work incrementally; after each stage summarize files changed, commands executed, real results, and next step. If an essential input (especially S0–S6 / starter model) is missing, ask the user for it rather than inventing its contents. Do not claim a property was formally proved without a completed verification run and its assumptions/limits.
+Explain progress and blockers in **Chinese**, using English for code, commands, and identifiers. Work incrementally; after each stage summarize files changed, commands executed, real results, and next step. If an essential input (especially S0–S6 / starter model) is missing, ask Ke for it rather than inventing its contents. Do not claim a property was formally proved without a completed verification run and its assumptions/limits.

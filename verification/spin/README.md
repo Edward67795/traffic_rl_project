@@ -6,9 +6,14 @@ phase selection, yellow transitions, timing and directional service.
 The DQN is abstracted as nondeterministic action inputs. Training and traffic
 performance are outside this verification scope.
 
-## Current status (2026-12-07)
+## Current status (2026-12-14)
 
-The user merged verification into feature/spin-verification at `ceffe72`.
+Final pre-submission reproduction completed on December14: all71 formal cases
+match the baseline verdict/depth/counterexample counts (46PASS/25FAIL;25v1PASS).
+Maximum stored states145,623 is confirmed. See [final delivery checklist](FINAL_DELIVERY.md)
+for evidence, assignment requirements and pending report/slides/package work.
+
+Ke merged verification into feature/spin-verification at `ceffe72`.
 Promela now mirrors the current shared v1 patch's `delta_time > max_green`
 constructor rejection. All **71 admitted formal configurations** were rerun:
 **46 PASS / 25 FAIL**, with no UNKNOWN/TIMEOUT/ERROR. All **25 v1 formal
@@ -19,7 +24,7 @@ not reported as normal-operation property PASS.
 44 v1 contract/boundary cases match the reference (16 accepted, 28 rejected),
 including rejection above the maximum and acceptance at equality. The 14
 monitor/classification tests and both 96-case finite trace suites pass.
-The user has accepted ten guided SPIN review rounds; see [review notes](人工审核.md)
+Ke has accepted ten guided SPIN review rounds; see [review notes](人工审核.md)
 and [checklist](REVIEW_CHECKLIST.md). This is assisted review of the documented
 scope, not an independent line-by-line audit or a general abstraction proof.
 Y1 is resolved by the current transition rules, not a new monitor. The [joint comparison](TOOL_COMPARISON.md) is assembled:22 paired verdicts
@@ -32,12 +37,13 @@ Both owners confirmed D4: C1 is checked after each normally returning step,
 after yellow and the regular interval; rejected steps are not completed
 decisions. No C1 check is added inside a decision or immediately after reset.
 The confirmed D4 definition is now recorded in [shared properties.md](../properties.md),
-after the user confirmed the shared-status comment and authorized the edit.
+after Ke confirmed the shared-status comment and authorized the edit.
 
 ## Report navigation for the teammate
 
 | Need | File |
 |---|---|
+| Final report review and remaining submission blockers | [FINAL_REPORT_REVIEW.md](FINAL_REPORT_REVIEW.md), [FINAL_DELIVERY.md](FINAL_DELIVERY.md) |
 | Paired tool results, metrics and guarantee differences | [TOOL_COMPARISON.md](TOOL_COMPARISON.md) |
 | Pre-PR checklist and draft review focus | [PR_PREPARATION.md](PR_PREPARATION.md) |
 | Confirmed shared D4 wording | [D4_PROPOSAL.md](D4_PROPOSAL.md) |
@@ -216,7 +222,7 @@ saturated in Promela while the Python reference retains its exact larger value.
 
 The common SUMO replay imports current src/; selected T1/G2/C1 source traces
 were reproduced through that unchanged shared entry point in S6.
-Do not apply v1 patches to the user's checkout for replay. Finite replay cannot
+Do not apply v1 patches to Ke's checkout for replay. Finite replay cannot
 establish an infinite L2 guarantee.
 
 ## Semantics and interpretation
@@ -361,7 +367,7 @@ teammate's actual ESBMC metrics/results, not copied expected values.
 
 ## Stage guide and live progress
 
-Last updated: 2026-12-07. **Current checkpoint: post-merge patch alignment and formal rerun complete; human review pending.**
+Last updated: 2026-12-14. **Current checkpoint: guided review accepted; final71-case reproduction passed; report/slides/package integration pending.**
 Current formal dataset: 71 cases, 46 PASS/25 FAIL; 25 v1 PASS. The rejected
 wide-delta configuration is covered separately. Historical source evidence is
 retained; joint comparison and human sign-off remain pending.
@@ -375,11 +381,11 @@ Stage names are work labels, not shared property IDs (stage S1 != property S1).
 | S3: timing/waiting | Check maximum green and directional waiting limits | G2 displayed/controller age checks; L1 wait counters; 60/61 and 66/67-second boundaries; evidence and snapshot | Complete for v0: 8 FAIL cases reference-reproduced; boundaries and S2 regression passed |
 | S4: infinite liveness | Determine whether both directions receive green infinitely often | L2 acceptance-cycle runs with/without explicit agent fairness; prefix/cycle explanations | Complete for v0: 12 cases, 7 conditional PASS / 5 FAIL; cycle and feasibility evidence retained |
 | S5: repaired model | Mirror exactly FIX-1..4 and compare v0/v1 | v1 mapping; aligned matrix; rejected-input semantics; non-divisible timing checks | Complete: 20 v1 default PASS; six parameter pairs (v1 5 PASS/1 FAIL); 42 contract traces match |
-| S6: final delivery | Assemble reproducible evidence and report | Final suite/CSV; SUMO cross-checks; human-review status; joint-tool comparison and report | Technical checks/report draft complete; human model review and joint evidence/sign-off pending |
+| S6: final delivery | Assemble reproducible evidence and report | Final suite/CSV; SUMO cross-checks; human-review status; joint-tool comparison and report | Technical checks, guided review and comparison assembled; final report/slides/package integration pending |
 
 Update this table when a stage begins, reaches a validation milestone or ends.
 Completed means the named stage gate was met under documented assumptions, not
-that the full Python/SUMO/DQN system was proved. Human model review remains pending; selected real
+that the full Python/SUMO/DQN system was proved. Guided model review is recorded with its limitations; selected real
 SUMO checks are completed and their limits are documented. Current blockers/limitations are in FINDINGS.md;
 all attempts and original measurements are retained in report.md.
 
@@ -411,6 +417,6 @@ have separate metadata timings. memory_mb is pan's reported total actual memory.
 Keep changes in this directory. Do not modify source, ESBMC, common scripts,
 shared contracts or network files without authorization. Do not automatically
 commit, push, create PRs or merge. Use English for code/docs and Chinese with
-the user. Final reporting must compare tool guarantees and limitations and
+Ke. Final reporting must compare tool guarantees and limitations and
 separately record pending human review, completed finite SUMO evidence and
 its limits.

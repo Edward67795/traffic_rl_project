@@ -1,6 +1,6 @@
 # SPIN project context and execution pipeline
 
-Last updated: 2026-12-07 (Pacific/Honolulu).
+Last updated: 2026-12-14 (Asia/Shanghai).
 
 ## Start here
 
@@ -23,14 +23,14 @@ Required reading, in order:
 
 ## User instructions and authorization
 
-- Communicate with the user in Chinese; code, comments and documentation in English.
+- Communicate with Ke in Chinese; code, comments and documentation in English.
 - Own only SPIN/Promela. Keep project deliverables under `verification/spin/`.
 - Do not modify original `src/`, ESBMC implementation, common scripts, shared
   properties or shared documentation without explicit authorization.
 - Do not commit, push, create a PR, merge, or switch branches automatically.
-  The user manages Git using GitHub Desktop. This overrides generic commit or
+  Ke manages Git using GitHub Desktop. This overrides generic commit or
   integration instructions in repository guidance.
-- The user has authorized installing required software and designing the SPIN
+- Ke has authorized installing required software and designing the SPIN
   workflow. Do not repeatedly ask for the absent starter or original S0-S6 plan:
   proceed from repository evidence, documenting assumptions and unresolved semantics.
 - System and filesystem approval boundaries still apply. The repository is at
@@ -38,7 +38,7 @@ Required reading, in order:
   workspace. Request tool-level write permission when required; do not bypass it.
 - Explain any source/model/contract disagreement before implementing a divergent
   interpretation. Preserve shared definitions rather than adjusting them to get PASS.
-- The user has authorized beginning incremental SPIN implementation after the
+- Ke has authorized beginning incremental SPIN implementation after the
   root-file audit. Follow the current stage and execution records below; planned
   verification stages must not be described as completed.
 
@@ -69,7 +69,7 @@ switch occurs. Actions are nondeterministic `{0,1}`; `any` expands to `{-1,0,1,2
 Versions:
 - v0: original source at `643ba4d`.
 - v1: exactly v0 plus FIX-1 through FIX-4 in the existing ESBMC patch.
-  Represent these fixes in Promela; do not patch the user's source checkout.
+  Represent these fixes in Promela; do not patch Ke's source checkout.
 
 Scenarios: `default`, `y0` (zero yellow), `any` (expanded actions), `L1`
 (static SUMO program included). Distinguish scenario L1 from property L1.
@@ -219,7 +219,7 @@ separate:
 - If full conversion or complex verification is infeasible, the proposed fallback
   prioritizes two green phases, yellow transitions, basic timing, core safety
   and transition checks, with honest abstraction limitations.
-- This fallback does not automatically remove the user's eight SPIN properties
+- This fallback does not automatically remove Ke's eight SPIN properties
   or permit silently dropping L2. Record the obstacle and incomplete/UNKNOWN
   outcome, try justified refinements, and propose any scope change explicitly.
 - No need to retrain policies, reproduce original performance plots, or verify
@@ -334,7 +334,7 @@ Python 3.13.7 at /opt/homebrew/bin/python3. SPIN and SUMO were absent from PATH.
 Current Python could import numpy but not traci, sumolib, sumo or gymnasium;
 there was no repository .venv and no python3.12 on PATH.
 
-SPIN installation was authorized by the user: `brew install spin`.
+SPIN installation was authorized by Ke: `brew install spin`.
 Record its final outcome and smoke results below after execution.
 Clang and existing Python suffice for core Promela verification and runner work.
 Do not install ESBMC, PyTorch or training packages for SPIN.
@@ -406,7 +406,7 @@ Update this section with actual commands, versions and results after each stage.
 
 ### Root-file audit and implementation authorization
 
-The user asked to audit all eight files shown in the root screenshot, supplement
+Ke asked to audit all eight files shown in the root screenshot, supplement
 this context where needed, and begin the project. All eight have now been read:
 AGENTS.md, CLAUDE.md, codex.md, README.md, baseline_comparison.py,
 evaluation.py, multi_baseline_eval.py and build_network.sh.
@@ -793,7 +793,7 @@ implemented. See the next execution record for actual validation results.
 
 ### 2026-12-07: user accepted scoped initialization review
 
-The user explicitly accepted initialization/warmup source-to-Promela
+Ke explicitly accepted initialization/warmup source-to-Promela
 correspondence after joint walkthrough and archived reset-trace comparison.
 Recorded scoped PASS in 人工审核.md; overall and broader checklist rows remain
 pending. Round2 action execution/timing started, not yet approved. No code
@@ -925,3 +925,42 @@ The initial one-off PR14 grouping assertion confused propertyL1 with levelL1;
 corrected to parse the exact tag field, preserving the first comparison output
 under comparison-20261208-before-provenance-update. No verification verdict
 changed; final checks.csv/raw inspection succeeds.
+
+### 2026-12-14: final PR cleanup and actual reproduction
+
+Ke supplied teammate review and Canvas final-delivery screenshots. Corrected
+properties.md to require agreement in a PR both owners review, replacing the
+unmaintained shared-doc gate. Replaced44 'the user' occurrences with Ke in
+active Markdown, preserving archived raw/snapshots and model/runtime behavior.
+
+Actual reproduce.py fresh-copy rerun exited0:71 cases46PASS25FAIL; every
+verdict/depth/CE count matches; wall47.477657s, same installed toolchain.
+Confirmed145623 maximum stored states in current primary and new rerun logs,
+caseL2-v0-L1-request. Current CSV unchanged. Evidence and final requirements
+in FINAL_DELIVERY.md and final-reproduction-20261214. No ESBMC/SUMO rerun.
+
+PR16 remains open/unmerged; PR17 LLM study is confirmed merged by connector.
+Retrieved PR17 description only; do not claim its full study locally reviewed.
+Actual Overleaf URL/source missing (placeholder supplied); requested URL plus
+presentation slot/duration and Canvas timezone. No report edits or final zip
+claimed until inputs arrive. Screenshot supersedes old deadline plan: Canvas
+Monday23:59 and24h before presentation, each member submits. Need confirm
+exact course timezone/slot. No automatic merge or Canvas submission.
+
+### 2026-12-14: final report snapshot reviewed and revised locally
+
+Located verification/report/main.tex at remote verification3b0b5297 (source
+blob6ee599b5042ca7442d2ed310c9398ea9b1970d30), not live Overleaf. Prepared
+a local revised source/PDF,29 content clarifications plus a float placement
+change; compiled and inspected all9 pages. FINAL_REPORT_REVIEW.md and raw
+manifest record the source and revision hashes. No joint-report repository
+file, Overleaf document or ESBMC/LLM measurements were changed.
+
+Clarified tool-specific coverage, finite-model/fairness scope, original versus
+compact lasso, resource subset/units, no shortest-witness guarantee, bounded
+LLM2 success, per-tool Python versions, Ke/Codex contribution and no automated
+PR16 review. Added actual final71-case rerun;145623 maximum remains confirmed.
+Two TODOs deliberately remain: actual final read-through by both authors and
+release revision/tag/package integration. The review-source zip is not a full
+submission archive. PR cleanup and evidence edits remain local/uncommitted;
+no new Git publication, merge, tag or Canvas action at this checkpoint.

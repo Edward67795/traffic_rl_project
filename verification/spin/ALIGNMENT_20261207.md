@@ -2,7 +2,7 @@
 
 ## Question and version
 
-Does SPIN match the current shared FIX-1..4 patch after the user's merge at
+Does SPIN match the current shared FIX-1..4 patch after Ke's merge at
 `ceffe72`? The only reference-model semantic change is constructor rejection
 when delta_time > max_green, after min/max validation and before switch-point
 checks. Promela now preserves that order. No source, ESBMC, common-script or

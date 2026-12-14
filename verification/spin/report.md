@@ -1,6 +1,6 @@
 # SPIN experimental record and report material
 
-Last updated: 2026-12-07 (Pacific/Honolulu). Current milestone: **S6 technical validation complete; human review pending**.
+Last updated: 2026-12-14 (Asia/Shanghai).
 This is a chronological research record for the final CSEE E6863 report, not a
 claim that all project stages are finished. Code/documentation remain in English.
 
@@ -470,13 +470,13 @@ parsed header/field/row remained identical. Original S2 history was not changed.
 No verifier rerun was needed for this formatting-only correction. The measured
 runner source was archived before the change, preserving its raw-metadata hash.
 
-Repository HEAD at this stage is 7ccc6ea, the user's S2 commit. All S3 changes
+Repository HEAD at this stage is 7ccc6ea, Ke's S2 commit. All S3 changes
 remain uncommitted; no assistant Git write operation was performed.
 
 ## S4: infinite service, fairness and acceptance cycles (2026-11-06)
 
 Stage completed for v0; next is S5. Repository HEAD at stage start was 717786c
-(the user's S3 commit). No Git write operation was performed by the assistant.
+(Ke's S3 commit). No Git write operation was performed by the assistant.
 
 ### Research question and exact specification
 
@@ -792,7 +792,7 @@ execution or interpret a halted error run as an infinite service guarantee.
 
 Before editing the model, a direct execution of the unchanged Python v1 core
 showed delta12/yellow3/min0/max11 is accepted but triggers its G2 monitor. This
-was explained to the user before implementation. The main SPIN probe then
+was explained to Ke before implementation. The main SPIN probe then
 confirmed the same behavior with a stored trail and reference reproduction:
 
 ```sh
@@ -827,7 +827,7 @@ controller/ESBMC/shared files are untouched. Stop after this stage and report.
 ## S6: real source validation, reproducibility and report preparation (2026-11-06)
 
 Technical validation is complete. Human model review and joint-report sign-off
-remain pending. HEAD at stage start was e02f7c2, the user's S5 commit. The
+remain pending. HEAD at stage start was e02f7c2, Ke's S5 commit. The
 worktree controller, network, ESBMC and shared contracts were not modified.
 
 ### Runtime installation and an unsuccessful attempt
@@ -999,7 +999,7 @@ are linked in SPIN_REPORT.md; permissive g is not protected G.
   comparison or teammate result was fabricated. Joint integration needs that evidence.
 
 S6 technical work is ready for review. Do not mark human sign-off completed on
-behalf of the user or imply complete-source/infinite SUMO proof. The open v1
+behalf of Ke or imply complete-source/infinite SUMO proof. The open v1
 parameter-admission defect and C1/D4 interpretation require explicit final-report
 handling. No automatic commit/push/merge, source patch or network regeneration.
 
@@ -1029,7 +1029,7 @@ unrecorded. This entry records a plan, not completed future work.
 
 ### Source and authority
 
-The user supplied screenshots of the Project Status Report assignment and
+Ke supplied screenshots of the Project Status Report assignment and
 ProjectDescription. The following records course requirements from those
 attachments, rather than new instructions to change code or perform Git actions.
 ProjectDescription itself notes that lecture discussions contain additional
@@ -1099,7 +1099,7 @@ this documentation entry.
 
 
 
-Does SPIN match the current shared FIX-1..4 patch after the user's merge at
+Does SPIN match the current shared FIX-1..4 patch after Ke's merge at
 `ceffe72`? The only reference-model semantic change is constructor rejection
 when delta_time > max_green, after min/max validation and before switch-point
 checks. Promela now preserves that order. No source, ESBMC, common-script or
@@ -1191,7 +1191,7 @@ this message and must not be inferred.
 
 ## 2026-12-07: guided review round 1 recorded
 
-The user acknowledged understanding of initialization/warmup accounting and
+Ke acknowledged understanding of initialization/warmup accounting and
 internal versus displayed state after explanation. Concise notes are retained
 in [人工审核.md](人工审核.md). Independent source inspection and overall approval
 remain unrecorded; no checklist item was marked passed. No new experiment or
@@ -1199,7 +1199,7 @@ code change.
 
 ### 2026-12-07: user accepted scoped initialization review
 
-The user explicitly accepted initialization/warmup source-to-Promela
+Ke explicitly accepted initialization/warmup source-to-Promela
 correspondence after joint walkthrough and archived reset-trace comparison.
 Recorded scoped PASS in 人工审核.md; overall and broader checklist rows remain
 pending. Round2 action execution/timing started, not yet approved. No code
@@ -1331,3 +1331,42 @@ The initial one-off PR14 grouping assertion confused propertyL1 with levelL1;
 corrected to parse the exact tag field, preserving the first comparison output
 under comparison-20261208-before-provenance-update. No verification verdict
 changed; final checks.csv/raw inspection succeeds.
+
+### 2026-12-14: final PR cleanup and actual reproduction
+
+Ke supplied teammate review and Canvas final-delivery screenshots. Corrected
+properties.md to require agreement in a PR both owners review, replacing the
+unmaintained shared-doc gate. Replaced44 'the user' occurrences with Ke in
+active Markdown, preserving archived raw/snapshots and model/runtime behavior.
+
+Actual reproduce.py fresh-copy rerun exited0:71 cases46PASS25FAIL; every
+verdict/depth/CE count matches; wall47.477657s, same installed toolchain.
+Confirmed145623 maximum stored states in current primary and new rerun logs,
+caseL2-v0-L1-request. Current CSV unchanged. Evidence and final requirements
+in FINAL_DELIVERY.md and final-reproduction-20261214. No ESBMC/SUMO rerun.
+
+PR16 remains open/unmerged; PR17 LLM study is confirmed merged by connector.
+Retrieved PR17 description only; do not claim its full study locally reviewed.
+Actual Overleaf URL/source missing (placeholder supplied); requested URL plus
+presentation slot/duration and Canvas timezone. No report edits or final zip
+claimed until inputs arrive. Screenshot supersedes old deadline plan: Canvas
+Monday23:59 and24h before presentation, each member submits. Need confirm
+exact course timezone/slot. No automatic merge or Canvas submission.
+
+### 2026-12-14: final report snapshot reviewed and revised locally
+
+Located verification/report/main.tex at remote verification3b0b5297 (source
+blob6ee599b5042ca7442d2ed310c9398ea9b1970d30), not live Overleaf. Prepared
+a local revised source/PDF,29 content clarifications plus a float placement
+change; compiled and inspected all9 pages. FINAL_REPORT_REVIEW.md and raw
+manifest record the source and revision hashes. No joint-report repository
+file, Overleaf document or ESBMC/LLM measurements were changed.
+
+Clarified tool-specific coverage, finite-model/fairness scope, original versus
+compact lasso, resource subset/units, no shortest-witness guarantee, bounded
+LLM2 success, per-tool Python versions, Ke/Codex contribution and no automated
+PR16 review. Added actual final71-case rerun;145623 maximum remains confirmed.
+Two TODOs deliberately remain: actual final read-through by both authors and
+release revision/tag/package integration. The review-source zip is not a full
+submission archive. PR cleanup and evidence edits remain local/uncommitted;
+no new Git publication, merge, tag or Canvas action at this checkpoint.

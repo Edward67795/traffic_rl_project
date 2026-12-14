@@ -1,10 +1,10 @@
 # Human review checklist
 
 Status: **guided SPIN review accepted within the documented scope**. The joint comparison has been assembled; final joint owner review remains pending. Automated checks alone are not
-human approval; decisions below follow the user's explicit responses during
+human approval; decisions below follow Ke's explicit responses during
 ten guided sessions, not independent inspection of every source line.
 
-Reviewer: Ke (user), assisted by OpenAI Codex. Date: 2026-12-07.
+Reviewer: Ke, assisted by OpenAI Codex. Date: 2026-12-07.
 See [review notes](人工审核.md) for evidence, decisions and qualifications.
 This is not a general abstraction proof or full joint-project sign-off.
 
@@ -25,9 +25,9 @@ This is not a general abstraction proof or full joint-project sign-off.
 | Proof strength | Model checking vs finite reference tests vs actual SUMO observations | Accepted in guided review: Rounds8-9 |
 | Joint comparison | ESBMC supplied evidence, aligned domains and bounded/unbounded coverage | Assembled in TOOL_COMPARISON.md; final joint owner review/provenance confirmation pending |
 
-Y1 resolution: the user accepted yellow-direction continuity/matching as a
+Y1 resolution: Ke accepted yellow-direction continuity/matching as a
 structural guarantee of the current signal-writing rules. T2 still does not
 independently monitor arbitrary yellow-direction faults. Revisit if the
 transition system or environment fault domain changes. No model changes or
-new runs resulted from this resolution. Shared D4 wording was applied on2026-12-08 after the user confirmed the
+new runs resulted from this resolution. Shared D4 wording was applied on2026-12-08 after Ke confirmed the
 shared-status comment and authorized editing.

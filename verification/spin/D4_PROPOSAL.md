@@ -1,7 +1,7 @@
 # Shared D4 wording (applied 2026-12-08)
 
 Both owners confirmed the following semantics in the supplied coordination
-message. The user confirmed the shared-status comment and explicitly authorized
+message. Ke confirmed the shared-status comment and explicitly authorized
 updating properties.md on 2026-12-08. The definition below is now applied.
 
 ## Confirmed definition

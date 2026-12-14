@@ -1,7 +1,7 @@
 # Shared property catalogue
 
-Both tools use these IDs, parameters and result format. To change anything here, comment in the
-shared status doc first (tab "总览与约定", section 共享约定).
+Both tools use these IDs, parameters and result format. To change anything here, agree in a
+pull request that both owners review.
 
 ## Parameters and versions
 
