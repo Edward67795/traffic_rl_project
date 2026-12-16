@@ -964,3 +964,16 @@ Two TODOs deliberately remain: actual final read-through by both authors and
 release revision/tag/package integration. The review-source zip is not a full
 submission archive. PR cleanup and evidence edits remain local/uncommitted;
 no new Git publication, merge, tag or Canvas action at this checkpoint.
+
+
+## Final narrative workflow agreed with Ke (2026-12-14)
+
+Ke requested section-by-section preparation in `final report.md` before any
+transfer into main.tex. The new file is the active final-narrative working
+draft; report.md remains the experiment history. Section 1 (objective and
+scope) is drafted but awaits Ke confirmation; remaining sections are planned,
+not approved. Discuss personal lessons with Ke before writing them. Call the
+completed review human review, with truthful AI assistance disclosed separately.
+The earlier complete local TeX revision is reference material, not an approved
+replacement for the joint master. No TeX, Overleaf or Git mutation was made
+as part of this documentation step.

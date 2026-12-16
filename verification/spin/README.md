@@ -43,6 +43,7 @@ after Ke confirmed the shared-status comment and authorized the edit.
 
 | Need | File |
 |---|---|
+| Section-by-section final SPIN narrative, pending Ke confirmation | [final report.md](final%20report.md) |
 | Final report review and remaining submission blockers | [FINAL_REPORT_REVIEW.md](FINAL_REPORT_REVIEW.md), [FINAL_DELIVERY.md](FINAL_DELIVERY.md) |
 | Paired tool results, metrics and guarantee differences | [TOOL_COMPARISON.md](TOOL_COMPARISON.md) |
 | Pre-PR checklist and draft review focus | [PR_PREPARATION.md](PR_PREPARATION.md) |
