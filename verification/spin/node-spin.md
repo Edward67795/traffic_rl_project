@@ -1075,3 +1075,32 @@ are unchanged. See FINAL_TEX_INTEGRATION.md. Compiled preview is 12 pages in
 workspace output/spin-final-integration. This is not live Overleaf integration,
 publication or final joint approval; existing shared scope concerns remain
 for owner discussion. No commit/push/merge.
+
+
+## SPIN slides updated online (2026-12-17)
+
+Ke authorized two SPIN slides in the shared native Google deck. Slides6/7 now
+cover modeling and property/results, with simple English speaker notes for
+about110 seconds. Deck now15 pages. All13 other slides are unchanged, ignoring
+refreshed image URLs. See PRESENTATION_PLAN.md. Online edits used Chrome after
+connector write permission403; saved contents and exported PDF were checked.
+No Git operations or report changes in this slide task.
+
+
+### Slides reframed around actual experiments (2026-12-17)
+
+Ke authorized redesign only of the two SPIN slides, emphasizing actual work
+before illustrative concepts. Updated methods/results narrative and speaker
+notes; see PRESENTATION_PLAN.md. All13 other slides verified unchanged.
+Model/source scope and non-reproduced L0 prefixes remain explicit. Current
+online slide titles: SPIN: Modeling and Verification; SPIN: Results and a
+Liveness Counterexample. No new experiments or Git operations.
+
+
+### Shared slide scope corrections authorized
+
+Ke requested edits to SPIN-related content in later joint slides. Clarified
+pages8,9,10,12,13,14, leaving ESBMC/LLM technical pages and all other pages
+unchanged. Replay counts, fairness, measurement boundaries and proof scope
+are now explicit. See PRESENTATION_PLAN.md and scope-corrections artifacts.
+No new experiments or Git operations.
