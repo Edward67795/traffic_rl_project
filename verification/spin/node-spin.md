@@ -977,3 +977,101 @@ completed review human review, with truthful AI assistance disclosed separately.
 The earlier complete local TeX revision is reference material, not an approved
 replacement for the joint master. No TeX, Overleaf or Git mutation was made
 as part of this documentation step.
+
+
+## Final narrative section 1 confirmed (2026-12-16)
+
+Ke approved the simpler Chinese objective/scope narrative and requested an
+English translation in `final report.md`. Section 1 now contains that translation
+and is marked confirmed. Sections 2-9 remain pending discussion. No main.tex,
+Overleaf, shared contract or Git history changes were made.
+
+
+## Final narrative section 2 confirmed (2026-12-16)
+
+Ke approved the Chinese Python-to-Promela explanation and requested its English
+translation. Section 2 is saved and marked confirmed in `final report.md`.
+Section 3 (properties, observation points and fairness) is next for Chinese
+discussion; it is not yet approved. main.tex and Overleaf remain unchanged.
+
+
+## Final narrative section 3 confirmed (2026-12-17)
+
+Ke approved the Chinese property/observation/fairness discussion. Its English
+translation is saved as confirmed section 3 in `final report.md`. Section 4
+(experiments, results and counterexamples) is next for Chinese discussion and
+is not yet approved. No main.tex, Overleaf or Git history changes were made.
+
+
+## Final narrative section 4 confirmed (2026-12-17)
+
+Ke approved the experiments/results/counterexamples Chinese draft. Section 4
+is translated into English and marked confirmed in `final report.md`. Section 5
+(human review and source/SUMO cross-checks) is next for Chinese discussion and
+is not yet approved. main.tex, Overleaf and Git history are unchanged.
+
+
+## Final narrative section 5 confirmed (2026-12-17)
+
+Ke approved the human-review/source-validation Chinese draft. Section 5 is
+translated into English and marked confirmed in `final report.md`. Human
+review is attributed to Ke; AI assistance remains for the separate disclosure.
+Section 6 (SPIN, ESBMC and simulation comparison) is next for Chinese discussion
+and is not yet approved. main.tex, Overleaf and Git history are unchanged.
+
+
+## Final narrative section 6 confirmed (2026-12-17)
+
+Ke approved the methods-comparison Chinese draft. Its English translation is
+saved as confirmed section 6 in `final report.md`; joint report reconciliation
+still applies. Section 7 (difficulties and lessons learned) is next for Chinese
+discussion. Treat personal reflections as proposed until Ke confirms them.
+No main.tex, Overleaf or Git history changes were made.
+
+
+## Final narrative section 7 confirmed (2026-12-17)
+
+Ke supplied personal reflections about classroom practice, informal checking
+becoming systematic, and unexpected defects. Ke approved the Chinese revision
+and requested the next-versus-real-time example. Section 7 is translated and
+saved in `final report.md`. It explains that Promela execution steps are not
+necessarily seconds; counters enforce minimum yellow duration and LTL eventual
+completion. Sections 8-9 remain pending. No main.tex or Git history changes.
+
+
+### Section 7 wording refinement confirmed (2026-12-17)
+
+Ke requested explicit inline `G(Yellow -> F Green)` and `yellow_age >= 3`
+expressions in the learning reflection, following the explanation that three
+next steps need not equal three seconds. The confirmed English paragraph in
+`final report.md` now includes both. main.tex remains unchanged.
+
+
+## Final narrative section 8 confirmed (2026-12-17)
+
+Ke approved the advantages/limitations/unfinished-work Chinese draft. Its
+English translation is saved as confirmed section 8 in `final report.md`.
+Section 9 (contributions, AI disclosure and reproduction) remains pending.
+No main.tex, Overleaf or Git history changes were made.
+
+
+## Final narrative section 9 confirmed (2026-12-17)
+
+Ke approved a Ke-only contribution/AI-use/reproduction account. Section 9 is
+translated and saved in `final report.md`, with an explicit placeholder for
+the teammate to write their own account. All nine Ke sections are confirmed;
+the joint master still needs reconciliation, editing and final review before
+transfer. No main.tex, Overleaf, commit, push or merge action was performed.
+
+
+## Local main.tex integration (2026-12-17)
+
+Ke authorized integration of the nine confirmed sections without changing the
+teammate's content. Created local verification/report/main.tex from the current
+GitHub verification snapshot (blob 6ee599b5042ca7442d2ed310c9398ea9b1970d30).
+Updated SPIN content, lasso, Ke contributions/disclosure and added reflections
+and reproduction notes. Protected ESBMC/comparison/LLM/shared discussion blocks
+are unchanged. See FINAL_TEX_INTEGRATION.md. Compiled preview is 12 pages in
+workspace output/spin-final-integration. This is not live Overleaf integration,
+publication or final joint approval; existing shared scope concerns remain
+for owner discussion. No commit/push/merge.
