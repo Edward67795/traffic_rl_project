@@ -45,8 +45,10 @@ python verification/esbmc/scripts/results_table.py              # Markdown summa
 python verification/esbmc/scripts/conformance_test.py --model v0 --level L1 --runs 30
 python verification/common/replay_in_sumo.py --ce verification/esbmc/results/raw/G2-v0-L1.txt
 python verification/common/replay_in_sumo.py --ce verification/esbmc/results/raw/R1-v0.txt --delta-time 0 --min-green 0 --max-green 0   # --ce reads only the actions
-python verification/esbmc/scripts/scaling_sweep.py --exp K && python verification/esbmc/scripts/scaling_sweep.py --plot
-pytest -q verification/esbmc/baselines/test_hypothesis.py
+python verification/esbmc/scripts/scaling_sweep.py --exp K --ks 4 8 12 16 20 24 32 40   # every K plotted in fig_scaling_K.png
+python verification/esbmc/scripts/scaling_sweep.py --plot       # -> esbmc/results/fig_scaling_K.png
+pytest -q verification/esbmc/baselines/test_hypothesis.py       # v0: expect failures (bug-finding baseline; rates in esbmc/results/hypothesis_stats.csv)
+MODEL=v1 pytest -q verification/esbmc/baselines/test_hypothesis.py   # expect: 5 passed
 ```
 
 ESBMC runs use the models in `esbmc/model/` and do not depend on `src/`. The replay and
