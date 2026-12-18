@@ -1,0 +1,35 @@
+{
+  "kind": "archived-evidence-comparison-not-new-tool-execution",
+  "paired_cases": 22,
+  "agreeing": 22,
+  "unmatched_ordinary_esbmc": [
+    {
+      "esbmc_case": "T1-v0-y0-L1",
+      "reason": "No matching ordinary SPIN row with the same parameters and input/fidelity domain"
+    }
+  ],
+  "excluded_nonordinary_esbmc": [
+    "S0-strings-str",
+    "R1-v0",
+    "P1-v0",
+    "V0-cover-v0",
+    "R1-v1",
+    "P1-v1",
+    "G2param-v1naive",
+    "G2param-v1",
+    "G2ind-v0",
+    "G2ind-v1"
+  ],
+  "source_sha256": {
+    "verification/spin/results/results.csv": "5bea6cd3b9a7efc550fa62ca01c651d56e1070630330a06a36cdac661f3951f4",
+    "verification/esbmc/results/results.csv": "64f2f2ad98f2861cbe6e29951ff4669a58d4b3ecf81ac1f46efd11c7905114c8",
+    "verification/spin/scripts/compare_tools.py": "dbd98a22b95d15204f6e63d682816769d9393114ee0a24f41743735859c8b0ac",
+    "verification/esbmc/model/v1_fix.patch": "9fe52df08ec31e929ce621fd8073fce07c4ba3ba7e2f1a91d91b9ed3d6387263"
+  },
+  "limitations": [
+    "Supplied ESBMC runs were not independently rerun",
+    "No archived ESBMC source digest is inferred from current files",
+    "Verdict agreement does not equate proof strength or establish source correctness",
+    "Time/memory columns have different definitions; no speedup or memory ratio is claimed"
+  ]
+}

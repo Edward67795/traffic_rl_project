@@ -1,0 +1,31 @@
+{
+  "kind": "final-SPIN-reproduction-checkpoint",
+  "date": "2026-12-14",
+  "timezone": "Asia/Shanghai",
+  "code_commit": "6480430",
+  "changes_before_run": "documentation-only; runtime/model unchanged",
+  "formal_cases": 71,
+  "verdicts": {
+    "PASS": 46,
+    "FAIL": 25
+  },
+  "baseline_verdict_depth_ce_match": true,
+  "wall_time_s": 47.47765695799899,
+  "maximum_stored_states": 145623,
+  "maximum_case": "L2-v0-L1-request",
+  "maximum_reproduced_verify": "verification/spin/results/raw/final-reproduction-20261214/results/raw/L2-v0-L1-request-20261213T223348105609Z/verify.txt",
+  "primary_csv_unchanged": true,
+  "source_sha256": {
+    "verification/spin/results/results.csv": "5bea6cd3b9a7efc550fa62ca01c651d56e1070630330a06a36cdac661f3951f4",
+    "verification/spin/models/controller.pml": "1df17c369d52982784e800f17eb3bbcc1cd9755ec1cc83b20e5f80d689ec7507",
+    "verification/spin/models/properties.pml": "9e8b4fb891bcc25aebf67fbfa9f9ef5ceff07cf317c00d95237d399961625242",
+    "verification/spin/scripts/reproduce.py": "c2b4f6b265c39712a12fc4dcc585bfc0a9e4d65eb56794d6434abc4cac63966c",
+    "verification/spin/scripts/run_spin.py": "3e9f60e5da5a0bbbf826a19a50f33cf9f425dfc3c104107e1e657f8a7e4d37e1"
+  },
+  "limits": [
+    "Same installed toolchain, not an independent installation",
+    "No ESBMC or SUMO rerun claimed in this final checkpoint",
+    "Report/slide review awaits actual files or link",
+    "No final submission package or Canvas upload performed"
+  ]
+}

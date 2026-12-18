@@ -1,0 +1,20 @@
+{
+  "kind": "editorial-review-cleanup",
+  "replacements_the_user": 44,
+  "active_markdown_files": [
+    "\u4eba\u5de5\u5ba1\u6838.md",
+    "D4_PROPOSAL.md",
+    "ALIGNMENT_20261207.md",
+    "report.md",
+    "PR_PREPARATION.md",
+    "node-spin.md",
+    "README.md",
+    "codex.md",
+    "SPIN_REPORT.md",
+    "AGENTS.md",
+    "REVIEW_CHECKLIST.md"
+  ],
+  "historical_raw_and_snapshots": "unchanged",
+  "shared_rule": "Changes agreed in a pull request reviewed by both owners",
+  "no_new_verdicts": true
+}

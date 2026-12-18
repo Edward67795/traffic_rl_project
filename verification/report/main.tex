@@ -67,15 +67,15 @@
 \begin{abstract}
 We formally verify the signal-control logic of a SUMO traffic-signal controller from an earlier
 reinforcement-learning project by one of us, treating the learned agent's actions as arbitrary
-inputs. Ten
-shared properties cover safety, phase transitions, timing, liveness and robustness. Ke Lu checks
+inputs. A shared catalogue of ten properties covers safety, phase transitions, timing, liveness
+and robustness; each tool checks the ones within its reach. Ke Lu checks
 a Promela model with SPIN, including liveness under explicit fairness premises; Zehao Li applies
 bounded model checking to the extracted Python code with ESBMC-Python. Every finite
 counterexample on the original code is replayed in real SUMO. The two levels agree in all 22 configurations they share. On the original
 code, the violations trace back to four defects and missing parameter validation.
 Counterexamples that did not reproduce in SUMO exposed a gap in our environment model: SUMO's own
-signal program keeps running until the controller first switches. A four-part fix satisfies
-every property on both models at the default parameters; on the extracted model, ESBMC also
+signal program keeps running until the controller first switches. A four-part fix passes
+every check at both levels at the default parameters; on the extracted model, ESBMC also
 proves the maximum-green property over parameter ranges and for runs of any length, and shows
 that the obvious fix is wrong. We compare the model checkers with simulation, static analysis,
 property-based testing and large language models, state which results simulation could also
@@ -149,7 +149,8 @@ refinement.
 
 \head{How the two levels relate.} The two tools share one contract, check each other where they
 overlap, and cover different ground beyond it. First, both check the same controller against
-the same ten properties, with the same default parameters, the same code versions (v0 is the
+one catalogue of ten properties (ESBMC checks nine of them and SPIN eight; Table~\ref{tab:props}),
+with the same default parameters, the same code versions (v0 is the
 frozen source, v1 one patch applied at run time) and the same two environment models, and every
 finite counterexample that either tool finds on the original code is replayed in real SUMO
 (Fig.~\ref{fig:loop}): SUMO, not either tool, decides whether a violation is real. Second, where they overlap they cross-check: the
@@ -363,14 +364,61 @@ at $K=16$.
 
 \section{Model Level: SPIN}\label{sec:spin}
 
-\subsection{Promela model}
-The Promela model (231 lines for the controller, 162 for the properties; v1 through a
-compile-time switch) was built with OpenAI Codex assistance and mapped to the source function by
-function (Fig.~\ref{fig:pml}). It keeps the displayed signal, the controller's phase and age,
-whether the controller has taken over, SUMO's static program in the static scenario, and one
-monitor per property. One tick is one SUMO second; the agent chooses 0 or 1 nondeterministically
-(also $-1$ or 2 in the invalid-action scenario). Counters saturate just above the largest
-threshold they are compared with, so the first violating state is still seen.
+\subsection{Scope and Promela model}
+We check the signal-control logic rather than DQN training or traffic performance.
+The agent supplies nondeterministic actions: 0 and 1 in ordinary scenarios,
+and additionally $-1$ and 2 in robustness checks. L0 omits SUMO's autonomous
+static signal program; L1 includes it until controller takeover. Environment
+fidelity L1 is distinct from the waiting-time property L1.
+
+We started by reading the parts of the Python controller related to signal
+switching, then represented these behaviors as states and transitions in
+Promela. We kept information such as the direction recorded by the controller,
+the displayed signal, green duration and waiting time. Vehicle positions,
+reward calculations and neural-network parameters do not directly determine
+the properties we check, so we left them out of the model.
+
+One detail that needed care was that the controller's recorded state and the
+displayed signal could not simply be represented by the same variable. For
+example, during initialization, the original version leaves SUMO's static
+signal program running. The displayed signal can change without a matching
+change in the direction recorded by the controller. A model with only one
+current-direction variable would not represent this mismatch and could miss
+related problems. We therefore recorded the internal state and the displayed
+state separately.
+
+The handling of time also needed to match the original code. An ordinary
+decision advances \code{delta\_time} seconds. If a switch occurs, it first includes
+\code{yellow\_time} seconds of yellow. We represented these processes using one-second
+time steps so that we could check yellow duration and whether the actual green
+lasted too long. We also preserved how the original code updates its different
+counters. For example, the original version advances total time during yellow
+without increasing its internal phase-duration counter. Keeping this behavior
+in the model lets us examine problems in the original program.
+
+We represented the agent's actions using nondeterministic choices. At each
+decision, the model can choose any action in the specified input domain, and
+SPIN explores the behavior resulting from these choices. We also preserved the
+original version's handling of invalid actions. In the v1 model, we added the
+parameter checks, invalid-action rejection and maximum-green control specified
+by the shared patch so that we could compare the two versions.
+
+To keep the state space finite, we used saturation limits for counters that
+would otherwise keep increasing. Once a counter has passed the range needed
+by the relevant comparisons, it stops increasing. This must preserve both the
+ability to detect a property violation and the later control decisions. We did
+not let counters overflow and return to zero, because that could make a state
+that has already exceeded a time limit appear normal again.
+
+After building the model, we used human review and trace comparisons under the
+same action sequences to check whether the relevant Python and Promela states
+matched. This helped us identify omissions and differences at time boundaries.
+It also helped us understand that using SPIN involves more than writing
+properties: we also need to check carefully that the model represents the
+parts of the original program that matter to those properties.
+
+The controller model has 231 lines and the property file has 162 lines; v0 and
+v1 are selected at compile time. Figure~\ref{fig:pml} shows the source mapping.
 
 \begin{figure}[t]
 \centering
@@ -404,44 +452,161 @@ by a saturating age increment.}
 \label{fig:pml}
 \end{figure}
 
-\subsection{Properties, premises and search}
-S1, T1, G1, G2, L1 and C1 are assertions; C1 is checked at the end of each completed decision
-(D4). T2 adds an LTL formula requiring every yellow to end, and L2 is the LTL formula
-$\mathbf{GF}\,\mathit{NS} \wedge \mathbf{GF}\,\mathit{EW}$; both are checked by acceptance-cycle
-search. L2 is checked under three premises: none; \emph{request fairness}, where the agent
-requests each direction infinitely often; and \emph{eligible-request fairness}, where each
-direction is requested infinitely often at decision points with the controller's
-\code{phase\_duration}${}\ge{}$\code{min\_green}. Separate searches show that each premise is
-realizable, so a PASS is not vacuous. A PASS requires a completed full-state search (SPIN~6.5.2);
-a verifier run takes milliseconds, and the largest search (L2 on v0 with the static program
-under request fairness) stored 145{,}623 states.
+\subsection{Properties, observation points and fairness}
+After building the model, we needed to turn the expected traffic-signal behavior
+into properties that could be checked. Following the shared specification, we
+checked S1, T1, T2, G1, G2, L1, L2 and C1 in SPIN. These properties cover
+conflicting greens, yellow transitions, green duration, waiting time, continued
+service and state consistency.
+
+For problems that can be detected at a particular point in an execution, we
+mainly used assertions. For example, G1 checks whether an actual green has
+lasted at least the minimum time when it ends, G2 checks whether green duration
+exceeds the maximum, and L1 checks whether either direction has waited too
+long. If an assertion fails, SPIN provides an execution path leading to the
+error so that we can examine how it happened.
+
+For requirements about later behavior, we used linear temporal logic, or LTL.
+For example, T2 checks that yellow lasts at least three seconds and is followed
+by the opposite green, and also requires yellow to end eventually. L2 requires
+both the north-south and east-west directions to receive green infinitely
+often. These properties require us to consider continuing behavior rather
+than a single state.
+
+The observation point also matters. Properties about yellow and actual green
+duration need observations at one-second intervals. For C1, we follow the D4
+agreement confirmed by both owners and check consistency between the internal
+direction and displayed signal only after a step() returns normally. If a
+decision includes yellow, the check occurs after both yellow and the following
+regular interval have completed. This avoids treating a temporary difference
+during a normal transition as an error.
+
+For L2, we also needed to state the action-fairness assumptions. We checked
+three cases: no fairness assumption; requests for both directions occurring
+infinitely often; and requests for both directions occurring infinitely often
+when the internal minimum-green condition is satisfied. The last two assumptions
+are different. Even a frequent request may always arrive when switching is
+blocked, so it does not necessarily result in actual green service. We wrote
+these conditions explicitly in LTL instead of assuming that the agent would
+always choose actions fairly.
+
+This part helped us understand that specifying a property requires more than
+stating the desired behavior. We also need to define what is observed, when it
+is observed and under which conditions it should hold. For example, although
+L1 is listed among the project's liveness properties, exceeding a fixed waiting
+time can be detected in a finite execution. We therefore implement it as a
+bounded-wait safety check. These details are needed to interpret PASS, FAIL
+and the counterexamples correctly.
+
+L2 is $\mathbf{GF}\,\mathit{NS}\wedge\mathbf{GF}\,\mathit{EW}$, checked as an
+implication from the selected fairness premise. Separate searches confirm that
+the premises are realizable. T2 and L2 use acceptance-cycle searches. A PASS
+requires a completed full-state search; truncated searches are not PASS.
+The largest search stored 145{,}623 states (L2-v0-L1-request).
 
 \subsection{Results}\label{sec:spinres}
-SPIN checks 71 configurations: 46 PASS, 25 FAIL and no UNKNOWN; these count combinations of
-property, version, scenario, premise and parameters, not distinct bugs. On v0 (46
-configurations: 21 PASS, 25 FAIL) the verdicts match ESBMC's wherever both tools check the same
-case (Table~\ref{tab:verdicts}). Without a premise, L2 fails in all four scenarios (F1); request
-fairness suffices except with invalid actions (Section~\ref{sec:ce}), and eligible-request
-fairness suffices in all four. On v1, all 25 admitted configurations pass: the 20 with default
-parameters and legal actions, including L2 without a premise, and five G2 parameter probes. A
-sixth probe (\code{delta\_time}${}=12$, \code{max\_green}${}=11$) once showed a 12\,s green on the
-first version of the fix; the current fix rejects these parameters, so it is now checked as a
-rejected input, not counted as a PASS.
+After completing the model and properties, we ran verification for both v0 and
+v1. The final result table contains 71 checks: 46 PASS and 25 FAIL, with no
+UNKNOWN, TIMEOUT or ERROR. Each check corresponds to one property under a
+specific configuration, so 25 failed checks do not mean 25 different bugs.
+The same problem can cause properties to fail in several scenarios.
 
-\subsection{Validation and guided review}\label{sec:spinval}
-The model matches the extracted Python code on 96 finite traces per version (18{,}898 and
-5{,}752 observations; the v1 suite includes expected early rejections) and the full source
-running in SUMO~1.28 on 38 cases (7{,}131 observations). Of 20 finite counterexample prefixes
-replayed in SUMO, 11 reproduce; the nine that do not all come from L0 runs in which the static
-program intervened, and no model FAIL was relabelled. An audit of the network confirms that the
-14 signal indices match the junction and that no state gives conflicting protected greens.
-Finally, Ke reviewed the model in ten guided rounds with Codex assistance, covering
-initialization and warmup, action timing, the v1 validation and forcing, the meaning of every
-monitor, the static program and clocks, fairness, and counterexamples. The review led to no change
-in the model but recorded two scope limits: S1 rests on the model's four-state signal encoding
-together with the network audit, and the direction of a yellow follows from the transition
-structure rather than from a separate monitor. This is a guided review of the presented code and
-evidence, not an independent line-by-line audit or a proof of the abstraction.
+The original version, v0, has 46 checks: 21 PASS and 25 FAIL. The repaired
+version, v1, has 25 checks, all of which PASS. However, the two versions have
+different numbers of checks because v1 rejects some inputs allowed by v0.
+For example, yellow times below three seconds, invalid actions and disallowed
+timing combinations require separate rejection checks. Rejecting an input must
+not be counted as a normal-operation property PASS.
+
+We examined the counterexamples produced by SPIN rather than relying only on
+the result table. One clear example is the zero-yellow scenario. The original
+version can move directly from one direction's green to the other direction's
+green, so T1 fails. T2 can still PASS in this scenario because no yellow is
+actually sampled, and the conditional yellow requirement is never triggered.
+This shows why a PASS needs to be interpreted together with the precise
+property definition and the other checks.
+
+Another example involves SUMO's static signal program. In one G1
+counterexample, the controller's internal timer already permits a switch, but
+the displayed east-west green has lasted only nine seconds, below the required
+ten seconds. This shows that the difference between internal timing and actual
+green duration affects verification. Combining these quantities in the model
+could hide the problem.
+
+For L2, a SPIN counterexample contains a path into a cycle and a cycle that can
+repeat indefinitely. In the scenario that includes invalid actions, we found
+that one direction can remain without green even when requests for both legal
+directions occur infinitely often. Requests can repeatedly arrive when switching
+is blocked, while invalid actions affect the internal state and timer. This
+example helped us understand the difference between recurring requests and
+actual service.
+
+Of the 25 failed checks, 20 have finite counterexamples and five have cyclic
+counterexamples. We retained the commands, raw outputs, model snapshots and
+counterexample records for later inspection. On December 14, we reran all 71
+checks using the reproduction script. The verdicts, search depths and
+counterexample decision counts matched the archived results. This rerun used
+the tool environment already installed on the same machine, so it demonstrates
+repeatability in that environment rather than reproduction on a fresh setup.
+
+The 25 admitted v1 checks comprise 20 default legal-operation checks and five
+G2 parameter probes. The wide-delta probe with \code{delta\_time}${}=12$ and
+\code{max\_green}${}=11$ is rejected by the current patch and is checked
+separately, not counted as a property PASS.
+
+\subsection{Validation and human review}\label{sec:spinval}
+After running SPIN, we also needed to check whether the model represented the
+relevant behavior of the original program. SPIN searches the Promela model,
+so a PASS may say little about the original program if the model leaves out
+important behavior. We therefore used human review, reference-trace comparisons
+and real-SUMO replays to examine the model from different angles.
+
+I completed the human review in ten rounds, covering initialization, action
+handling, yellow transitions, time counters, property observation points,
+fairness assumptions and counterexample interpretation. During the review, I
+used code excerpts and existing experiment records to check the modeling
+choices one by one. For example, we discussed how counters change during yellow
+and why the internal direction and displayed signal need separate variables.
+These checks helped me understand the meaning of the model's variables and
+transitions more clearly.
+
+We also discussed whether the yellow direction could alternate during the
+three-second interval and whether it matched the preceding green. By inspecting
+all places that change the signal in the current model, we confirmed that its
+transition rules do not allow the yellow direction to alternate during that
+interval. This conclusion follows from the current model structure; we did
+not add a separate property to check it independently. If the signal-transition
+rules change, this conclusion needs to be checked again.
+
+Alongside human review, we ran the Promela model and the Python reference
+implementation with the same action sequences and compared the relevant
+states. Both v0 and v1 were checked using 96 finite trace cases. The comparisons
+matched across 18,898 records for v0 and 5,752 records for v1. The different
+record counts are partly due to v1 rejecting some inputs early, so these figures
+do not represent identical execution coverage.
+
+To examine behavior beyond the reference implementation, we also ran checks
+using the original Python controller and real SUMO. Across 38 positive cases,
+7,131 selected state records matched the expected behavior. We also retained
+one L0 test with an expected mismatch to show that omitting the static signal
+program affects correspondence between the model and SUMO.
+
+Of the 20 finite failure counterexamples in the current result table, 11
+reproduced the target violation when replayed in the actual program with SUMO.
+The other nine L0 counterexample prefixes did not reproduce the target
+violation. We retained and explained these differences. Failure to reproduce a
+violation does not mean the original program has passed the property, nor does
+it cancel a FAIL in the model. It shows that environmental abstraction needs
+to be considered when interpreting the results.
+
+These checks increased our confidence in the model and helped us understand
+the scope of formal verification results. Human review and finite trace
+comparisons can examine some correspondences and reveal modeling problems,
+but they do not prove that the model and original program are equivalent
+across all executions.
+
+The fixed-network audit also checks all 14 signal indices and confirms that
+none of the four encoded states displays conflicting protected greens.
 
 \section{Representative Counterexamples}\label{sec:ce}
 
@@ -496,11 +661,15 @@ violations at these times on v0 and none on v1. SPIN found the same mechanism wi
 witness of 28 decisions, which also reproduces in SUMO.
 
 \subsection{Request fairness is not enough (infinite, SPIN only)}
-A compact form of SPIN's L2 counterexample with invalid actions is a lasso: after the prefix
-0,\,0,\,2,\,1,\,0, the agent repeats 0,\,2,\,1,\,0 forever. The invalid 2 makes the controller fall
-back to NS and reset its age (F3), so every EW request arrives before \code{min\_green} and is
-ignored: both legal actions recur every 26\,s, yet EW is never green again. Eligible-request
-fairness excludes this, and v1 rejects invalid actions; a finite SUMO replay shows the mechanism.
+A compact explanatory lasso for the invalid-action L2 failure has prefix
+0,\,0,\,2,\,1,\,0 and repeating actions 0,\,2,\,1,\,0. The invalid 2 makes the
+controller fall back to NS and reset its age, so EW requests arrive before
+\code{min\_green} and are ignored. Both legal requests recur every 26\,s, but
+EW remains unserved. This illustrative sequence is distinct from the original
+DFS witness, whose cycle starts 36 decisions and has 192 sampled seconds;
+neither is claimed shortest. Eligible-request fairness excludes this behavior,
+and v1 rejects invalid actions. Finite SUMO repetitions illustrate the
+mechanism; they do not prove an infinite source execution.
 
 \section{Comparing the Two Levels}\label{sec:compare}
 
@@ -557,13 +726,15 @@ Naive fix (F5) & found & not run\\
 \end{tabular}
 \end{table}
 
-\head{Witnesses differ.} Neither tool returns the shortest counterexample. For G2 with the static
+\head{Witnesses differ.} Neither tool guarantees a shortest counterexample. For G2 with the static
 program both report 13 decisions, but for G1 with the static program ESBMC needs 10 and SPIN's
 depth-first witness 28, with the same mechanism (Section~\ref{sec:ce}).
 
-\head{Cost.} One ESBMC check took 0.8--2.9\,s and 128--372\,MB, including the front end; one SPIN
-verifier run took 3--14\,ms and about 8\,MB, or 0.3--0.5\,s with generation and compilation. These
-are single runs with different boundaries, so we do not compute speed-ups. The larger cost is
+\head{Cost.} Over the 22 paired configurations, one ESBMC call took 0.8--2.9\,s, including the
+front end and solving, with a peak resident memory of 128--372\,MB; one SPIN search took
+3--14\,ms with about 8\,MB as reported by \code{pan}, or 0.3--0.5\,s including model generation and
+compilation. These are single runs measured in different ways, so we compute no speed-up or
+memory ratio. The larger cost is
 human: ESBMC needed an extraction, a stub and front-end workarounds; SPIN needed a
 re-implementation, its validation against the code and SUMO, and a review. The artifacts are of
 similar size, a 90-line extracted model and a 254-line stub with the monitors against 393 lines of
@@ -666,9 +837,9 @@ one change, though: with the static program, an agent that only ever holds NS no
 on v0 the same actions do not violate T2.
 
 \subsection{LLM-3: our own use of LLMs}
-LLMs assisted throughout, and every output was checked by something other than an LLM. Claude
-helped draft our plan, the extracted model, the harnesses and the scripts; Claude Code ran the ESBMC
-experiments, opened the pull requests and generated the initial drafts of our reports. OpenAI
+LLMs assisted throughout, and every output was checked by something other than an LLM. Zehao led
+the code level and set its plan; Claude helped him design, implement and run the ESBMC experiments,
+and Zehao submitted the pull requests. OpenAI
 Codex reviewed every ESBMC pull request; all six of its comments led to changes, including the
 \code{delta\_time}${}>{}$\code{max\_green} gap and two errors in our own checking tools. Under
 Ke's direction, Codex assisted with the Promela model, the SPIN scripts, the documentation, the
@@ -754,8 +925,8 @@ v1 holds for all action sequences up to $K$, over parameter ranges, for runs of 
 L2 under a fairness premise & no: a finite run cannot show ``infinitely often''; a replay only
   illustrates a lasso\\
 \midrule
-Is a counterexample real? Is a model faithful? & only simulation: replays and conformance
-  tests\\
+Is a counterexample real? Is a model faithful? & replays and conformance tests: evidence, not
+  an equivalence proof\\
 Traffic performance & only simulation (outside our scope)\\
 \bottomrule
 \end{tabular}\\[2pt]
@@ -775,8 +946,9 @@ Random simulation found the shallow defect in every run and the deeper ones in o
 out of ten, and it finds parameter defects only if someone picks the bad value, whereas each
 model checker found every defect in its scope on every run. Results stating that a property holds, for all action sequences up to $K$, over
 parameter ranges, for runs of any length or under a fairness premise, are out of reach for
-simulation. Conversely, only simulation could tell us whether a counterexample was real, whether
-an environment model was faithful, and how the controller performs in traffic.
+simulation. Conversely, replays and conformance tests in SUMO were our evidence that a counterexample was
+real and that an environment model was faithful, although they prove no equivalence; and only
+simulation can show how the controller performs in traffic.
 
 \head{Limitations.} Every result is about a model, and a model can be wrong in both directions:
 L0 produced counterexamples that SUMO does not reproduce, and it also hid a real violation (G1
@@ -822,16 +994,79 @@ traffic. It also leaves the crash on incomplete reward weights that the LLMs fou
 \head{Scope and cost.} We covered one four-way intersection and did not measure the human effort
 that each level cost.
 
+\section{Lessons from the SPIN Work}
+\label{sec:spinlessons}
+The following reflections describe Ke's learning in the SPIN work.
+
+One thing I enjoyed about this project was how naturally it let us put classroom
+ideas into practice. Traffic signals have clear timing requirements, so the
+state transitions and temporal logic felt close to the exercises we had done
+in class. I initially thought of using three next operators to say that green
+should appear three seconds after yellow starts. I then realized that this
+requires each step to represent one second. Our model also has assignments and
+condition checks, so three next steps do not necessarily mean three seconds.
+We therefore expressed the requirements separately. We write "yellow eventually
+changes to green" as \code{G(Yellow $\rightarrow$ F Green)}, meaning that whenever yellow occurs,
+green eventually follows. To express "yellow lasts at least three seconds," we
+track time and check \code{yellow\_age $\ge$ 3} when yellow ends. This helped me understand
+the difference between the next step in a logical execution and actual elapsed
+time, and why temporal logic and timing checks need to work together. Studying
+these ideas in class while applying them to the project made the course feel
+practical and helped me understand the material more deeply.
+
+Over roughly six years of studying computer science, we have written many
+programs and completed different kinds of projects. After writing code, we
+would already think of possible problems and run a few examples to see whether
+the answers were correct. We therefore had some awareness of checking programs
+before studying verification systematically, but our checks were often informal
+and based on personal experience. This course helped us turn a concern such
+as "something might go wrong here" into a clear property and a repeatable check.
+For example, instead of only worrying that one direction might wait too long,
+we specified the default waiting limit as 60 + 2 * 3 = 66 seconds and checked
+it every simulated second. The original version allows an execution that keeps
+north-south green until the east-west waiting counter reaches 67 seconds,
+triggering an assertion. This made an informal concern into a requirement with
+a concrete limit and a counterexample. It also helped me see why checking a few
+examples is not enough for more complex software, and gave me a foundation for
+more systematic verification of larger systems.
+
+Before starting verification, I expected the original project to have relatively
+few problems because we had considered many cases and carefully checked and run
+the program during development. However, verification still revealed several
+issues we had missed. One memorable example involved minimum green duration.
+In a counterexample, east-west green starts at time 136 seconds and changes to
+yellow at time 145 seconds. It lasts only nine seconds, below the required ten.
+The controller's internal timer already permits the switch, but that timer is
+not the same as the duration of the displayed green. This violation was also
+reproduced in real SUMO. It showed me that having a timing check in the code
+does not necessarily mean it checks the quantity we actually care about.
+
+We then compared the original and repaired versions and checked the relevant
+properties again. This process showed me that a program running correctly in
+common scenarios does not mean that every other allowed execution meets its
+requirements. We also need to distinguish problems found in the model from
+those reproduced in real SUMO. For me, the main benefit was not just learning
+to run a verification tool, but learning to express expected behavior as clear
+properties and explain the results using code, counterexamples and modeling
+assumptions.
+
+\head{Scope of the SPIN results.} SPIN explores the finite model under the
+specified configuration, not the full neural network or every possible SUMO
+environment. L2 extends finite training episodes to an ongoing control loop.
+The completed checks and validation do not constitute a source-equivalence
+proof. Broader parameter combinations, other intersections and signal
+programs, and guarantees about the trained policy remain outside this work.
+
 \section{Conclusion}
 Treating a learned agent as an arbitrary input, two model checkers at two levels found four
 defects and missing parameter validation in the signal controller of an earlier project, agreed
-on every configuration they share, and verified a four-part fix at the default parameters, which
-ESBMC also verified over parameter ranges and for runs of any length. The most useful lesson was to replay every counterexample in the
+on every configuration they share, and verified a four-part fix at the default parameters within each tool's scope; on the
+extracted model, ESBMC also proved G2 over parameter ranges, and G2 and C1 for runs of any length. The most useful lesson was to replay every counterexample in the
 real simulator: the failures of our environment model were as informative as the failures of the
 code. In the LLM study, both models found the missing max-green limit and the parameter defects,
 only Gemini found the static-program and invalid-action defects, every claim had to be replayed to separate
 the 56 that reproduce from the 17 that do not, and the repair loop needed ESBMC's parametric
-counterexample to reach a fix that holds for every accepted configuration. Natural next steps are to check the trained agent's
+counterexample to reach a fix that passes both bounded checks. Natural next steps are to check the trained agent's
 policy against the fairness premises, and to enforce the verified constraints at run time as a
 shield around any learned policy.
 
@@ -841,26 +1076,26 @@ TraCI stub with the monitors and both environment models, the ESBMC harnesses an
 fix (v1) and the tooling that applies it at run time, the parametric and induction proofs, the
 scaling experiments, the SUMO replay tool that both levels use and the stub-versus-SUMO
 conformance test, the static-analysis and Hypothesis baselines, and the LLM-1 and LLM-2
-experiments. \head{Ke Lu} did the model level: the Promela model of v0 and v1 with SUMO's static
-program, the LTL properties and fairness premises, the SPIN scripts and runs, the validation
-against the Python reference model and SUMO, the network audit, the guided review, the
-observation-point convention D4, and the property-aligned comparison of the two levels.
-\head{Both} agreed on the shared contract and on the observation points. Zehao coordinated this
-report, whose first draft Claude Code generated from both sides' records\ke{add your revision of
-the SPIN and comparison parts, and confirm or correct your part}. The controller and the agent
+experiments. \head{Ke Lu} was responsible for the SPIN/Promela work: understanding the
+original logic, confirming modeling scope and properties, analyzing
+counterexamples, and reviewing model/source correspondence. Ke completed ten
+rounds of human review and contributed the SPIN experiments, validation,
+observation-point convention D4, property-aligned comparison materials, and
+revisions of the SPIN report text.
+\head{Both} agreed on the shared contract and on the observation points. Zehao coordinated and directed this report. The controller and the agent
 come from an earlier project by Zehao with Y.~Lin and W.~Zhou~\cite{li-rl}.
 
 \subsection*{Use of LLM tools}
-This section is separate from the LLM experiments in Section~\ref{sec:llm}. Claude helped draft
-our plan, the extracted model, the harnesses and the scripts; Claude Code ran the ESBMC
-experiments and opened the pull requests, and OpenAI Codex reviewed them. OpenAI Codex assisted
-with the Promela model, the SPIN scripts, the documentation and the guided review under Ke's
-direction. In LLM-1 and LLM-2, Claude Code saved the answers, extracted the claims and files, ran
+This section is separate from the LLM experiments in Section~\ref{sec:llm}. Zehao led the code
+level and set its plan; Claude helped him design, implement and run the ESBMC experiments, Zehao
+submitted the pull requests, and OpenAI Codex reviewed them. Under Ke's direction, OpenAI Codex helped read code, write the Promela model
+and execution scripts, organize data, and draft and revise documentation.
+Ke examined code excerpts and counterexamples and confirmed the judgments in
+the human review. Ke supplied the personal learning reflections; Codex helped
+organize and translate them. AI assistance does not establish a verification
+verdict: the results and measurements come from actual tool outputs. In LLM-1 and LLM-2, Claude Code saved the answers, extracted the claims and files, ran
 the replays and ESBMC checks and filled in the fixed feedback message; it was not one of the
-models under test. Claude Code generated the initial draft of this report from both sides'
-records\todo{state the final human review by both authors once it is done}. Our status report
-attributed its initial draft to Zehao; that draft, too, was generated by Claude Code, and Codex
-then checked its SPIN facts and wording. Formal results come from actual model-checker runs; finite trace
+models under test. Claude Code drafted this report from both sides' records under Zehao's direction\todo{state the final human review by both authors once it is done}.  Formal results come from actual model-checker runs; finite trace
 comparisons and SUMO replays are supplementary validation, not proofs of infinite liveness.
 
 \head{Justification.} The instructions for this report ask that any use of generative AI be
@@ -914,6 +1149,24 @@ macOS arm64: a Python~3.12 virtual environment with \code{eclipse-sumo}, \code{t
 \code{pylint} and \code{matplotlib}; ESBMC~8.6.0 from Homebrew; SPIN~6.5.2 and a C compiler.
 Table~\ref{tab:map} shows where each result is stored; the README files in the repository give
 the commands that rerun them.
+
+\head{SPIN reproduction.} The SPIN scripts were actually run under
+Python~3.13.7 with SPIN~6.5.2 and Apple Clang~21; the Python~3.12 setup above
+belongs to the other workflow. The model, scripts, versions, verdict table,
+logs and counterexamples are retained under \fpath{verification/spin/}.
+From the repository root, use a new output directory:
+\begin{Verbatim}[fontsize=\scriptsize]
+python3 verification/spin/scripts/reproduce.py \
+  --output /tmp/spin-reproduction-NEW
+\end{Verbatim}
+The script works in an isolated
+copy and should report 71 checks, 46 PASS and 25 FAIL, with matching verdicts,
+depths and counterexample decision counts. The December 14 rerun confirmed
+these values on the existing installation; it was not a fresh-machine test.
+Ke's confirmed report material is retained in
+\fpath{verification/spin/final report.md}. The teammate should provide or
+confirm their own contribution, AI-use and reproduction account; Ke's edits
+do not certify that account.
 
 \begin{table}[t]
 \centering

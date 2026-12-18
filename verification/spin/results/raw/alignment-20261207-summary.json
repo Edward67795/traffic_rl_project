@@ -1,0 +1,30 @@
+{
+  "checkpoint": "post-merge-current-patch-alignment",
+  "merge_commit": "ceffe72",
+  "formal_rows": 71,
+  "verdicts": {
+    "PASS": 46,
+    "FAIL": 25
+  },
+  "v1_rows": 25,
+  "v1_all_pass": true,
+  "retained_verdicts_unchanged": true,
+  "contract_cases": 44,
+  "accepted": 16,
+  "rejected": 28,
+  "source_conformance_cases": 38,
+  "source_projected_records": 7131,
+  "negative_controls": 1,
+  "finite_replays": 20,
+  "targets_reproduced": 11,
+  "not_reproduced": 9,
+  "human_review": "pending",
+  "D4": "both owners confirmed; shared contract edit pending",
+  "sha256": {
+    "verification/spin/models/controller.pml": "1df17c369d52982784e800f17eb3bbcc1cd9755ec1cc83b20e5f80d689ec7507",
+    "verification/spin/scripts/run_spin.py": "11f0a8b2f7c7c69cc1f9e35af8130d6ebc8067b2dd095fb71b4e5bc8b094c160",
+    "verification/esbmc/model/v1_fix.patch": "9fe52df08ec31e929ce621fd8073fce07c4ba3ba7e2f1a91d91b9ed3d6387263",
+    "verification/esbmc/model/env_core_v1.py": "7a4e55dad3e213466a51e55a7f99cfca8d96ae350a5dcb82e1a80199b8b09f47",
+    "src/environment.py": "b353fd007190724f8daf0a236c9957d7a6ad99cca6485e2b0181cbdeb2da27ea"
+  }
+}

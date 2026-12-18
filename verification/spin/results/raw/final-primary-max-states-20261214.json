@@ -1,0 +1,7 @@
+{
+  "stored_states": 145623,
+  "case": "L2-v0-L1-request",
+  "verify": "verification/spin/results/raw/L2-v0-L1-request-20261207T233207726341Z/verify.txt",
+  "verify_sha256": "9a4e1fce1cb03e6b0cde5c5a881add2606c6aac01bc92d7840f334d77cdccb55",
+  "scope": "current71 primary rows; auxiliary experiments excluded"
+}

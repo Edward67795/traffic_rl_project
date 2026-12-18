@@ -1,0 +1,48 @@
+{
+  "name": "v1-wide-delta",
+  "version": "v1",
+  "actions": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "parameters": {
+    "delta": 12,
+    "min": 0,
+    "max": 11
+  },
+  "route": "off_peak",
+  "modeled_static": 1,
+  "matches": true,
+  "expected_match": true,
+  "expectation_met": true,
+  "time_s": 0.03381525003351271,
+  "records": 1,
+  "first_mismatch": null,
+  "actual_at_mismatch": null,
+  "model_at_mismatch": null,
+  "live": {
+    "records": [
+      [
+        "REJECT",
+        1
+      ]
+    ],
+    "samples": [],
+    "events": [],
+    "rejection": {
+      "stage": "constructor",
+      "message": "delta_time must be <= max_green"
+    },
+    "source_sha256": "8c2b6e2e35795a43fff411053d5321da8a8270dd26c356f10a1ed276bd238add",
+    "patch_log": "patching file 'src/environment.py'\n",
+    "stdout": ""
+  },
+  "promela": [
+    [
+      "REJECT",
+      1
+    ]
+  ]
+}
