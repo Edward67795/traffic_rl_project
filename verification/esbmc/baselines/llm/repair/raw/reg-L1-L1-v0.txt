@@ -3,8 +3,8 @@ Target: 64-bit little-endian aarch64-unknown-macos with esbmclibc
 Parsing /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-L1-L1-v0.py
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.567s
-GOTO program processing time: 0.004s
+GOTO program creation time: 0.560s
+GOTO program processing time: 0.003s
 Starting Bounded Model Checking
 Unwinding loop 7 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-L1-L1-v0.py function reset
 Unwinding loop 7 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-L1-L1-v0.py function reset
@@ -192,15 +192,15 @@ Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_pr
 Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-L1-L1-v0.py function step
 Not unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-L1-L1-v0.py function step
 Unwinding loop 9 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-L1-L1-v0.py line 373 column 4 function main
-Symex completed in: 0.584s (24704 assignments)
+Symex completed in: 0.586s (24704 assignments)
 Caching time: 0.003s (removed 3739 assertions)
-Slicing time: 0.044s (removed 10057 assignments)
+Slicing time: 0.043s (removed 10057 assignments)
 Generated 26803 VCC(s), 3220 remaining after simplification (10908 assignments)
 No solver specified; defaulting to bitwuzla
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
-Encoding to solver time: 0.085s
+Encoding to solver time: 0.088s
 Solving with solver Bitwuzla 0.9.1
-Runtime decision procedure: 0.294s
+Runtime decision procedure: 0.296s
 Building error trace
 
 [Counterexample]
@@ -2880,4 +2880,4 @@ Violated property:
 
 VERIFICATION FAILED
 
-@@RUN {"rc": 1, "rss_mb": 259.234375}
+@@RUN {"rc": 1, "rss_mb": 259.078125}

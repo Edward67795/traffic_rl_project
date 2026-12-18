@@ -1,0 +1,6 @@
+$ python verification/common/replay_in_sumo.py --actions 0,0,2 --delta-time 5 --yellow-time 3 --min-green 10 --max-green 60 --env-kwargs '{}'
+(exit 0)
+replaying 3 actions: [0, 0, 2]   [src v0]
+  t=23s  T2: yellow not followed by the other direction
+  t=28s  C1: current_phase=2 after step 3
+REPRODUCED in SUMO

@@ -1,7 +1,7 @@
 # CSEE 6863 verification workspace
 
 Goal: formally verify the traffic-signal control logic in `src/environment.py`
-(SUMO + DQN). ESBMC-Python lives in `verification/esbmc/` (Edward);
+(SUMO + DQN). ESBMC-Python lives in `verification/esbmc/` (Zehao);
 SPIN/Promela lives in `verification/spin/` (teammate).
 
 ## Ground rules
@@ -10,7 +10,7 @@ SPIN/Promela lives in `verification/spin/` (teammate).
   temporary copy; see `verification/common/sumo_env.py`).
 - `verification/esbmc/model/traci_stub.py` and `env_core_v*.py` are also executed as reference
   models by the teammate's SPIN scripts (`run_spin.py`, `check_traces.py`, `liveness.py`).
-  Stop and ask Edward before changing them. The PR must mention `@LOOK4869` as plain text,
+  Stop and ask Zehao before changing them. The PR must mention `@LOOK4869` as plain text,
   without backticks: GitHub does not notify a mention inside backticks. (It is in backticks
   here only because a bare @name in CLAUDE.md is read as a file import.)
 - Property IDs (S1 T1 T2 G1 G2 L1 L2 C1 R1 P1), default parameters and the results CSV
@@ -20,7 +20,7 @@ SPIN/Promela lives in `verification/spin/` (teammate).
 - Commit messages: `<area>: <imperative summary>`, area in {esbmc, spin, common, docs, src}.
 - Code comments and commit messages in English.
 
-## Environment (Edward, macOS arm64)
+## Environment (Zehao, macOS arm64)
 - Python venv: `source .venv/bin/activate` (Python 3.12, eclipse-sumo 1.28, traci, hypothesis);
   the activate script also exports `SUMO_HOME`.
 - ESBMC: `esbmc` on PATH (Homebrew, `/opt/homebrew/bin/esbmc`). If it was installed another way,

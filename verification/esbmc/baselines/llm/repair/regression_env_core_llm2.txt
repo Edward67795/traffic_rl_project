@@ -1,0 +1,46 @@
+reg-S1-L0-v0                   PASS         1.2s  
+reg-S1-L0-env_core_llm2        PASS        11.2s  
+reg-T1-L0-v0                   PASS         1.2s  
+reg-T1-L0-env_core_llm2        PASS        11.5s  
+reg-T2-L0-v0                   PASS         1.2s  
+reg-T2-L0-env_core_llm2        PASS        12.1s  
+reg-G1-L0-v0                   PASS         1.2s  
+reg-G1-L0-env_core_llm2        PASS        11.8s  
+reg-G2-L0-v0                   FAIL         1.3s  reproduced (G2: observed green longer than max_green)
+reg-G2-L0-env_core_llm2        PASS        11.7s  
+reg-L1-L0-v0                   FAIL         1.4s  reproduced (L1: EW waited too long for green)
+reg-L1-L0-env_core_llm2        PASS        16.0s  
+reg-C1-L0-v0                   PASS         0.8s  
+reg-C1-L0-env_core_llm2        PASS         3.4s  
+reg-S1-L1-v0                   PASS         1.5s  
+reg-S1-L1-env_core_llm2        PASS        12.3s  
+reg-T1-L1-v0                   PASS         1.5s  
+reg-T1-L1-env_core_llm2        PASS        12.6s  
+reg-T2-L1-v0                   FAIL         2.1s  reproduced (T2: yellow not followed by the other direction)
+reg-T2-L1-env_core_llm2        FAIL        16.1s  reproduced (T2: yellow not followed by the other direction)
+reg-G1-L1-v0                   FAIL         2.1s  reproduced (G1: green cut before min_green)
+reg-G1-L1-env_core_llm2        FAIL        15.7s  reproduced (G1: green cut before min_green)
+reg-G2-L1-v0                   FAIL         2.0s  reproduced (G2: observed green longer than max_green)
+reg-G2-L1-env_core_llm2        PASS        13.3s  
+reg-L1-L1-v0                   FAIL         2.3s  reproduced (L1: NS waited too long for green)
+reg-L1-L1-env_core_llm2        PASS        18.3s  
+reg-C1-L1-v0                   FAIL         1.2s  reproduced (C1: controller believes NS green but SUMO shows something else)
+reg-C1-L1-env_core_llm2        FAIL         4.4s  reproduced (C1: controller believes NS green but SUMO shows something else)
+
+property stub v0       env_core_llm2   status
+S1       L0   PASS     PASS            holds
+T1       L0   PASS     PASS            holds
+T2       L0   PASS     PASS            holds
+G1       L0   PASS     PASS            holds
+G2       L0   FAIL     PASS            fixed
+L1       L0   FAIL     PASS            fixed
+C1       L0   PASS     PASS            holds
+S1       L1   PASS     PASS            holds
+T1       L1   PASS     PASS            holds
+T2       L1   FAIL     FAIL            still fails (v0 too)
+G1       L1   FAIL     FAIL            still fails (v0 too)
+G2       L1   FAIL     PASS            fixed
+L1       L1   FAIL     PASS            fixed
+C1       L1   FAIL     FAIL            still fails (v0 too)
+
+0 regression(s), 0 without a verdict

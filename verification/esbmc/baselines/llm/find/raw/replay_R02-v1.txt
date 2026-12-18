@@ -1,0 +1,5 @@
+$ python verification/common/replay_in_sumo.py --actions 0,0,1 --yellow-time 1 --src v1
+(exit 1)
+replaying 3 actions: [0, 0, 1]   [src v1]
+  t=0s  ValueError: yellow_time must be >= 3
+NOT reproduced: no property fails in SUMO

@@ -1,0 +1,5 @@
+$ python verification/common/replay_in_sumo.py --actions '' --delta-time 5 --yellow-time 3 --min-green 10 --max-green 60 --env-kwargs '{"history_length": -1}'
+(exit 1)
+replaying 0 actions: []   [src v0]
+  t=0s  ValueError: maxlen must be non-negative
+NOT reproduced: no property fails in SUMO

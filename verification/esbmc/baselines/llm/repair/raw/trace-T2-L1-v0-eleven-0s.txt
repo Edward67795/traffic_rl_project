@@ -1,0 +1,6 @@
+$ python verification/esbmc/baselines/llm/repair/trace_actions.py verification/esbmc/build/reg-T2-L1-v0.py 0,0,0,0,0,0,0,0,0,0,0
+harness reg-T2-L1-v0.py, actions [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  t=  0  GGGgrrrGGGgrrr
+  t= 43  yyyyrrryyyyrrr
+  t= 46  rrrrGGgrrrrGGg
+no assertion fails before the actions run out

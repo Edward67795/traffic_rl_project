@@ -1,0 +1,458 @@
+% CSEE E6863 project status report -- revised SPIN wording and report qualifications.
+% Template: IEEEtran (conference, two columns); ships with TeX Live and Overleaf.
+% Build: upload this file to Overleaf (pdflatex), or run `tectonic main.tex` locally.
+% Length: the assignment allows 3-5 pages; we aim for 4. Details that did not fit are kept in
+% ~/Desktop/CSEE6863_final_report_notes.md for the final report.
+% SPIN facts come from verification/spin/{SPIN_REPORT,report,README,MODEL_MAPPING}.md and
+% results/results.csv on branch feature/spin-verification (commit 7adf198, 2026-11-24).
+% ESBMC facts come from verification/esbmc/results/ on branch verification.
+\documentclass[conference]{IEEEtran}
+\usepackage{iftex}
+\ifXeTeX
+  % XeTeX (e.g. tectonic) has no Times for IEEEtran's default; use the TeX Gyre Termes clone.
+  % pdflatex (e.g. Overleaf) skips this and gets Times from IEEEtran directly.
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\yes}{$\checkmark$}
+\newcommand{\no}{$\times$}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\head}[1]{\textbf{#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\title{Formal Verification of a Traffic Signal\\Control System Using SPIN and ESBMC-Python\\[0.3ex]
+\large CSEE E6863 Project Status Report}
+
+\author{\IEEEauthorblockN{Zehao Li}
+\IEEEauthorblockA{zl3667\\Columbia University}
+\and
+\IEEEauthorblockN{Ke Lu}
+\IEEEauthorblockA{kl3753\\Columbia University}}
+
+\maketitle
+
+\begin{abstract}
+We formally verify the signal-control logic of the SUMO traffic-signal controller from our
+earlier reinforcement-learning project, treating the learned agent's actions as arbitrary
+inputs. Ten shared properties cover safety, phase transitions, timing and liveness. Ke Lu checks
+a Promela model with SPIN, and Zehao Li applies bounded model checking to the extracted Python
+code with ESBMC-Python. On the original code, both levels report the same violations wherever
+they overlap, and these trace back to four defects plus missing parameter validation.
+Counterexamples that did not reproduce in real SUMO exposed gaps in our environment models. A
+four-part fix satisfies every property on both models at the default parameters. We also report
+problems, limitations and remaining work, including the pending manual review of the Promela
+model.
+\end{abstract}
+
+\section{Introduction}
+
+\begin{table*}[t]
+\caption{Properties by proposal goal, the tools that check them, and the verdicts on the
+original (v0) and the fixed (v1) code}
+\label{tab:props}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llLlP{0.33\textwidth}l@{}}
+\toprule
+Goal & ID & Property & Tools & v0 & v1\\
+\midrule
+Safety & S1 & NS and EW are never green at the same time & E, S & holds & holds\\
+\addlinespace[2pt]
+Transitions & T1 & A change of green direction always passes through yellow & E, S
+  & fails if \code{yellow\_time}${}=0$ (F4) & holds\\
+ & T2 & Yellow lasts at least 3\,s and leads to the other green & E, S
+  & fails: invalid actions (F3), static program (F2) & holds\\
+ & C1$^\dagger$ & \code{current\_phase} is 0 or 1 and matches the signal & E, S
+  & fails: invalid actions (F3), static program (F2) & holds\\
+\addlinespace[2pt]
+Timing & G1 & A green is never cut before \code{min\_green} & E, S & fails: static program (F2)
+  & holds\\
+ & G2 & No green lasts longer than \code{max\_green} & E, S & fails (F1) & holds\\
+\addlinespace[2pt]
+Liveness & L1$^\dagger$ & Waiting time ${}\le{}$\code{max\_green}${}+2\,$\code{yellow\_time} (66\,s)
+  & E, S & fails (F1) & holds\\
+ & L2 & Each direction is green infinitely often & S & fails without a fairness premise (F1)
+  & holds\\
+\addlinespace[2pt]
+Robustness$^\dagger$ & R1 & No runtime error, e.g., division by zero & E
+  & fails: no parameter validation & holds\\
+ & P1 & Every decision step advances simulated time & E & fails: no parameter validation
+  & holds\\
+\bottomrule
+\end{tabularx}\\[3pt]
+\parbox{\textwidth}{\scriptsize $^\dagger$Added after the proposal. E = ESBMC-Python on the
+extracted code (bounded: $K=16$ decision steps, or 20 where a counterexample needs more); S = SPIN
+on the Promela model (exhaustive search). Verdicts are for the default parameters and legal
+actions (0, 1) unless a condition is given; R1 and P1 vary \code{delta\_time} (R1 also
+\code{max\_green}) over a bounded range. Invalid action: not 0 or 1. Static program: SUMO's
+built-in signal program is modelled. F1--F4: defects (Section~\ref{sec:defects}). Wherever both
+tools check the same case, their verdicts agree. On v1, ESBMC also shows G2 over parameter ranges, and
+G2 and C1 for runs of any length (Section~\ref{sec:fix}). C1 is checked after completed
+decisions. v1 rejects
+\code{yellow\_time}${}=0$ and invalid actions with a \code{ValueError}. SPIN's v1 results are for
+the first version of the fix, which behaves identically at the default parameters
+(Section~\ref{sec:spinres}).}
+\end{table*}
+
+Our earlier project~\cite{li-rl} built a traffic-signal controller for a four-way intersection
+in SUMO~\cite{sumo}. Every \code{delta\_time} seconds, a Dueling Double DQN agent picks one of two
+green phases, north--south (NS) or east--west (EW). The Gym environment \code{SumoTrafficEnv}
+(\code{src/environment.py}) applies the choice through SUMO's TraCI interface, inserts yellow
+intervals, and is meant to enforce minimum and maximum green times. Good simulation results do
+not show that this logic is always safe, so we verify it formally. The controller and the agent
+are prior work; the models, properties, fixes and results here are new.
+
+We verify the control logic, not the neural network: the agent's actions are nondeterministic
+inputs. Verified properties hold for all action sequences admitted by the selected model and
+its assumptions; conditional liveness additionally requires the stated fairness premise. The proposal's
+four goals became the ten properties of Table~\ref{tab:props}, fixed in a shared contract with
+the default parameters (\code{delta\_time}${}=5$\,s, \code{yellow\_time}${}=3$\,s,
+\code{min\_green}${}=10$\,s, \code{max\_green}${}=60$\,s, 10\,s of warmup). We check v0, the
+original code (commit \code{643ba4d}), and v1, which is v0 plus our fix (Section~\ref{sec:fix}).
+Zehao Li works at the code level with ESBMC-Python~\cite{esbmc,esbmc-python}, and Ke Lu at the
+model level with SPIN~\cite{spin}. The work draws on course topics: finite-state modelling,
+explicit-state and bounded model checking, LTL with fairness, induction and abstraction
+refinement.
+
+\emph{Status.} Both levels have completed their planned checks on v0 and v1. Still open are the
+manual review of the Promela model, a SPIN rerun on the current version of the fix, and the LLM
+study requested by the TA (Section~\ref{sec:goals}).
+
+\section{Changes from the Proposal}
+
+\head{More concrete properties.} We added C1 (the controller's phase matches the displayed
+signal), R1 (no runtime errors) and P1 (time advances), and L1, which bounds the waiting time so
+that starvation is also covered at the code level, where liveness cannot be checked.
+
+\head{Extraction as the main path.} As anticipated, ESBMC-Python cannot run code that depends on
+SUMO, so we extracted the whole control path, including \code{reset()}, which the proposal did not
+list but which holds a defect, with a stub that simulates SUMO second by second. The Python-test
+fallback was not needed.
+
+\head{Two environment models.} We had not anticipated that SUMO's own signal program keeps
+running until the controller first switches. Counterexamples that did not reproduce in SUMO
+revealed it, and both levels now model it (Section~\ref{sec:env}).
+
+\head{Fairness as an assumption about the agent.} With a single process, process fairness says
+nothing, so L2 is checked under explicit premises about the agent's requests.
+
+\head{Fixing as well as finding, and baselines.} We also wrote a fix (v1) and checked it with both
+tools. The planned SUMO simulations became counterexample replays and conformance tests, and
+after the TA's feedback we added static analysis and Hypothesis~\cite{hypothesis} as baselines.
+
+\head{LLM use.} As the proposal allowed, an AI coding assistant translated the Python logic into
+Promela; the model is validated automatically, but the manual review we planned has not been done
+yet. After the TA's feedback, LLM use also became an experiment (Section~\ref{sec:goals}).
+
+\section{Code Level: ESBMC-Python}\label{sec:esbmc}
+
+\subsection{Method}
+We extract the control logic into a 90-line model with a line map back to the source. A TraCI
+stub replaces SUMO: it advances one simulated second per call and runs a monitor for each of
+S1--L1 every second. The first stub (L0) shows only what the controller sets; the refined one
+(L1) also runs SUMO's static signal program until the controller takes over. A harness per
+property runs \code{reset()} and then $K$ decision steps (16 by default) with nondeterministic
+actions and asserts the property after every step; a cover check rules out vacuous passes, and
+unwinding assertions stay on. We use ESBMC 8.6 with its default solver, Bitwuzla~\cite{bitwuzla}. Every counterexample is replayed in real SUMO with the
+same monitors: one that reproduces is a real defect, and one that does not exposes a gap in the
+environment model.
+
+\subsection{Defects in the original code}\label{sec:defects}
+The violations in Table~\ref{tab:props} trace back to four defects and to missing parameter
+validation.
+\head{F1:} the maximum green time is never enforced, so an agent that keeps choosing one phase
+holds its green forever.
+\head{F2:} \code{reset()} never takes control of the light, so SUMO's static program keeps
+switching it until the controller's first switch, and the controller and the light disagree
+(Section~\ref{sec:ce}).
+\head{F3:} an invalid action is stored in \code{current\_phase} and produces a yellow that returns
+to the same direction.
+\head{F4:} \code{yellow\_time}${}=0$ is accepted, and NS green then changes directly to EW green.
+\head{R1/P1:} \code{delta\_time}${}=0$ or \code{max\_green}${}=0$ divides by zero, and
+\code{delta\_time}${}\le 0$ stops time.
+Each check takes 1--3\,s, and every L1-stub counterexample reproduces in real SUMO.
+
+\subsection{Environment refinement}\label{sec:env}
+Under L0, three of the five replayable counterexamples reproduced in SUMO. The other two (T1 with
+zero yellow, and L1) keep phase~0 past $t=43$\,s, when SUMO's static program switches the light
+by itself and so avoids the violation. A conformance test that compares the stub with SUMO
+second by second located the gap: L0 diverged in 10 of 30 random runs, first at $t=43$\,s, while
+L1 never diverged, and all six counterexamples on L1 reproduce. This is the environment
+refinement discussed in class for F-Soft~\cite{fsoft}.
+
+\subsection{The fix (v1)}\label{sec:fix}
+v1 makes four changes: (1) it switches ahead of time whenever the next interval would exceed
+\code{max\_green}; (2) it rejects actions other than 0 and 1; (3) it rejects parameters under
+which the timing properties cannot hold (\code{delta\_time}${}<1$, \code{yellow\_time}${}<3$,
+\code{delta\_time}${}>{}$\code{max\_green}, or no switch point in [\code{min\_green},
+\code{max\_green}]); and (4) it takes control of the light in \code{reset()} and counts the warmup
+toward the first green.
+
+The seven signal properties hold on the L1 stub at $K=16$, R1 and P1 hold over their parameter
+ranges, and none of the nine v0 counterexamples that reproduced in SUMO reproduces on v1. A
+parametric harness shows G2 for every \code{delta\_time}${}\in[1,20]$,
+\code{min\_green}${}\in[0,12]$ and \code{max\_green}${}\in[5,16]$; the obvious fix, switching once
+\code{phase\_duration}${}\ge{}$\code{max\_green}, fails it (F5). A one-step induction harness
+proves G2 and C1 for runs of any length. These results hold for the extracted model and stub.
+
+\subsection{Baselines}\label{sec:compare}
+mypy and pylint report 14 errors and 16 messages; two are false positives, a few point at real
+but harmless issues, and none points at F1--F5. Hypothesis finds shallow defects every time (F3
+with 10 of 10 seeds) but rarely the deep ones: G2 needs eleven consecutive decisions without an
+effective switch and was found with 1 of 10 seeds. Both model checkers find every v0 defect in
+their scope on every run (Table~\ref{tab:defects}).
+
+\begin{table}[t]
+\caption{Defects and the techniques that found them}
+\label{tab:defects}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}P{0.49\columnwidth}cccc@{}}
+\toprule
+Defect (properties) & Static & Hyp. & ESBMC & SPIN\\
+\midrule
+F1 no max-green limit (G2, L1, L2) & \no & 1/10 & \yes & \yes\\
+F2 static program (C1, G1, T2) & \no & 4/10 & \yes & \yes\\
+F3 invalid action accepted (C1, T2) & \no & 10/10 & \yes & \yes\\
+F4 zero yellow accepted (T1) & \no & --- & \yes & \yes\\
+R1/P1 bad parameters accepted & \no & --- & \yes & ---\\
+F5 naive max-green fix (G2) & --- & \yes & \yes & ---\\
+First v1: $\mathit{delta}>\mathit{max}$ admitted & --- & --- & \no$^{*}$ & \yes\\
+\bottomrule
+\end{tabular}\\[2pt]
+{\scriptsize Static: mypy and pylint. Hyp.: Hypothesis, seeds out of 10 that found the defect at
+default parameters (F1: the G2 and L1 tests, 1/10 each); F5 was found in one run on the naive
+variant. ---: not checked, or outside the tool's scope. $^{*}$Our parameter range was too
+narrow; a code review found it (Section~\ref{sec:problems}).}
+\end{table}
+
+\section{Model Level: SPIN}\label{sec:spin}
+
+\subsection{Promela model}
+The Promela model (226 lines for the controller, 162 for the properties; v1 through a
+compile-time switch) was generated with OpenAI Codex assistance and is mapped to the source function
+by function; for example, the early return in \code{\_apply\_action} when \code{phase\_duration}
+is below \code{min\_green} becomes the guard of the switching branch. It keeps the displayed
+signal, the controller's phase and age, SUMO's static program in the static scenario, and one
+monitor per property. One tick is one SUMO second; the agent chooses 0 or 1 nondeterministically
+(also $-1$ or 2 in the invalid-action scenario). Counters saturate just above the largest
+threshold they are compared with, so the first violating state is still seen.
+
+\subsection{Properties and search}
+S1, T1, G1, G2, L1 and C1 are assertions. T2 adds an LTL formula requiring every yellow to end,
+and L2 is the LTL formula $\mathbf{GF}\,\mathit{NS} \wedge \mathbf{GF}\,\mathit{EW}$; both are
+checked by acceptance-cycle search. L2 is checked under three premises: none; \emph{request
+fairness}, where the agent requests each direction infinitely often; and \emph{eligible-request
+fairness}, where each direction is requested infinitely often at decision points with the
+controller's \code{phase\_duration}${}\ge{}$\code{min\_green}. This uses controller age, not
+displayed-green age. C1 is checked after completed decisions. A PASS requires a completed
+full-state search; the largest stored 145{,}623 states. Recorded verifier execution times were
+below 0.07\,s, excluding generation, compilation and replay (SPIN~6.5.2).
+
+\subsection{Results}\label{sec:spinres}
+SPIN ran 72 configurations: 46 PASS, 26 FAIL and no UNKNOWN; these count combinations of
+property, version, scenario, premise and parameters, not distinct bugs. On v0 the verdicts match
+ESBMC's wherever both tools check the same case (Table~\ref{tab:props}). Without a premise, L2
+fails in all four scenarios (F1); request fairness suffices except with invalid actions
+(Section~\ref{sec:ce}), and eligible-request fairness suffices in all four. On v1, all 20
+default-parameter runs with legal actions pass, including L2 without a premise. Of six G2
+parameter probes, v1 passes five; the sixth (\code{delta\_time}${}=12$, \code{min\_green}${}=0$,
+\code{max\_green}${}=11$) is admitted by the first version of the fix, yet a new green lasts a whole
+12\,s decision, as SPIN, the Python code and real SUMO all show. The current fix rejects
+\code{delta\_time}${}>{}$\code{max\_green}, but the SPIN branch predates it, so SPIN's v1 results
+are for the first version (identical at the default parameters) and must be rerun.
+
+\subsection{Validation}\label{sec:spinval}
+The model matches the extracted Python code on 96 finite traces per version and the full source
+running in SUMO~1.28 on 38 cases (7{,}205 observations). The v1 trace suite includes expected
+early rejections, so equal case counts do not imply equal execution coverage. Of 21 finite counterexample prefixes
+replayed in SUMO, 12 reproduced and 9 did not, all 9 from L0 runs in which the static program
+intervened; no model FAIL was relabelled. The manual review of the model is pending; a 14-item
+checklist is ready.
+
+\section{Representative Counterexamples}\label{sec:ce}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.08mm, y=0.92mm, font=\scriptsize]
+\def\seg#1#2#3#4#5{%
+  \filldraw[fill=#4, draw=black!55] (#1,#3) rectangle (#2,#3+4);
+  \node at ({(#1+#2)/2},#3+2) {#5};}
+\colorlet{gr}{green!45}
+\colorlet{ye}{yellow!85!orange}
+\node[anchor=east] at (-1,14.5) {Action};
+\node[anchor=east] at (-1,10) {Controller};
+\node[anchor=east] at (-1,2) {SUMO light};
+\foreach \t in {10,15,...,50} {\draw (\t,12) -- (\t,13); \node at (\t,14.5) {0};}
+\draw (55,12) -- (55,13); \node[red] at (55,14.5) {\textbf{1}};
+\seg{0}{55}{8}{green!20}{phase NS}
+\seg{55}{58}{8}{ye}{}
+\seg{58}{63}{8}{gr}{EW}
+\seg{0}{43}{0}{gr}{NS green}
+\seg{43}{46}{0}{ye}{}
+\seg{46}{55}{0}{gr}{EW}
+\seg{55}{58}{0}{ye}{}
+\seg{58}{63}{0}{gr}{EW}
+\draw (0,-1) -- (63,-1);
+\foreach \t in {0,10,...,60} {\draw (\t,-1) -- (\t,-2); \node[below] at (\t,-1.6) {\t};}
+\node[anchor=west] at (63.5,-1) {s};
+\foreach \t in {45,55,58} \draw[red, thick] (\t,-1) -- (\t,12);
+\node[red, anchor=north, inner sep=1pt] at (45,-5.4) {C1};
+\node[red, anchor=north east, inner sep=1pt] at (55,-5.4) {G1};
+\node[red, anchor=north west, inner sep=1pt] at (58,-5.4) {T2};
+\end{tikzpicture}
+\caption{ESBMC's counterexample for G1 on v0 (L1 stub), as replayed in SUMO. The agent acts
+every 5\,s after a 10\,s warmup; until the controller's first switch at 55\,s, SUMO's static
+program drives the light. Red: violations.}
+\label{fig:ce}
+\end{figure}
+
+\subsection{The static program cuts a green short (finite, both levels)}
+In ESBMC's counterexample for G1 (Fig.~\ref{fig:ce}), the agent chooses NS nine times and then
+EW. Because v0 never takes control of the light (F2), SUMO's static program turns NS yellow at
+$t=43$\,s and EW green at $t=46$\,s while the controller still believes NS is green, so C1 fails
+at $t=45$\,s. At $t=55$\,s the agent requests EW; the controller's phase age is 45\,s, so it shows
+yellow, cutting a green visible for only 9\,s (G1), and then EW green again, so the yellow does
+not lead to the other direction (T2). Replayed in SUMO, the ten actions reproduce all three
+violations at these times on v0 and none on v1. SPIN found the same mechanism with a longer
+witness, which also reproduces in SUMO.
+
+\subsection{Request fairness is not enough (infinite, SPIN only)}
+A compact form of SPIN's L2 counterexample with invalid actions is a lasso: after the prefix
+0,\,0,\,2,\,1,\,0, the agent repeats 0,\,2,\,1,\,0 forever. The invalid 2 makes the controller fall
+back to NS and reset its age (F3), so every EW request arrives before \code{min\_green} and is
+ignored: both legal actions recur every 26\,s, yet EW is never green again. Eligible-request
+fairness excludes this, and v1 rejects invalid actions; a finite SUMO replay shows the mechanism.
+
+\section{Problems Encountered}\label{sec:problems}
+The proposal anticipated two challenges, translating Python into Promela and running
+ESBMC-Python on SUMO-dependent code. Both arose, but most of the problems below were not
+anticipated.
+
+\subsection{Code level (ESBMC-Python)}
+\head{Limits of the Python front end.} Without \code{-{}-tuple-node-flattener}, a 4-step harness
+took more than 55\,s instead of 0.03\,s, and the signal strings produced formulas above 6\,GB until
+we switched to integer codes (proved equivalent by a lemma). We also had to compute loop bounds
+ourselves and write the induction step by hand.
+
+\head{A bug in the verifier.} A P1 counterexample showed \code{current\_step} at the smallest
+64-bit integer right after \code{reset()}. We reduced it to a 16-line program: in Homebrew ESBMC
+8.6.0, an object built inside \code{try} whose constructor cannot raise has unconstrained fields
+afterwards. We work around it, and the program is now a regression test.
+
+\head{Counterexamples depend on the solver.} With Z3 on Linux, the G2 counterexample was the
+spurious one; with Bitwuzla on our Mac it reproduced, while those for T1 and L1 became spurious.
+We therefore replay every counterexample.
+
+\head{Fixing is harder than finding.} The obvious max-green fix is wrong in general (F5), and our
+first v1 admitted \code{delta\_time}${}>{}$\code{max\_green}, because our parametric harness only
+tried \code{delta\_time}${}\le 7$ with \code{max\_green}${}\ge 11$; a code review (OpenAI Codex)
+caught it, and SPIN found it with a parameter probe.
+
+\subsection{Model level (SPIN)}
+\head{Two notions of time.} In v0 the controller's phase age differs from how long the light has
+been green (the warmup is not counted, and the static program can change the light), so the G2
+monitors check both and report which failed: with the static program, the controller exceeds its
+limit (65\,s) while the light has been green for 29\,s.
+
+\head{Choosing the fairness premise.} Unconditional L2 fails trivially, request fairness is
+defeated by invalid actions, and a premise that can never hold would make L2 pass vacuously;
+separate searches showed each premise realizable.
+
+\head{A finite model of an infinite loop.} Counters must be bounded without hiding the first
+violation, and the infinite model drops episode termination; \code{pan} can also exit with
+status 0 after a violation, so verdicts are read from its diagnostics.
+
+\subsection{Both levels}
+\head{Environment models that were not faithful.} We had assumed that modelling what the
+controller sets was enough, but at both levels L0 produced counterexamples that SUMO did not
+reproduce; only replays and conformance tests exposed the gap.
+
+\head{Keeping two tools on the same code.} Applying the fix to \code{src/} would silently have
+turned SPIN's v0 checks into v1 checks, so the source stays frozen and v1 is a patch applied at
+run time; still, the branches drifted (Section~\ref{sec:spinres}).
+
+\section{Capabilities and Limitations Observed}\label{sec:caplim}
+Each model checker found every v0 defect within its scope, including deep, rare ones that testing
+missed, with a concrete action sequence that we can replay in SUMO; where the two levels overlap,
+they agree. They are also complementary. SPIN exhaustively checks the reachable finite-state model and detects accepting cycles to
+assess infinite-execution properties, including liveness under explicit fairness premises (L2). ESBMC
+works on the Python code and can leave parameters symbolic: it found the runtime errors (R1, P1),
+proved G2 over parameter ranges and exposed the naive fix (F5), whereas SPIN checks one parameter
+setting per run. Induction extended two bounded results to runs of any length.
+
+The limitations are just as clear. Every result is about a model, and a model can be wrong in
+both directions: L0 produced counterexamples that SUMO does not reproduce and also hid a real
+violation (G1 holds on L0 but fails in SUMO), so a PASS needs validation too. Bounded checks prove
+nothing beyond $K$: G2 with the static program passes for $K\le 12$, because its shortest
+counterexample needs 13 steps. Parametric results and probes cover only the values explored, L2
+holds for v0 only under fairness premises that a trained agent need not satisfy, and no finite
+replay proves infinite liveness. The tools need trust too (front-end limits, a verifier bug,
+\code{pan}'s exit status), and the Promela model costs a re-implementation plus validation and
+still awaits manual review. None of these results speaks to traffic performance, collisions or
+the neural network.
+
+\section{Updated Goals and Remaining Work}\label{sec:goals}
+The proposal's four goals stand, and for v0 and v1 at the default parameters they are met on both
+models (Table~\ref{tab:props}). We update them: verifying the repair at both levels, on the same
+patch version, is now a goal; the comparison of the two levels becomes quantitative, aligned by
+property, version, parameters and environment model; the manual review of the Promela model
+remains a goal; we add the LLM study requested by the TA; and we drop the Python-test fallback.
+ESBMC met its two milestones by Nov~8 (planned for Nov~15 and Nov~29). By Nov~7, SPIN had
+completed the technical implementation and automated validation for S0--S6; human model review
+and verification against the updated patch remain pending. Remaining before the final report
+due December~18:
+
+\head{Model level (Ke).} Align the Promela model with the current fix, rerun the affected cases
+and the regressions, and carry out the manual review with the prepared checklist.
+
+\head{LLM study (Zehao).} In LLM-1, two or three LLMs, in fresh sessions, get only the source and
+the property list and must report violations with witnesses, which we replay in SUMO. In LLM-2,
+an LLM repairs G2 from an ESBMC counterexample, judged by ESBMC, for up to five rounds.
+
+\head{Both.} The final comparison, a record of our LLM use (LLM-3), the final report and slides.
+
+\subsection*{Use of LLM tools}
+Claude helped draft our plan, the extracted model, the harnesses and the scripts; Claude Code ran
+the ESBMC experiments and opened the pull requests; OpenAI Codex reviewed them, and all four of
+its comments led to changes. OpenAI Codex assisted with the Promela model, SPIN scripts and
+documentation under Ke's direction. Formal results come from actual model-checker runs; finite
+trace comparisons and SUMO counterexample replays provide supplementary validation, not
+source-level proofs of infinite liveness. Human review of the Promela model remains pending.
+The report was initially drafted by Zehao; OpenAI Codex assisted with checking the SPIN facts
+and revising the corresponding wording.
+
+\begin{thebibliography}{9}
+% Bibliographic details retained from the supplied manuscript.
+\bibitem{li-rl} Z.~Li, Y.~Lin, and W.~Zhou, ``A reproducible deep reinforcement learning
+framework for single-intersection traffic signal control under multi-scenario evaluation,''
+ELEN6885 Final Project, Columbia University.
+\bibitem{sumo} P.~A.~Lopez \emph{et al.}, ``Microscopic traffic simulation using SUMO,'' in
+\emph{Proc. IEEE ITSC}, 2018, pp.~2575--2582.
+\bibitem{esbmc} M.~R.~Gadelha \emph{et al.}, ``ESBMC 5.0: An industrial-strength C model
+checker,'' in \emph{Proc. ASE}, 2018, pp.~888--891.
+\bibitem{esbmc-python} B.~Farias \emph{et al.}, ``ESBMC-Python: A bounded model checker for
+Python programs,'' in \emph{Proc. ISSTA (Tool Demonstrations)}, 2024.
+\bibitem{spin} G.~J.~Holzmann, \emph{The SPIN Model Checker: Primer and Reference Manual}.
+Addison-Wesley, 2004.
+\bibitem{bitwuzla} A.~Niemetz and M.~Preiner, ``Bitwuzla,'' in \emph{Proc. CAV}, 2023.
+\bibitem{hypothesis} D.~R.~MacIver, Z.~Hatfield-Dodds \emph{et al.}, ``Hypothesis: A new
+approach to property-based testing,'' \emph{J. Open Source Softw.}, vol.~4, no.~43, p.~1891,
+2019.
+\bibitem{fsoft} F.~Ivan{\v{c}}i{\'c} \emph{et al.}, ``F-Soft: Software verification platform,''
+in \emph{Proc. CAV}, 2005, pp.~301--306.
+\end{thebibliography}
+
+\end{document}

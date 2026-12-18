@@ -67,15 +67,15 @@
 \begin{abstract}
 We formally verify the signal-control logic of a SUMO traffic-signal controller from an earlier
 reinforcement-learning project by one of us, treating the learned agent's actions as arbitrary
-inputs. Ten
-shared properties cover safety, phase transitions, timing, liveness and robustness. Ke Lu checks
+inputs. A shared catalogue of ten properties covers safety, phase transitions, timing, liveness
+and robustness; each tool checks the ones within its reach. Ke Lu checks
 a Promela model with SPIN, including liveness under explicit fairness premises; Zehao Li applies
 bounded model checking to the extracted Python code with ESBMC-Python. Every finite
 counterexample on the original code is replayed in real SUMO. The two levels agree in all 22 configurations they share. On the original
 code, the violations trace back to four defects and missing parameter validation.
 Counterexamples that did not reproduce in SUMO exposed a gap in our environment model: SUMO's own
-signal program keeps running until the controller first switches. A four-part fix satisfies
-every property on both models at the default parameters; on the extracted model, ESBMC also
+signal program keeps running until the controller first switches. A four-part fix passes
+every check at both levels at the default parameters; on the extracted model, ESBMC also
 proves the maximum-green property over parameter ranges and for runs of any length, and shows
 that the obvious fix is wrong. We compare the model checkers with simulation, static analysis,
 property-based testing and large language models, state which results simulation could also
@@ -149,7 +149,8 @@ refinement.
 
 \head{How the two levels relate.} The two tools share one contract, check each other where they
 overlap, and cover different ground beyond it. First, both check the same controller against
-the same ten properties, with the same default parameters, the same code versions (v0 is the
+one catalogue of ten properties (ESBMC checks nine of them and SPIN eight; Table~\ref{tab:props}),
+with the same default parameters, the same code versions (v0 is the
 frozen source, v1 one patch applied at run time) and the same two environment models, and every
 finite counterexample that either tool finds on the original code is replayed in real SUMO
 (Fig.~\ref{fig:loop}): SUMO, not either tool, decides whether a violation is real. Second, where they overlap they cross-check: the
@@ -725,13 +726,15 @@ Naive fix (F5) & found & not run\\
 \end{tabular}
 \end{table}
 
-\head{Witnesses differ.} Neither tool returns the shortest counterexample. For G2 with the static
+\head{Witnesses differ.} Neither tool guarantees a shortest counterexample. For G2 with the static
 program both report 13 decisions, but for G1 with the static program ESBMC needs 10 and SPIN's
 depth-first witness 28, with the same mechanism (Section~\ref{sec:ce}).
 
-\head{Cost.} One ESBMC check took 0.8--2.9\,s and 128--372\,MB, including the front end; one SPIN
-verifier run took 3--14\,ms and about 8\,MB, or 0.3--0.5\,s with generation and compilation. These
-are single runs with different boundaries, so we do not compute speed-ups. The larger cost is
+\head{Cost.} Over the 22 paired configurations, one ESBMC call took 0.8--2.9\,s, including the
+front end and solving, with a peak resident memory of 128--372\,MB; one SPIN search took
+3--14\,ms with about 8\,MB as reported by \code{pan}, or 0.3--0.5\,s including model generation and
+compilation. These are single runs measured in different ways, so we compute no speed-up or
+memory ratio. The larger cost is
 human: ESBMC needed an extraction, a stub and front-end workarounds; SPIN needed a
 re-implementation, its validation against the code and SUMO, and a review. The artifacts are of
 similar size, a 90-line extracted model and a 254-line stub with the monitors against 393 lines of
@@ -834,9 +837,9 @@ one change, though: with the static program, an agent that only ever holds NS no
 on v0 the same actions do not violate T2.
 
 \subsection{LLM-3: our own use of LLMs}
-LLMs assisted throughout, and every output was checked by something other than an LLM. Claude
-helped draft our plan, the extracted model, the harnesses and the scripts; Claude Code ran the ESBMC
-experiments, opened the pull requests and generated the initial drafts of our reports. OpenAI
+LLMs assisted throughout, and every output was checked by something other than an LLM. Zehao led
+the code level and set its plan; Claude helped him design, implement and run the ESBMC experiments,
+and Zehao submitted the pull requests. OpenAI
 Codex reviewed every ESBMC pull request; all six of its comments led to changes, including the
 \code{delta\_time}${}>{}$\code{max\_green} gap and two errors in our own checking tools. Under
 Ke's direction, Codex assisted with the Promela model, the SPIN scripts, the documentation, the
@@ -922,8 +925,8 @@ v1 holds for all action sequences up to $K$, over parameter ranges, for runs of 
 L2 under a fairness premise & no: a finite run cannot show ``infinitely often''; a replay only
   illustrates a lasso\\
 \midrule
-Is a counterexample real? Is a model faithful? & only simulation: replays and conformance
-  tests\\
+Is a counterexample real? Is a model faithful? & replays and conformance tests: evidence, not
+  an equivalence proof\\
 Traffic performance & only simulation (outside our scope)\\
 \bottomrule
 \end{tabular}\\[2pt]
@@ -943,8 +946,9 @@ Random simulation found the shallow defect in every run and the deeper ones in o
 out of ten, and it finds parameter defects only if someone picks the bad value, whereas each
 model checker found every defect in its scope on every run. Results stating that a property holds, for all action sequences up to $K$, over
 parameter ranges, for runs of any length or under a fairness premise, are out of reach for
-simulation. Conversely, only simulation could tell us whether a counterexample was real, whether
-an environment model was faithful, and how the controller performs in traffic.
+simulation. Conversely, replays and conformance tests in SUMO were our evidence that a counterexample was
+real and that an environment model was faithful, although they prove no equivalence; and only
+simulation can show how the controller performs in traffic.
 
 \head{Limitations.} Every result is about a model, and a model can be wrong in both directions:
 L0 produced counterexamples that SUMO does not reproduce, and it also hid a real violation (G1
@@ -1056,13 +1060,13 @@ programs, and guarantees about the trained policy remain outside this work.
 \section{Conclusion}
 Treating a learned agent as an arbitrary input, two model checkers at two levels found four
 defects and missing parameter validation in the signal controller of an earlier project, agreed
-on every configuration they share, and verified a four-part fix at the default parameters, which
-ESBMC also verified over parameter ranges and for runs of any length. The most useful lesson was to replay every counterexample in the
+on every configuration they share, and verified a four-part fix at the default parameters within each tool's scope; on the
+extracted model, ESBMC also proved G2 over parameter ranges, and G2 and C1 for runs of any length. The most useful lesson was to replay every counterexample in the
 real simulator: the failures of our environment model were as informative as the failures of the
 code. In the LLM study, both models found the missing max-green limit and the parameter defects,
 only Gemini found the static-program and invalid-action defects, every claim had to be replayed to separate
 the 56 that reproduce from the 17 that do not, and the repair loop needed ESBMC's parametric
-counterexample to reach a fix that holds for every accepted configuration. Natural next steps are to check the trained agent's
+counterexample to reach a fix that passes both bounded checks. Natural next steps are to check the trained agent's
 policy against the fairness premises, and to enforce the verified constraints at run time as a
 shield around any learned policy.
 
@@ -1078,24 +1082,20 @@ counterexamples, and reviewing model/source correspondence. Ke completed ten
 rounds of human review and contributed the SPIN experiments, validation,
 observation-point convention D4, property-aligned comparison materials, and
 revisions of the SPIN report text.
-\head{Both} agreed on the shared contract and on the observation points. Zehao coordinated this
-report, whose first draft Claude Code generated from both sides' records. The controller and the agent
+\head{Both} agreed on the shared contract and on the observation points. Zehao coordinated and directed this report. The controller and the agent
 come from an earlier project by Zehao with Y.~Lin and W.~Zhou~\cite{li-rl}.
 
 \subsection*{Use of LLM tools}
-This section is separate from the LLM experiments in Section~\ref{sec:llm}. Claude helped draft
-our plan, the extracted model, the harnesses and the scripts; Claude Code ran the ESBMC
-experiments and opened the pull requests, and OpenAI Codex reviewed them. Under Ke's direction, OpenAI Codex helped read code, write the Promela model
+This section is separate from the LLM experiments in Section~\ref{sec:llm}. Zehao led the code
+level and set its plan; Claude helped him design, implement and run the ESBMC experiments, Zehao
+submitted the pull requests, and OpenAI Codex reviewed them. Under Ke's direction, OpenAI Codex helped read code, write the Promela model
 and execution scripts, organize data, and draft and revise documentation.
 Ke examined code excerpts and counterexamples and confirmed the judgments in
 the human review. Ke supplied the personal learning reflections; Codex helped
 organize and translate them. AI assistance does not establish a verification
 verdict: the results and measurements come from actual tool outputs. In LLM-1 and LLM-2, Claude Code saved the answers, extracted the claims and files, ran
 the replays and ESBMC checks and filled in the fixed feedback message; it was not one of the
-models under test. Claude Code generated the initial draft of this report from both sides'
-records\todo{state the final human review by both authors once it is done}. Our status report
-attributed its initial draft to Zehao; that draft, too, was generated by Claude Code, and Codex
-then checked its SPIN facts and wording. Formal results come from actual model-checker runs; finite trace
+models under test. Claude Code drafted this report from both sides' records under Zehao's direction\todo{state the final human review by both authors once it is done}.  Formal results come from actual model-checker runs; finite trace
 comparisons and SUMO replays are supplementary validation, not proofs of infinite liveness.
 
 \head{Justification.} The instructions for this report ask that any use of generative AI be

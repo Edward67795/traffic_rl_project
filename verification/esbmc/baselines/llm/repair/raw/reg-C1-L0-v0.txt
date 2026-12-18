@@ -3,8 +3,8 @@ Target: 64-bit little-endian aarch64-unknown-macos with esbmclibc
 Parsing /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-C1-L0-v0.py
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.573s
-GOTO program processing time: 0.004s
+GOTO program creation time: 0.563s
+GOTO program processing time: 0.003s
 Starting Bounded Model Checking
 Unwinding loop 7 iteration 1   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-C1-L0-v0.py function reset
 Unwinding loop 7 iteration 2   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-C1-L0-v0.py function reset
@@ -192,7 +192,7 @@ Unwinding loop 8 iteration 4   file /Users/ppk280/Documents/GitHub/traffic_rl_pr
 Unwinding loop 8 iteration 5   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-C1-L0-v0.py function step
 Not unwinding loop 8 iteration 6   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-C1-L0-v0.py function step
 Unwinding loop 9 iteration 16   file /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-C1-L0-v0.py line 367 column 4 function main
-Symex completed in: 0.116s (7246 assignments)
+Symex completed in: 0.114s (7246 assignments)
 Caching time: 0.000s (removed 1003 assertions)
 Slicing time: 0.009s (removed 4192 assignments)
 Generated 5995 VCC(s), 563 remaining after simplification (2051 assignments)
@@ -201,7 +201,7 @@ Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.015s
 Solving with solver Bitwuzla 0.9.1
 Runtime decision procedure: 0.026s
-BMC program time: 0.168s
+BMC program time: 0.165s
 
 ** Results:
 /Users/ppk280/Documents/GitHub/traffic_rl_project/verification/esbmc/build/reg-C1-L0-v0.py
@@ -418,4 +418,4 @@ BMC program time: 0.168s
 
 VERIFICATION SUCCESSFUL
 
-@@RUN {"rc": 0, "rss_mb": 129.59375}
+@@RUN {"rc": 0, "rss_mb": 130.453125}

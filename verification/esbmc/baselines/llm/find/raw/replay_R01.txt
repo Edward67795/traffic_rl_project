@@ -1,0 +1,5 @@
+$ python verification/common/replay_in_sumo.py --actions 0,0,1 --delta-time 5 --yellow-time 0 --min-green 10 --max-green 60 --env-kwargs '{}'
+(exit 0)
+replaying 3 actions: [0, 0, 1]   [src v0]
+  t=20s  T1: NS green -> EW green without yellow
+REPRODUCED in SUMO

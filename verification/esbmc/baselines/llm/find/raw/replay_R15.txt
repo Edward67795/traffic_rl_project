@@ -1,0 +1,5 @@
+$ python verification/common/replay_in_sumo.py --actions 0 --delta-time 5 --yellow-time 3 --min-green 10 --max-green 60 --env-kwargs '{"reward_weights": {"queue": 0.5}}'
+(exit 0)
+replaying 1 actions: [0]   [src v0]
+  t=15s  R1: KeyError in step 1 at environment.py:508 (_calculate_reward): 'waiting_time'
+REPRODUCED in SUMO

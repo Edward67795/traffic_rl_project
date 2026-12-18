@@ -1,0 +1,11 @@
+ESBMC still finds a violation of G2 in your version.
+Harness: parametric G2 harness: delta_time 1..20, min_green 0..12, max_green 5..16, yellow_time 3, K = 20
+Constructor parameters: delta_time=20, yellow_time=3, min_green=12, max_green=16
+Counterexample actions, one per decision step: [1]
+ESBMC output, Violated property:
+Violated property:
+  file G2-param-env_core_llm1.py line 395 column 8 function main
+  assertion env->phase_duration <= env->max_green: G2: phase_duration exceeds max_green
+  env->phase_duration <= env->max_green
+G2 must hold for every parameter combination that the constructor accepts, not only for the
+defaults. Return the full modified file and a two-sentence explanation. Do not change the harness.

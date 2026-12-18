@@ -19,8 +19,10 @@ verification/
 │   ├── scripts/      # run_esbmc.py (suite runner), ce_to_actions.py, conformance_test.py,
 │   │                 # py_sim.py, smoke_test.py, scaling_sweep.py, results_table.py,
 │   │                 # check_phase_strings.py, param_sweep_maxgreen_fix.py
-│   ├── baselines/    # Hypothesis tests and statistics; llm_repair/ for the LLM loop
+│   ├── baselines/    # Hypothesis tests and statistics; llm/ (find/, repair/) for the LLM study
 │   └── results/      # results.csv, scaling.csv, hypothesis_stats.csv, raw/*.txt, figures
+├── report/           # LaTeX of the final report (main.tex, figures/) and of the submitted
+│                     # status report (snapshot of the Overleaf project, 2026-12-11)
 └── spin/             # Promela models, scripts and results (SPIN owner)
 ```
 
