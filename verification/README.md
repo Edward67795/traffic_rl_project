@@ -55,6 +55,21 @@ conformance scripts run the real environment through `common/sumo_env.py`: v0 is
 copy with `esbmc/model/v1_fix.patch` applied (`replay_in_sumo.py --src v1`,
 `conformance_test.py --model v1`).
 
+## Reproduce the SPIN results (repo root)
+
+Needs SPIN, a C compiler and Python 3 on PATH (recorded runs: macOS arm64, SPIN 6.5.2, Apple
+Clang 21, Python 3.13.7; `brew install spin`). SUMO is not needed for these checks.
+
+```bash
+python3 verification/spin/scripts/reproduce.py --output /tmp/spin-reproduction-NEW   # a new directory each time
+```
+
+The script reruns all formal cases in a temporary copy of the code and compares each verdict,
+depth and counterexample length with `spin/results/results.csv`. Expected: 71 rows (46 PASS,
+25 FAIL) and `"matched_verdict_depth_ce": true`; any difference makes it exit with status 1.
+Prerequisite checks, the SUMO validation runs and the other auxiliary checks are in
+`spin/README.md`.
+
 ## Main results
 
 | Version | Holds (K = 16 unless noted) | Violated, with a counterexample replayed in SUMO |
