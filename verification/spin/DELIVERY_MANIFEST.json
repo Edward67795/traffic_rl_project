@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-19",
+  "scope": "SPIN documentation consolidation; no execution changes",
+  "unchanged_protected_file_count": 3790,
+  "model_and_script_sha256": {
+    "models/controller.pml": "1df17c369d52982784e800f17eb3bbcc1cd9755ec1cc83b20e5f80d689ec7507",
+    "models/properties.pml": "9e8b4fb891bcc25aebf67fbfa9f9ef5ceff07cf317c00d95237d399961625242",
+    "scripts/audit_network.py": "4c813a479ce1108ca3ebdc81997b5dbe69e825f3ac243ef441cda1654486d189",
+    "scripts/liveness.py": "83ac4d57c21baa4ffe0b31781893da39fd8adb5dd1945181d2d088a806dfb2d4",
+    "scripts/reproduce.py": "c2b4f6b265c39712a12fc4dcc585bfc0a9e4d65eb56794d6434abc4cac63966c",
+    "scripts/replay_trail.py": "44d2366a19ebe8cb4dfee3911a59af43754387d38e1d8a35595b7f2f9cc8dc81",
+    "scripts/audit_results.py": "073633e9e8e01d3234ef756f0f25780907830f1fa6c9de904d8b0223b7e6b416",
+    "scripts/validate_l2_sumo.py": "c9a7d2cbf1907848838f983fdf33aa0c23710521f31740f2c79cb06d77814483",
+    "scripts/validate_sumo.py": "46362b122d140af369429a57f4fc38c73117295f62e8563c2edc8cee04fa74dd",
+    "scripts/check_v1.py": "6c5ca3548ba6142b5d80a556cc45f119566e43dd8a074135182c18ec1422d574",
+    "scripts/check_traces.py": "1727bc56d536f8f4d0d3efad37b5488f3074235c3c837a432fc4ea45b6ac5fd4",
+    "scripts/check_liveness.py": "3a5666186df863e015dc67fecaf93823da7ca2ce2c095176333cdd02d7be17ca",
+    "scripts/explain_l2_counterexample.py": "1473d49e943b4e6511c09bc88ba8ecfab66267e5dcc2f723e00262dc2c92a2da",
+    "scripts/compare_tools.py": "23249ef4e150868a16d10f6d03171f89992ba6d7a3126fa72f0eb012d2539346",
+    "scripts/run_spin.py": "3e9f60e5da5a0bbbf826a19a50f33cf9f425dfc3c104107e1e657f8a7e4d37e1",
+    "scripts/test_verification.py": "2343ff1c2c7ac5359b917acf4cd1a012e457fff66780a6dde5e1f8e037a3af56"
+  },
+  "baseline_csv_sha256": "5bea6cd3b9a7efc550fa62ca01c651d56e1070630330a06a36cdac661f3951f4",
+  "removed_documents_consolidated_into": "EXPERIMENT_RECORD.md",
+  "removed_document_names": [
+    "ALIGNMENT_20261207.md",
+    "D4_PROPOSAL.md",
+    "FINAL_DELIVERY.md",
+    "FINAL_REPORT_REVIEW.md",
+    "FINAL_TEX_INTEGRATION.md",
+    "LLM_USE.md",
+    "PRESENTATION_PLAN.md",
+    "PR_PREPARATION.md",
+    "REVIEW_CHECKLIST.md",
+    "SPIN_REPORT.md",
+    "final report.md",
+    "report.md",
+    "legacy human-review notes (non-English filename)"
+  ],
+  "validation_evidence": "results/raw/delivery-validation-20261219/",
+  "limits": [
+    "No new SUMO or ESBMC execution",
+    "No automatic Git publication",
+    "Joint report references require owner synchronization"
+  ]
+}

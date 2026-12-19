@@ -1,423 +1,196 @@
-# SPIN verification
+# SPIN verification: reproduction guide
 
-SPIN/Promela portion of the CSEE E6863 Formal Verification final project.
-The target is the traffic-signal control logic in `src/environment.py`:
-phase selection, yellow transitions, timing and directional service.
-The DQN is abstracted as nondeterministic action inputs. Training and traffic
-performance are outside this verification scope.
+CSEE E6863 Formal Verification project. This directory contains Ke Lu's
+SPIN/Promela verification of the traffic-signal control logic in
+`src/environment.py`. It verifies a finite abstraction of the controller and
+selected environment behavior, with nondeterministic agent inputs. It does not
+verify the neural network, training performance or vehicle collision freedom.
 
-## Current status (2026-12-14)
+## Results at a glance
 
-Final pre-submission reproduction completed on December14: all71 formal cases
-match the baseline verdict/depth/counterexample counts (46PASS/25FAIL;25v1PASS).
-Maximum stored states145,623 is confirmed. See [final delivery checklist](FINAL_DELIVERY.md)
-for evidence, assignment requirements and pending report/slides/package work.
+| Version | Formal configurations | PASS | FAIL |
+|---|---:|---:|---:|
+| Original v0 | 46 | 21 | 25 |
+| Repaired v1 | 25 | 25 | 0 |
+| Total | 71 | 46 | 25 |
 
-Ke merged verification into feature/spin-verification at `ceffe72`.
-Promela now mirrors the current shared v1 patch's `delta_time > max_green`
-constructor rejection. All **71 admitted formal configurations** were rerun:
-**46 PASS / 25 FAIL**, with no UNKNOWN/TIMEOUT/ERROR. All **25 v1 formal
-configurations PASS**; the other 46 rows are v0. All 71 retained verdicts agree
-with their historical counterparts. Rejected inputs are checked separately,
-not reported as normal-operation property PASS.
+The failures include 20 finite counterexamples and five acceptance cycles.
+They are expected findings in v0, not 25 distinct defects or test-run failures.
+Rejected v1 inputs are checked separately; rejection is not a property PASS.
+The December 19, 2026 reproduction matched all verdicts, reached depths and
+counterexample decision counts. The largest stored-state count was 145,623.
 
-44 v1 contract/boundary cases match the reference (16 accepted, 28 rejected),
-including rejection above the maximum and acceptance at equality. The 14
-monitor/classification tests and both 96-case finite trace suites pass.
-Ke has accepted ten guided SPIN review rounds; see [review notes](人工审核.md)
-and [checklist](REVIEW_CHECKLIST.md). This is assisted review of the documented
-scope, not an independent line-by-line audit or a general abstraction proof.
-Y1 is resolved by the current transition rules, not a new monitor. The [joint comparison](TOOL_COMPARISON.md) is assembled:22 paired verdicts
-agree; archived ESBMC patch provenance and PR14 CSV/raw evidence are confirmed;
-final report review/integration remain pending.
-See [alignment record](ALIGNMENT_20261207.md) for commands, live SUMO results,
-version hashes, limitations and next steps.
+## Required repository layout
 
-Both owners confirmed D4: C1 is checked after each normally returning step,
-after yellow and the regular interval; rejected steps are not completed
-decisions. No C1 check is added inside a decision or immediately after reset.
-The confirmed D4 definition is now recorded in [shared properties.md](../properties.md),
-after Ke confirmed the shared-status comment and authorized the edit.
+This is the SPIN component of the joint repository, not a standalone project.
+Keep it at `verification/spin/`. Run commands from the **repository root**.
+The following unmodified joint-project files must accompany the final archive:
 
-## Report navigation for the teammate
-
-| Need | File |
+| Dependency | Purpose |
 |---|---|
-| Section-by-section final SPIN narrative, pending Ke confirmation | [final report.md](final%20report.md) |
-| Final report review and remaining submission blockers | [FINAL_REPORT_REVIEW.md](FINAL_REPORT_REVIEW.md), [FINAL_DELIVERY.md](FINAL_DELIVERY.md) |
-| Paired tool results, metrics and guarantee differences | [TOOL_COMPARISON.md](TOOL_COMPARISON.md) |
-| Pre-PR checklist and draft review focus | [PR_PREPARATION.md](PR_PREPARATION.md) |
-| Confirmed shared D4 wording | [D4_PROPOSAL.md](D4_PROPOSAL.md) |
-| Confirmed ESBMC archive provenance | [ESBMC_PROVENANCE.json](ESBMC_PROVENANCE.json) |
-| SPIN LLM provenance and suggested disclosure | [LLM_USE.md](LLM_USE.md) |
-| Latest patch alignment, rerun and D4 | [ALIGNMENT_20261207.md](ALIGNMENT_20261207.md) |
-| Full experimental history, data, failed attempts and course requirements | [report.md](report.md) |
-| English SPIN report narrative; distinguish current update from historical sections | [SPIN_REPORT.md](SPIN_REPORT.md) |
-| Python-to-Promela translation, time semantics and observation points | [MODEL_MAPPING.md](MODEL_MAPPING.md) |
-| Findings and counterexample explanations | [FINDINGS.md](FINDINGS.md) |
-| Historical real-source validation and abstraction limits | [SUMO_VALIDATION.md](SUMO_VALIDATION.md) |
-| Current formal table | [results/results.csv](results/results.csv) |
-| Immutable old/new experiment tables and source | [results/snapshots/](results/snapshots/) |
-| Primary logs, metadata, witnesses and live validation | [results/raw/](results/raw/) |
-| Guided human-review notes | [人工审核.md](人工审核.md) |
-| Human review procedure and pending decisions | [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md) |
-| Persistent AI handoff | [node-spin.md](node-spin.md) |
+| `verification/properties.md` | Shared property catalogue and D4 observation points |
+| `verification/esbmc/model/` | Read-only Python reference models, stub and v1 patch |
+| `networks/` and `scenarios/` | Fixed network and routes |
+| `src/` | Original controller for optional real-SUMO validation |
+| `verification/esbmc/results/` and `verification/esbmc/baselines/llm/repair/` | Optional cross-tool comparison inputs |
 
-The old 72-row / 46-PASS / 26-FAIL dataset remains in snapshots and historical
-report sections. Its wide-delta v1 FAIL is a finding about the old patch, not
-an open defect of the current patch. The new dataset removes that inadmissible
-property configuration and retains explicit input-rejection evidence.
-Teammate ESBMC result files are now present after the merge; numerical comparison
-still needs alignment by property, patch, parameters, fidelity and proof scope.
-No RL training is required. Next: aligned joint comparison,
-accurate LLM-use disclosure and final-report/slides integration.
+Do not regenerate the network or patch the original `src/` in place. The v1
+source validation applies the shared patch to a temporary copy.
 
-## Documents and layout
+## Install and check prerequisites
 
-- [Shared contract](../properties.md): authoritative IDs, parameters and CSV schema.
-- [Joint workspace](../README.md): project context and ESBMC interface.
-- [Source mapping](MODEL_MAPPING.md): abstractions and property observation points.
-- [Findings](FINDINGS.md): actual results, witness explanations and limitations.
-- [Technical report draft](SPIN_REPORT.md): SPIN section for the joint report.
-- [Real SUMO validation](SUMO_VALIDATION.md): source traces and non-reproduced prefixes.
-- [Human review checklist](REVIEW_CHECKLIST.md): explicit outstanding review.
-- [Experimental record](report.md): per-stage data, all attempts and final-report material.
-- [AI context](node-spin.md): detailed pipeline, decisions and execution history.
-- [AI instructions](AGENTS.md): scoped assistant entry point.
-
-```text
-verification/spin/
-├── README.md, AGENTS.md, node-spin.md
-├── MODEL_MAPPING.md, FINDINGS.md, report.md
-├── models/
-│   ├── controller.pml
-│   └── properties.pml
-├── scripts/
-│   ├── check_traces.py
-│   ├── run_spin.py
-│   ├── replay_trail.py
-│   ├── test_verification.py
-│   ├── liveness.py
-│   ├── check_liveness.py
-│   ├── explain_l2_counterexample.py
-│   ├── check_v1.py
-│   ├── validate_sumo.py, audit_network.py
-│   └── audit_results.py, reproduce.py
-└── results/
-    ├── results.csv
-    ├── snapshots/              # Frozen stage CSVs and historical source
-    └── raw/
-        ├── s1-trace-comparison.json
-        └── <case>-<UTC timestamp>/
-```
-
-## Prerequisites
-
-SPIN, Python 3 and a C compiler/preprocessor must be on PATH. Tested on macOS
-arm64 with SPIN 6.5.2, Apple Clang 21 and Python 3.13.7. Scripts use the Python
-standard library. If SPIN is missing, install with `brew install spin`.
+Formal verification requires Python 3, SPIN and a C compiler on PATH. The scripts
+use Python's standard library. Recorded environment: macOS arm64, Python 3.13.7,
+SPIN 6.5.2, Apple Clang 21.0.0. No SUMO, PyTorch, trained checkpoint or GPU is
+needed for the formal suite.
 
 ```sh
+brew install spin
 spin -V
 cc --version
 python3 --version
-spin '-?'
 ```
 
-Quote `-?` in zsh. SUMO/TraCI/gymnasium are not needed for the finite extraction checks;
-they are installed separately for the real-source checks below. No checkpoint, PyTorch or
-GPU is required. Do not run `build_network.sh`: it overwrites the committed
-network defining this verification baseline.
+If `cc` is unavailable on macOS, install Apple's Command Line Tools with
+`xcode-select --install`. Versions different from the recorded toolchain can
+change search depths or witnesses even when verdicts agree.
 
-## Run verification
+## Reproduce all formal results without changing the archive
 
-Run all commands from the repository root:
+Choose an output directory that does not already exist:
 
 ```sh
+python3 verification/spin/scripts/reproduce.py \
+  --output /tmp/spin-reproduction-NEW
+```
+
+Expected completion:
+
+- Exit status 0; `rows: 71`.
+- `matched_verdict_depth_ce: true`; no differences.
+- Generated CSV: 46 PASS, 25 FAIL; no ERROR, UNKNOWN or TIMEOUT.
+- Evidence: `summary.json`, `run.txt`, and `results/` in the new directory.
+
+The script uses a fresh temporary code copy and the installed toolchain. It
+compares results with `verification/spin/results/results.csv` and leaves that
+baseline unchanged. Timings are measured again and need not be identical.
+This is an isolated rerun, not an installation test on a fresh machine.
+If the command exits nonzero, inspect `summary.json` and raw logs; do not label
+an incomplete search PASS or change the expected verdict to suppress a mismatch.
+
+## Inspect and replay archived evidence
+
+```sh
+python3 verification/spin/scripts/audit_results.py
 python3 verification/spin/scripts/run_spin.py --list
-python3 verification/spin/scripts/run_spin.py --all
 ```
 
-`--all` currently means 71 admitted v0/v1 cases. Stage selection is explicit:
-
-```sh
-python3 verification/spin/scripts/run_spin.py --stage S2
-python3 verification/spin/scripts/run_spin.py --stage S3
-python3 verification/spin/scripts/run_spin.py --stage S4
-python3 verification/spin/scripts/run_spin.py --stage S5
-```
-
-S2/S3/S4 retain their original 20/8/12 v0 cases. S5 runs 31 additional cases:
-20 v1 normal-operation checks plus six v0 and five admitted v1 G2 probes. v1 normal operation
-uses default/static scenarios and legal actions; y0 and invalid inputs are
-separate rejection checks, not silently omitted PASS rows.
-Run individual cases by ID:
-
-```sh
-python3 verification/spin/scripts/run_spin.py T1-v0-y0 T2-v0-any C1-v0-L1
-```
-
-Each run selects one property and an isolated temporary build directory.
-The runner generates with `spin -a`, compiles pan.c and searches with pan.
-T2 and L2 use `-a` acceptance-cycle detection; T2 also has timing assertions; other implemented
-properties use `-DSAFETY`. Limits default to depth 100000, memory 512 MB and
-120 seconds per subprocess. Override with `--depth`, `--memory`, `--timeout`.
-The actual commands and limits are saved in each run's metadata.
-
-Exit code 0 means all runs completed with PASS or witnessed FAIL, finite
-witnesses matched the reference, and L2 cycle interpretations/reference closures
-passed validation. ERROR/UNKNOWN/TIMEOUT or a failed witness
-reference check produce nonzero. A property FAIL is an expected scientific
-outcome, not necessarily a command error. Always read the CSV and logs.
-
-The runner checks the fixed network before generation. It writes timestamped
-raw evidence directories and updates CSV rows by tool/property/version/config,
-retaining unrelated rows. Previous raw runs remain available. A rerun replaces
-the current CSV entry for that case, even when limits have changed; its metadata
-records the limits and exact evidence path.
-
-## Trace conformance and monitor tests
-
-```sh
-python3 verification/spin/scripts/check_traces.py \
-  --output verification/spin/results/raw/s1-trace-comparison.json
-PYTHONDONTWRITEBYTECODE=1 python3 verification/spin/scripts/test_verification.py
-```
-
-The first command overwrites the trace summary after all comparisons succeed.
-Expected defaults: `MATCH: 96 finite cases, 18898 observation records`. It checks
-72 targeted and 24 seeded random cases against the read-only extracted Python
-v0 core/stub, including elapsed time, signal, controller state and static cursor.
-This finite comparison is supplementary evidence, not exhaustive verification.
-Optional `--random-cases` and `--seed` change the suite and expected counts.
-
-The tests inject invalid signal codes, direct switches, 2/3-second yellow,
-wrong-direction returns, infinite yellow, 9/10-second green and phase mismatches.
-They also check that violations returning process exit code 0 are classified
-correctly and that actual search-depth exhaustion becomes UNKNOWN. Timing tests exercise
-60/61-second greens, 66/67-second waits, both directions, yellow inclusion and
-wait resets. y0 uses the configured 60-second wait limit.
-
-## Counterexamples
-
-Each FAIL directory contains `trail.txt`, `replay.txt` and `witness.json` in
-addition to `metadata.json`, generation/compile logs and verifier output.
-`trail.txt` stores the original trail bytes under a trackable text filename.
-Use the evidence directory linked in the CSV/FINDINGS:
+The evidence audit should report 71 rows, 46 PASS, 25 FAIL, 20 finite witnesses
+and five cyclic witnesses. It inspects saved outputs; it does not rerun SPIN.
+Each row's `notes` starts with its evidence directory under this SPIN component.
+Replay a concrete saved counterexample directory:
 
 ```sh
 python3 verification/spin/scripts/replay_trail.py \
-  verification/spin/results/raw/<case>-<UTC-timestamp>
+  verification/spin/results/raw/<case>-<timestamp>
 ```
 
-Replace the placeholder with a real run directory. The script checks model
-hashes, chooses matching run-local or stage-snapshot source, restores the trail
-in a temporary directory and replays with identical
-preprocessor flags. Replay prints ACTION/OBS events and the failing assertion;
-a replay process exit code of 0 does not mean the property passed.
+Replace the placeholder with the directory recorded in the CSV. The replay
+restores the recorded model/flags in a temporary directory. A failing assertion
+or acceptance cycle is expected for a FAIL row. A pan exit status of zero alone
+does not establish PASS.
 
-`witness.json` includes actions, sampled states and finite-reference violations
-or L2 prefix/period, sampled services, fairness and reference-closure analysis. A started decision counts even when the assertion fails partway
-through it. DFS witnesses are not guaranteed shortest. Controller age can be
-saturated in Promela while the Python reference retains its exact larger value.
+## Additional checks
 
-The common SUMO replay imports current src/; selected T1/G2/C1 source traces
-were reproduced through that unchanged shared entry point in S6.
-Do not apply v1 patches to Ke's checkout for replay. Finite replay cannot
-establish an infinite L2 guarantee.
-
-## Semantics and interpretation
-
-Defaults: delta 5 s, yellow 3 s, min green 10 s, max green 60 s, warmup 10 s.
-Signal codes 0/1/2/3 mean NS green/NS yellow/EW green/EW yellow.
-`default`, `y0` and `any` use simplified fidelity L0; scenario `L1` includes
-the autonomous static program. Scenario L1 is distinct from property L1.
-
-v0 warmup does not increase controller phase_duration. The model distinguishes
-controller age from observed green duration, preserves invalid-action fallback
-and missing max-green enforcement, and follows source update ordering. Static
-sampling uses the reference stub's 43 initial samples, then 3/42/3/42; real SUMO
-boundary behavior was confirmed for this build in S6 (see SUMO_VALIDATION.md). See MODEL_MAPPING.md for counter saturation.
-
-T1 samples actual simulated seconds, so transient zero-time yellow cannot hide
-`y0`. T2 checks duration/opposite successor and eventual completion for observed
-yellow. T2/y0 is vacuous because no yellow is observed; T1/y0 detects the missing
-interval. C1 checks after each complete decision, provisionally following the
-ESBMC harness; both owners confirmed D4 on 2026-12-07.
-
-## L2 fairness and infinite-execution interpretation
-
-L2 is `(GF observed_NS) AND (GF observed_EW)`. Observed greens are sampled only
-on simulated seconds. Positive decision time and the ongoing controller loop
-are explicit assumptions; real episode termination is omitted.
-
-| Mode in case ID/config | Premise of the LTL implication | default / y0 / any / static L1 |
-|---|---|---|
-| none | true (unconditional service) | FAIL / FAIL / FAIL / FAIL |
-| request | GF request0 AND GF request1 at decision input events | PASS / PASS / FAIL / PASS |
-| eligible | GF eligible_request0 AND GF eligible_request1 | PASS / PASS / PASS / PASS |
-
-Eligibility means phase_duration >=min_green when the input is received. These
-are input assumptions, not implemented controller guarantees. No pan -f is used.
-Request fairness is insufficient under invalid actions: requests for EW can
-always occur before min_green after invalid actions reset the age. The eligible
-premise is stronger; do not rename its result unconditional liveness.
-GF requests permit arbitrarily long finite gaps, so these premises do not
-establish L1's bounded waiting-time guarantee.
-
-A cycle of the negated fairness premise was found for every conditional mode
-and scenario, demonstrating that the input premise is realizable. Synthetic
-controls also test intentional premise vacuity, starvation and phantom events.
-They are auxiliary checks, not additional PASS/FAIL rows in the shared CSV.
-
-Reproduce auxiliary checks with fresh output directories:
+Use new output paths throughout:
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 python3 verification/spin/scripts/check_liveness.py \
-  --output verification/spin/results/raw/s4-controls-rerun
-PYTHONDONTWRITEBYTECODE=1 python3 verification/spin/scripts/explain_l2_counterexample.py \
-  --output verification/spin/results/raw/s4-short-witness-rerun
-```
-
-Choose unused output paths: existing evidence is deliberately not overwritten.
-Original [control data](results/raw/s4-liveness-controls/summary.json) and the
-[compact witness](results/raw/s4-short-request-fair-witness/analysis.json) are retained.
-The compact policy prepares with [0,0,2,1,0], then repeats [0,2,1,0]: its 26-second
-cycle has both legal requests, but only NS/yellow. This illustrative constrained
-input policy leaves the controller unchanged; it is not claimed shortest.
-
-A saved acceptance trail contains a prefix and one loop. ce_length counts
-started ACTION events in that prefix plus one loop; the marker may split a
-decision. witness.json separates both counts and records time samples per loop.
-Repeating the rotated action word closes the documented Python-reference state
-projection with positive time; this is supplementary evidence, not a finite
-simulation proof of infinite liveness in real SUMO.
-
-## v1 fixes, input rejection and parameter scope
-
-VERSION=1 mirrors the existing patch; the default VERSION=0 preserves v0.
-
-| Fix | Model behavior |
-|---|---|
-| FIX-1 | If controller age +delta exceeds max, force the opposite action before existing min-green logic |
-| FIX-2 | Reject illegal actions before the forced-switch check; do not advance time |
-| FIX-3 | Preserve parameter and both reachable-switch-point checks exactly |
-| FIX-4 | Set NS online before warmup and include warmup in controller age |
-
-Rejection emits REJECT and ends the abstract execution. ABORT captures unchanged
-control/time state on action rejection. We do not run these terminal error paths
-as normal L2 executions or label them successful traffic control. The v1/y0
-comparison is constructor rejection, not T1 PASS. v1/any rejects invalid requests;
-legal inputs are covered by the normal-operation matrix.
-
-```sh
+PYTHONDONTWRITEBYTECODE=1 python3 verification/spin/scripts/test_verification.py
+python3 verification/spin/scripts/check_traces.py --version v0 \
+  --output /tmp/spin-v0-traces-NEW.json
 python3 verification/spin/scripts/check_traces.py --version v1 \
-  --output verification/spin/results/raw/s5-v1-trace-comparison.json
+  --output /tmp/spin-v1-traces-NEW.json
 python3 verification/spin/scripts/check_v1.py \
-  --output verification/spin/results/raw/s5-v1-contract-rerun.json
-python3 verification/spin/scripts/run_spin.py G2-v1-default-delta_gt_max
+  --output /tmp/spin-v1-contract-NEW.json
+python3 verification/spin/scripts/check_liveness.py \
+  --output /tmp/spin-fairness-controls-NEW
+python3 verification/spin/scripts/explain_l2_counterexample.py \
+  --output /tmp/spin-compact-cycle-NEW
 ```
 
-Choose a fresh check_v1 output file: prior contract evidence is not overwritten.
-The parameter probe intentionally yields FAIL and returns a valid witness.
-The patch admits delta12/min0/max11 because both computed first switch points
-(10 and 0) are <=11, but a new green still lasts a whole 12-second decision.
-The saved witness reaches green12 at pre-step t24, controller age11. A potential
-remedy is an additional admissibility restriction or redesigned intra-decision
-control, requiring shared-owner review; neither has been applied here.
+Recorded defaults: 14 monitor/classification tests; 96 reference trace cases per
+version (18,898 v0 records and 5,752 v1 records); 44 v1 contract cases
+(16 accepted, 28 rejected). Fairness controls check premise feasibility and
+intentional vacuity; they are not additional rows in the formal CSV.
 
-Five other probes (delta7, max61, delta3/max16, min0/delta7/max11,
-min12/delta1/max16) pass G2 in v1. These selected examples do not constitute a
-universal parameter proof. All raw metrics and aligned v0 rows are retained.
-
-## S6 source validation and isolated reproduction
-
-The current tested live runtime is Python3.13.7 with SUMO1.28.0. A slow/restarting
-Python3.12 Homebrew download was cancelled; no3.12 run is claimed. The virtual
-environment is Git-ignored. Exact package pins are in requirements-sumo.txt.
+To run selected searches directly:
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r verification/spin/requirements-sumo.txt
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python verification/spin/scripts/validate_sumo.py \
-  --output verification/spin/results/raw/s6-sumo-rerun
-PYTHONDONTWRITEBYTECODE=1 .venv/bin/python verification/spin/scripts/audit_network.py \
-  --output verification/spin/results/raw/s6-network-rerun.json
-python3 verification/spin/scripts/audit_results.py
-python3 verification/spin/scripts/reproduce.py \
-  --output verification/spin/results/raw/s6-isolated-rerun
+python3 verification/spin/scripts/run_spin.py T1-v0-y0 G1-v0-L1 L2-v0-any-request
 ```
 
-Choose unused output paths. Live validation sets SUMO_HOME internally and needs
-local TraCI sockets. v1 is patched only in a temporary copy. Independent live
-monitors do not import the shared stub. Reproduction uses a fresh temporary
-code tree and the installed toolchain, writes separate results, and leaves
-current CSV unchanged. The completed72-case reproduction matched verdict,
-depth and CE counts; wall time was64.059 s including compilation.
+Unlike `reproduce.py`, direct `run_spin.py` runs update the working CSV and add
+timestamped raw directories. Use a disposable repository copy for exploration.
+The runner selects one property per search, runs `spin -a`, compiles `pan.c`,
+and performs a full-state search. T2/L2 use acceptance-cycle detection; other
+checks use safety mode. Default limits: depth 100000, memory 512 MB, timeout
+120 seconds per subprocess. Exact commands and versions are in metadata.
 
-[SUMO validation](SUMO_VALIDATION.md) explains the12/21 target replays, nine L0
-non-reproductions, actual static boundaries and additional concrete source
-witnesses. [Replay CSV](results/sumo-replay.csv) is supplementary data, not the
-shared formal-results schema. The official-library network audit confirmed all14
-TLS/request indices correspond and zero protected G/G conflicts in all phases.
+## Optional real-SUMO validation
 
-Human review is not completed by these commands. Please use REVIEW_CHECKLIST.md
-alongside the mapping/models and source evidence. Do not replace pending reviewer
-fields with a successful automated test result. The joint report also needs the
-teammate's actual ESBMC metrics/results, not copied expected values.
-
-## Stage guide and live progress
-
-Last updated: 2026-12-14. **Current checkpoint: guided review accepted; final71-case reproduction passed; report/slides/package integration pending.**
-Current formal dataset: 71 cases, 46 PASS/25 FAIL; 25 v1 PASS. The rejected
-wide-delta configuration is covered separately. Historical source evidence is
-retained; joint comparison and human sign-off remain pending.
-Stage names are work labels, not shared property IDs (stage S1 != property S1).
-
-| Stage | Meaning | Deliverables / completion gate | Current status |
-|---|---|---|---|
-| S0: environment | Establish a working, reproducible toolchain | Repository/contract inspection; SPIN/compiler versions; successful and failing safety/LTL smoke checks | Complete |
-| S1: v0 abstraction | Translate source control behavior into a finite-state model | Phase/action/timing/static-takeover mapping; documented abstractions; matching reference traces | Initial model complete;96 finite reference cases match;38 S6 source cases match including both versions |
-| S2: safety/transitions | Check legal signals, yellow transitions, minimum green and phase consistency | S1/T1/T2/G1/C1 matrix; exhaustive runs; reviewed and reference-reproduced finite failures | Complete for v0: 20 cases, 14 PASS / 6 FAIL |
-| S3: timing/waiting | Check maximum green and directional waiting limits | G2 displayed/controller age checks; L1 wait counters; 60/61 and 66/67-second boundaries; evidence and snapshot | Complete for v0: 8 FAIL cases reference-reproduced; boundaries and S2 regression passed |
-| S4: infinite liveness | Determine whether both directions receive green infinitely often | L2 acceptance-cycle runs with/without explicit agent fairness; prefix/cycle explanations | Complete for v0: 12 cases, 7 conditional PASS / 5 FAIL; cycle and feasibility evidence retained |
-| S5: repaired model | Mirror exactly FIX-1..4 and compare v0/v1 | v1 mapping; aligned matrix; rejected-input semantics; non-divisible timing checks | Complete: 20 v1 default PASS; six parameter pairs (v1 5 PASS/1 FAIL); 42 contract traces match |
-| S6: final delivery | Assemble reproducible evidence and report | Final suite/CSV; SUMO cross-checks; human-review status; joint-tool comparison and report | Technical checks, guided review and comparison assembled; final report/slides/package integration pending |
-
-Update this table when a stage begins, reaches a validation milestone or ends.
-Completed means the named stage gate was met under documented assumptions, not
-that the full Python/SUMO/DQN system was proved. Guided model review is recorded with its limitations; selected real
-SUMO checks are completed and their limits are documented. Current blockers/limitations are in FINDINGS.md;
-all attempts and original measurements are retained in report.md.
-
-R1/P1 stay in ESBMC scope. Process weak fairness must not be confused with fair
-agent action selection. Real episode termination is omitted in the ongoing
-control abstraction and must be stated in future liveness results.
-
-G2 combines per-second displayed green age and controller phase_duration at
-completed decisions, matching the shared ESBMC harness. Its static-program FAIL
-currently comes from the controller counter, while displayed green age is 29 s;
-it must not be described as a 61-second displayed-green witness. L1 includes
-warmup/yellow and resets only on the direction's green. Its limit is 66 s by
-default and 60 s in y0. See report.md for full component and sampling details.
-
-## Evidence and collaboration rules
-
-CSV columns are exactly:
-
-```text
-tool,property,version,config,bound,result,ce_length,time_s,memory_mb,notes
+```sh
+python3 -m venv /tmp/spin-sumo-venv-NEW
+/tmp/spin-sumo-venv-NEW/bin/python -m pip install \
+  -r verification/spin/requirements-sumo.txt
+/tmp/spin-sumo-venv-NEW/bin/python verification/spin/scripts/validate_sumo.py \
+  --output /tmp/spin-sumo-validation-NEW
+/tmp/spin-sumo-venv-NEW/bin/python verification/spin/scripts/audit_network.py \
+  --output /tmp/spin-network-audit-NEW.json
 ```
 
-PASS requires a completed exhaustive search under stated assumptions; depth or
-memory exhaustion is UNKNOWN. Allowed results also include FAIL, TIMEOUT, ERROR.
-`bound` records actual depth reached. ce_length counts started decision events
-and is blank for PASS. time_s is verifier wall time only; compilation/generation
-have separate metadata timings. memory_mb is pan's reported total actual memory.
+This requires local TraCI sockets and the pinned SUMO 1.28 environment. The
+script sets SUMO_HOME. Current saved source validation has 38 positive cases
+and 7,131 matching selected records, plus one expected L0 mismatch. Of 20
+finite formal failures, 11 target violations reproduced; nine L0 prefixes did
+not. Model FAIL and source replay outcomes remain distinct. Replaying finitely
+many cycle repetitions does not prove infinite liveness.
 
-Keep changes in this directory. Do not modify source, ESBMC, common scripts,
-shared contracts or network files without authorization. Do not automatically
-commit, push, create PRs or merge. Use English for code/docs and Chinese with
-Ke. Final reporting must compare tool guarantees and limitations and
-separately record pending human review, completed finite SUMO evidence and
-its limits.
+## Scope and interpretation
+
+The eight properties are S1, T1, T2, G1, G2, L1, L2 and C1. R1/P1 belong to the
+ESBMC workflow. Defaults: delta 5 s, yellow 3 s, minimum green 10 s, maximum
+60 s, warmup 10 s. L0 omits the autonomous signal program; environment L1
+includes it until takeover. Environment L1 differs from bounded-wait property L1.
+
+L2 uses three explicit premises: none, recurring legal requests, and recurring
+requests when the internal minimum-green guard permits switching. No process
+weak-fairness flag substitutes for these input assumptions. L2 extends finite
+training episodes to an ongoing positive-time control loop.
+
+C1 is checked only after a normally completed decision, per shared D4. S1 relies
+on the restricted four-signal codebook and fixed-network audit. T2 combines
+minimum duration, opposite successor and eventual completion; no sampled
+yellow means a vacuous T2 PASS, while T1 detects a missing yellow transition.
+PASS applies only to the selected finite model/configuration and assumptions.
+Finite trace validation and guided human review do not prove source equivalence.
+
+## Documentation and evidence map
+
+| File | Contents |
+|---|---|
+| `MODEL_MAPPING.md` | Source abstraction, time, counters, v1 and observations |
+| `FINDINGS.md` | Current matrix, defects, witnesses and interpretation |
+| `SUMO_VALIDATION.md` | Current source-validation results and historical differences |
+| `TOOL_COMPARISON.md` | 22 paired verdicts, measurement definitions and limits |
+| `EXPERIMENT_RECORD.md` | Technical development record, failed attempts, review and AI use |
+| `ESBMC_PROVENANCE.json` | Owner-confirmed provenance of comparison data |
+| `results/results.csv` | Authoritative 71-row formal table |
+| `results/raw/` | Original commands, versions, models, logs and witnesses |
+| `results/snapshots/` | Historical source/result snapshots |
+| `results/raw/delivery-validation-20261219/` | Delivery-layout rerun summary, transcript and auxiliary checks |
+| `DELIVERY_MANIFEST.json` | Unchanged execution-input hashes and documentation consolidation |
+
+All delivered filenames, current code comments and documentation are English.
+Historical raw evidence is preserved byte-for-byte, including original paths,
+timestamps and historical verdicts. Development drafts are not runtime dependencies; their substantive methods, failures,
+review limitations and AI provenance are retained in EXPERIMENT_RECORD.md.
