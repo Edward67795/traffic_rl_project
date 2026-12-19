@@ -1,4 +1,4 @@
-model: Neon 高 (model and setting as shown in the Gemini web UI)
+model: Neon, high setting (model and setting as shown in the Gemini web UI)
 date: 2026-12-11
 interface: web (gemini.google.com)
 settings: temporary chat (not in recent chats, not used for training); this UI has no web-search switch, the prompt forbids searching; web search observed: no

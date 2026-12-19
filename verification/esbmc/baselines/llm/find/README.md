@@ -14,7 +14,7 @@ Every claimed witness was then replayed in real SUMO on the original code (src v
   only: do not run the code, search the web or open any link.", because neither chat interface
   has a switch for web search. The version in `docs/esbmc_plan.md` predates this change.
 - Runs: `gpt-run1..3.md` (GPT 6.2, reasoning High, ChatGPT macOS app) and `gemini-run1..3.md`
-  (Neon 高, Gemini web), each in a fresh temporary chat, with no follow-up. Each file starts with
+  (Neon, high setting, Gemini web), each in a fresh temporary chat, with no follow-up. Each file starts with
   a header (model, date, interface, settings, follow-up); the answer below the `---` line is the
   model's own copy-button output, saved from the clipboard without edits. The "Pasted text.txt"
   lines in the GPT answers are part of that output.
