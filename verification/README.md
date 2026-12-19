@@ -8,22 +8,28 @@ The property IDs, parameters and result format shared by both are in `properties
 
 ```
 verification/
-├── README.md, CLAUDE.md, properties.md
+├── README.md, properties.md
+├── CLAUDE.md         # instructions for the Claude Code assistant (see the report's AI-use section)
 ├── common/
+│   ├── sumo_env.py                # the real environment for replays and conformance tests:
+│   │                              # v0 as checked out, v1 as a temporary patched copy
 │   ├── replay_in_sumo.py          # replay an action sequence in real SUMO, check every property
 │   └── reproduce_v0_findings.py   # stand-alone SUMO demo of F1-F4 on the original code
+├── docs/             # esbmc_plan.md: the ESBMC plan (snapshot of 2026-11-09, translated into English)
 ├── esbmc/
 │   ├── model/        # env_core_v0.py (extracted), env_core_v1*.py, traci_stub.py,
-│   │                 # EXTRACTION.md (line map), v1_fix.patch (FIX-1..4 for src/)
+│   │                 # EXTRACTION.md (line map), v1_fix.patch (FIX-1..4 for src/),
+│   │                 # env_core_llm1.py and env_core_llm2.py (the LLM repairs)
 │   ├── harnesses/    # one ESBMC harness per property (h_<ID>.py)
 │   ├── scripts/      # run_esbmc.py (suite runner), ce_to_actions.py, conformance_test.py,
 │   │                 # py_sim.py, smoke_test.py, scaling_sweep.py, results_table.py,
-│   │                 # check_phase_strings.py, param_sweep_maxgreen_fix.py
+│   │                 # check_phase_strings.py, param_sweep_maxgreen_fix.py, check_llm_repair.py
 │   ├── baselines/    # Hypothesis tests and statistics; llm/ (find/, repair/) for the LLM study
 │   └── results/      # results.csv, scaling.csv, hypothesis_stats.csv, raw/*.txt, figures
-├── report/           # LaTeX of the final report (main.tex, figures/) and of the submitted
-│                     # status report (snapshot of the Overleaf project, 2026-12-11)
-└── spin/             # Promela models, scripts and results (SPIN owner)
+├── report/           # LaTeX source of the final report (main.tex, figures/) and the submitted
+│                     # status report (status_report_submitted.tex)
+└── spin/             # Promela models, scripts and results; README.md is its reproduction guide,
+                      # EXPERIMENT_RECORD.md its development and validation record
 ```
 
 ## Setup (macOS arm64)
@@ -71,6 +77,14 @@ depth and counterexample length with `spin/results/results.csv`. Expected: 71 ro
 25 FAIL) and `"matched_verdict_depth_ce": true`; any difference makes it exit with status 1.
 Prerequisite checks, the SUMO validation runs and the other auxiliary checks are in
 `spin/README.md`.
+
+## LLM study and report
+
+The inputs, verbatim answers and checking scripts of the LLM study are described in
+`esbmc/baselines/llm/find/README.md` (defect finding, with every claimed witness replayed in SUMO)
+and `esbmc/baselines/llm/repair/README.md` (repair loop judged by ESBMC). The final report builds
+from `report/main.tex`: run `tectonic main.tex` in `report/`, or use pdfLaTeX (the source is
+ASCII only).
 
 ## Main results
 
