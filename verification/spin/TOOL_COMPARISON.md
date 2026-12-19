@@ -22,8 +22,8 @@ See [confirmation](ESBMC_PROVENANCE.json).
 - [Paired table](results/comparison-20261208-pr14/paired-results.md)
 - [Full numerical data](results/comparison-20261208-pr14/paired-results.csv)
 - [Input hashes and exclusions](results/comparison-20261208-pr14/summary.json)
-- [Current SPIN alignment](ALIGNMENT_20261207.md)
-- [Guided review](人工审核.md)
+- [Current SPIN alignment](EXPERIMENT_RECORD.md)
+- [Guided review](EXPERIMENT_RECORD.md)
 
 Reproduce this comparison, from repository root, using a new directory:
 
@@ -97,11 +97,10 @@ LLM token costs and time saved were not recorded and must remain unreported.
 The modeling burden includes source translation, finite clock/environment
 choices, monitor construction, fairness and source validation.
 
-## Pending team decisions and report use
+## Provenance and scope
 
-Use these tables as SPIN's evidence contribution. Joint comparison assembly is
-now available; archived patch provenance is owner-confirmed. Final joint
-report review and integration remain pending. The shared D4 definition is now applied to properties.md after explicit
-authorization and confirmation of the shared-status comment. See [record](D4_PROPOSAL.md).
-LLM experiment1/2 status must come from their owner; existing Codex assistance
-is provenance, not an independent clean-session LLM experiment.
+The archived patch version is owner-confirmed; finite validation is not an
+equivalence proof. D4 is defined in the shared properties.md. SPIN development
+assistance and guided review are disclosed in EXPERIMENT_RECORD.md, separately
+from the teammate-owned clean-session LLM experiments. No new ESBMC execution
+was performed for this SPIN delivery.
