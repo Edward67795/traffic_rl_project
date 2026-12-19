@@ -15,7 +15,7 @@ by `scripts/check_llm_repair.py round`, and a failure goes back in the fixed for
 
 ## Run (2026-12-11)
 
-Gemini (model shown as "Neon 高" in the web app), one temporary chat, no follow-up, and no web
+Gemini (model shown as "Neon", high setting, in the web app), one temporary chat, no follow-up, and no web
 search observed. `roundN/answer.md` holds each answer: a header, then the model's copy-button
 output, saved from the clipboard without edits. The file in each answer is
 `verification/esbmc/model/env_core_llmN.py`; only the code fence was removed.
