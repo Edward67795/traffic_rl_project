@@ -11,9 +11,9 @@
 % leading space, so write it right after the preceding word or punctuation.
 % Sources. ESBMC: verification/esbmc/results/ on branch verification (results.csv, raw/,
 % scaling.csv, hypothesis_stats.csv, static/) and baselines/llm/repair/ (PR #14).
-% SPIN: verification/spin/ on feature/spin-verification at 6480430, PR #16 (ALIGNMENT_20261207.md,
-% TOOL_COMPARISON.md, results/results.csv, results/comparison-20261207-confirmed/,
-% the guided review record, LLM_USE.md). Cut material: ~/Desktop/CSEE6863_final_report_notes.md.
+% SPIN: verification/spin/ (PR #16; documents consolidated on 2026-12-19): EXPERIMENT_RECORD.md,
+% TOOL_COMPARISON.md, results/results.csv, results/comparison-20261207-confirmed/.
+% Cut material: ~/Desktop/CSEE6863_final_report_notes.md.
 \documentclass[conference]{IEEEtran}
 \usepackage{iftex}
 \ifXeTeX
@@ -1165,7 +1165,7 @@ copy and should report 71 checks, 46 PASS and 25 FAIL, with matching verdicts,
 depths and counterexample decision counts. The December 14 rerun confirmed
 these values on the existing installation; it was not a fresh-machine test.
 Ke's confirmed report material is retained in
-\fpath{verification/spin/final report.md}.
+\fpath{verification/spin/EXPERIMENT_RECORD.md}.
 
 \begin{table}[t]
 \centering
@@ -1187,13 +1187,13 @@ Pairing of the two levels & \code{spin/TOOL\_COMPARISON.md}, \code{spin/results/
 SUMO replays (Fig.~\ref{fig:ce}) & \code{esbmc/results/raw/replay\_*.txt},
   \code{spin/results/sumo-replay.csv}\\
 Conformance and validation & \code{esbmc/results/raw/}, \code{spin/SUMO\_VALIDATION.md},
-  \code{spin/ALIGNMENT\_20261207.md}\\
+  \code{spin/EXPERIMENT\_RECORD.md}\\
 Scaling (Fig.~\ref{fig:scaling}) & \code{esbmc/results/scaling.csv}\\
 Baselines (Table~\ref{tab:defects}) & \code{esbmc/results/hypothesis\_stats.csv},
   \code{esbmc/results/static/}\\
-Guided review & \code{spin/REVIEW\_CHECKLIST.md} and the review notes\\
+Guided review & \code{spin/EXPERIMENT\_RECORD.md}\\
 LLM study & \code{esbmc/baselines/llm/}\\
-Plans and records & \code{docs/esbmc\_plan.md}, \code{spin/report.md}\\
+Plans and records & \code{docs/esbmc\_plan.md}, \code{spin/EXPERIMENT\_RECORD.md}\\
 \bottomrule
 \end{tabular}
 \end{table}
