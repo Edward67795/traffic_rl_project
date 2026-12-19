@@ -26,8 +26,6 @@ verification/
 │   │                 # check_phase_strings.py, param_sweep_maxgreen_fix.py, check_llm_repair.py
 │   ├── baselines/    # Hypothesis tests and statistics; llm/ (find/, repair/) for the LLM study
 │   └── results/      # results.csv, scaling.csv, hypothesis_stats.csv, raw/*.txt, figures
-├── report/           # LaTeX source of the final report (main.tex, figures/) and the submitted
-│                     # status report (status_report_submitted.tex)
 └── spin/             # Promela models, scripts and results; README.md is its reproduction guide,
                       # EXPERIMENT_RECORD.md its development and validation record
 ```
@@ -78,13 +76,11 @@ depth and counterexample length with `spin/results/results.csv`. Expected: 71 ro
 Prerequisite checks, the SUMO validation runs and the other auxiliary checks are in
 `spin/README.md`.
 
-## LLM study and report
+## LLM study
 
 The inputs, verbatim answers and checking scripts of the LLM study are described in
 `esbmc/baselines/llm/find/README.md` (defect finding, with every claimed witness replayed in SUMO)
-and `esbmc/baselines/llm/repair/README.md` (repair loop judged by ESBMC). The final report builds
-from `report/main.tex`: run `tectonic main.tex` in `report/`, or use pdfLaTeX (the source is
-ASCII only).
+and `esbmc/baselines/llm/repair/README.md` (repair loop judged by ESBMC).
 
 ## Main results
 

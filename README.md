@@ -1,7 +1,7 @@
 # Deep Reinforcement Learning for Traffic Signal Control
 
 > **CSEE E6863 final project.** The formal verification of this controller's signal logic
-> (ESBMC-Python and SPIN), the final report source and all results are in
+> (ESBMC-Python and SPIN) and all its results are in
 > [`verification/`](verification/); start with [`verification/README.md`](verification/README.md).
 > The rest of this README describes the original reinforcement-learning project; the
 > verification work never modifies `src/`.
